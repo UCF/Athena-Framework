@@ -14,6 +14,10 @@
 // Options
 //
 
+// Bootstrap's custom property prefix, declared here so Athena's overrides
+// can reference CSS variables (e.g. var(--bs-secondary-bg)).
+$prefix:                    bs- !default;
+
 $enable-rounded:            true !default;
 $enable-shadows:            false !default;
 $enable-gradients:          false !default;
@@ -163,6 +167,11 @@ $grid-gutter-width: 30px !default;
 //
 // Components
 //
+// Where Bootstrap 5.3's default for a color is a CSS custom property (for
+// example var(--bs-secondary-bg)), keep it: those follow the color mode, so
+// components inside data-bs-theme="dark" stay readable. Fixed hex values here
+// only apply in light mode.
+//
 
 $border-radius:      $athena-radius !default;
 $border-radius-sm:   $athena-radius-sm !default;
@@ -271,7 +280,7 @@ $sub-sup-font-size: max(.6rem, .6em) !default;
 
 $blockquote-font-size:                  $lead-font-size !default;
 $blockquote-font-size-md:               $lead-font-size-md !default; // athena
-$blockquote-footer-color:               $athena-gray-600 !default;
+$blockquote-footer-color:               var(--#{$prefix}secondary-color) !default;
 $blockquote-quotation-mark-font-family: $athena-font-condensed !default; // athena
 
 $figure-caption-font-size: .875em !default;
@@ -322,7 +331,6 @@ $btn-font-size-lg-md:   1.25rem !default; // athena
 $btn-border-radius:     $athena-radius-control !default;
 $btn-border-radius-sm:  $athena-radius-control !default;
 $btn-border-radius-lg:  $athena-radius-control !default;
-$btn-link-disabled-color: $athena-gray-600 !default;
 
 $btn-default-color:     $athena-black !default; // athena
 $btn-default-bg:        $athena-white !default; // athena
@@ -331,8 +339,6 @@ $btn-default-border:    $athena-gray-300 !default; // athena
 $input-padding-y:         .75rem !default;
 $input-padding-x:         .75rem !default;
 $input-font-size:         1rem !default; // 16px prevents iOS zoom on focus
-$input-color:             $athena-gray-700 !default;
-$input-border-color:      rgba($athena-black, .15) !default;
 $input-border-radius:     $athena-radius-control !default;
 $input-border-radius-sm:  $athena-radius-control !default;
 $input-border-radius-lg:  $athena-radius-control !default;
@@ -341,8 +347,6 @@ $input-focus-box-shadow:  none !default;
 $form-select-focus-box-shadow: none !default;
 $form-check-input-focus-box-shadow: none !default;
 $btn-focus-box-shadow:    none !default;
-$input-placeholder-color: $athena-gray-600 !default;
-$input-disabled-bg:       $athena-gray-200 !default;
 
 $form-check-input-border-radius: $athena-radius-control !default;
 $form-check-input-checked-color: $athena-black !default;
@@ -355,7 +359,7 @@ $form-select-border-radius-sm: $athena-radius-control !default;
 $form-select-border-radius-lg: $athena-radius-control !default;
 
 $input-group-addon-bg:    transparent !default;
-$input-group-addon-color: $athena-gray-500 !default;
+$input-group-addon-color: var(--#{$prefix}secondary-color) !default;
 
 $form-icon-search-color:  $athena-gray-500 !default; // athena
 
@@ -393,10 +397,7 @@ $zindex-toast:              10050 !default;
 $nav-link-padding-y:        .46875rem !default; // 7.5px, a quarter gutter
 $nav-link-padding-x:        .9375rem !default; // 15px, a half gutter
 $nav-link-hover-bg:         rgba($athena-black, .1) !default; // athena
-$nav-link-disabled-color:   $athena-gray-600 !default;
-$nav-tabs-border-color:     $athena-gray-300 !default;
 $nav-tabs-border-radius:    $athena-radius-control !default;
-$nav-tabs-link-active-color: $athena-gray-700 !default;
 $nav-pills-border-radius:   $athena-radius-control !default;
 $nav-pills-link-active-color: $athena-black !default;
 $nav-pills-link-active-bg:  $athena-gold !default;
@@ -447,8 +448,6 @@ $navbar-dark-brand-hover-color:  rgba($athena-white, .8) !default;
 $dropdown-min-width:        10rem !default;
 $dropdown-min-width-md:     16rem !default; // athena
 $dropdown-border-radius:    $athena-radius-control !default;
-$dropdown-link-color:       $athena-gray-800 !default;
-$dropdown-link-hover-bg:    $athena-gray-100 !default;
 $dropdown-link-active-color: $athena-black !default;
 $dropdown-link-active-bg:   $athena-gold !default;
 $dropdown-link-disabled-color: $athena-gray-500 !default;
@@ -465,17 +464,13 @@ $pagination-padding-y:      .5rem !default;
 $pagination-padding-x:      .75rem !default;
 $pagination-padding-y-lg:   .75rem !default;
 $pagination-padding-x-lg:   1.5rem !default;
-$pagination-border-color:   #ddd !default;
 $pagination-border-radius:  $athena-radius-control !default;
 $pagination-border-radius-sm: $athena-radius-control !default;
 $pagination-border-radius-lg: $athena-radius-control !default;
-$pagination-hover-bg:       $athena-gray-200 !default;
-$pagination-hover-border-color: #ddd !default;
 $pagination-active-color:   $athena-black !default;
 $pagination-active-bg:      $athena-gold !default;
 $pagination-active-border-color: $athena-gold !default;
 $pagination-disabled-color: $athena-gray-500 !default;
-$pagination-disabled-border-color: #ddd !default;
 
 
 //
@@ -484,7 +479,7 @@ $pagination-disabled-border-color: #ddd !default;
 
 $jumbotron-padding:       2rem !default; // athena
 $jumbotron-padding-sm:    4rem !default; // athena
-$jumbotron-bg:            $athena-gray-200 !default; // athena
+$jumbotron-bg:            var(--#{$prefix}secondary-bg) !default; // athena
 $jumbotron-border-radius: $athena-radius-control !default; // athena
 
 
@@ -495,7 +490,7 @@ $jumbotron-border-radius: $athena-radius-control !default; // athena
 $card-spacer-y:           .75rem !default;
 $card-spacer-x:           1.25rem !default;
 $card-border-radius:      $athena-radius-control !default;
-$card-cap-bg:             $athena-gray-200 !default;
+$card-cap-bg:             var(--#{$prefix}secondary-bg) !default;
 
 // With square corners, inner radii must be set explicitly: Bootstrap's
 // calc(0 - border-width) default is invalid CSS and gets dropped.
@@ -511,8 +506,8 @@ $modal-content-inner-border-radius: 0 !default;
 
 $accordion-border-radius:       $athena-radius-control !default;
 $accordion-inner-border-radius: $athena-radius-control !default;
-$accordion-button-active-bg:    $athena-gray-200 !default;
-$accordion-button-active-color: $athena-black !default;
+$accordion-button-active-bg:    var(--#{$prefix}secondary-bg) !default;
+$accordion-button-active-color: var(--#{$prefix}emphasis-color) !default;
 
 
 //
@@ -521,7 +516,6 @@ $accordion-button-active-color: $athena-black !default;
 
 $tooltip-font-size:     $font-size-xs !default;
 $tooltip-font-size-sm:  $font-size-sm !default; // athena
-$tooltip-bg:            $athena-black !default;
 $tooltip-opacity:       .9 !default;
 $tooltip-border-radius: $athena-radius-control !default;
 $popover-border-radius: $athena-radius-control !default;
@@ -554,7 +548,7 @@ $modal-content-border-width: 0 !default;
 $modal-content-border-radius: $athena-radius-control !default;
 $modal-header-border-color:  transparent !default;
 $modal-header-padding:       10px 15px !default;
-$modal-footer-bg:            $athena-gray-200 !default;
+$modal-footer-bg:            var(--#{$prefix}secondary-bg) !default;
 $modal-footer-border-color:  rgba($athena-black, .125) !default;
 
 
@@ -575,7 +569,7 @@ $alert-link-font-weight: 400 !default;
 
 $progress-height:        1.5rem !default;
 $progress-font-size:     $font-size-xs !default;
-$progress-bg:            rgba($athena-black, .05) !default;
+$progress-bg:            var(--#{$prefix}secondary-bg) !default;
 $progress-inverse-bg:    rgba($athena-white, .3) !default; // athena
 $progress-border-radius: $athena-radius-control !default;
 $progress-bar-color:     $athena-black !default;
@@ -589,8 +583,6 @@ $progress-bar-bg:        $athena-gray-300 !default;
 $list-group-border-radius: $athena-radius-control !default;
 $list-group-item-padding-y: .75rem !default;
 $list-group-item-padding-x: 1.25rem !default;
-$list-group-hover-bg:       $athena-gray-100 !default;
-$list-group-action-active-bg: $athena-gray-200 !default;
 
 
 //
@@ -601,9 +593,7 @@ $breadcrumb-font-size:     $font-size-sm !default;
 $breadcrumb-padding-y:     0 !default;
 $breadcrumb-padding-x:     0 !default;
 $breadcrumb-margin-bottom: 1rem !default;
-$breadcrumb-divider-color: #999 !default;
-$breadcrumb-active-color:  #444 !default;
-$breadcrumb-item-color:    $athena-gray-600 !default; // athena
+$breadcrumb-item-color:    var(--#{$prefix}secondary-color) !default; // athena
 
 
 //

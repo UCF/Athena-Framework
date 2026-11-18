@@ -125,8 +125,10 @@
   --athena-blockquote-quotation-color: #{$white};
   @extend %blockquote-quotation;
 
+  // Used on dark and gold backgrounds; the attribution takes the
+  // surrounding text color, which is already accessible on either.
   .blockquote-footer {
-    color: $gray-700;
+    color: inherit;
   }
 }
 

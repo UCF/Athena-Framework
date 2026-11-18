@@ -877,5 +877,5 @@ $compat-states: (
 //
 
 .jumbotron-hr {
-  border-top-color: shade-color($jumbotron-bg, 10%);
+  border-top-color: rgba($black, .1);
 }

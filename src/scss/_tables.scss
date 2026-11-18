@@ -12,3 +12,10 @@
 .table-striped > :not(caption) > * > * {
   border-bottom-width: 0;
 }
+
+// Athena's gold-tinted stripes and hover color are for light surfaces only.
+[data-bs-theme='dark'] .table {
+  --#{$prefix}table-striped-bg: rgba(255, 255, 255, .05);
+  --#{$prefix}table-hover-bg: rgba(255, 255, 255, .075);
+  --#{$prefix}table-active-bg: rgba(255, 255, 255, .1);
+}
