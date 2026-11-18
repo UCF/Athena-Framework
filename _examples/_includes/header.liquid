@@ -9,11 +9,11 @@
       {% endif %}
     </title>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
-    {% if config.cloud_typography_key and config.cloud_typography_key.size > 1 %}
-    <link rel="stylesheet" type="text/css" id="js-webfont-link" href="{{ config.cloud_typography_key }}" data-href-premium="{{ config.cloud_typography_key }}" data-href-fallback="">
-    {% endif %}
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="{% if page.url != '/' %}../{% endif %}../dist/css/framework.min.css">
+    {% if page.url == '/v1-compat/' %}
+    <link rel="stylesheet" href="../../dist/css/framework-v1-compat.min.css">
+    {% endif %}
   </head>
   <body class="pb-5">
+    <script type="text/javascript" id="ucfhb-script" src="https://universityheader.ucf.edu/bar/js/university-header.js?use-1200-breakpoint=1"></script>
