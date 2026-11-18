@@ -22,7 +22,7 @@
   @include unset-link-underline();
   padding: $nav-link-padding-y $nav-link-padding-x;
 
-  @include hover-focus-active {
+  @include hover-focus-active() {
     // Force underline on hover for basic nav links
     text-decoration: $link-hover-decoration;
   }
@@ -50,7 +50,7 @@
     align-items: center;
     display: flex;
 
-    @include hover-focus {
+    @include hover-focus() {
       text-decoration: none; // unset underline
     }
 
@@ -80,7 +80,7 @@
 
   // Allow customization of hover state
   .nav-link:not(.disabled):not(.active) {
-    @include hover-focus {
+    @include hover-focus() {
       background-color: $nav-tabs-link-hover-bg;
     }
   }
@@ -94,7 +94,7 @@
 
   // Allow customization of hover state
   .nav-link:not(.disabled):not(.active) {
-    @include hover-focus {
+    @include hover-focus() {
       background-color: $nav-pills-link-hover-bg;
     }
   }

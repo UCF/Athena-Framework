@@ -10,8 +10,7 @@
   font-family: $font-family;
   font-style: $style;
   font-weight: $weight;
-  // sass-lint:disable indentation
-  src: url(build-font-path($name, $font-path, 'woff2')) format('woff2'),
-       url(build-font-path($name, $font-path, 'woff')) format('woff');
-  // sass-lint:enable indentation
+  // stylelint-disable function-url-quotes
+  src: url(build-font-path($name, $font-path, 'woff2')) format('woff2'), url(build-font-path($name, $font-path, 'woff')) format('woff');
+  // stylelint-enable function-url-quotes
 }

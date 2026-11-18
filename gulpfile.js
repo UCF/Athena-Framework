@@ -14,9 +14,9 @@ const include      = require('gulp-include');
 const rename       = require('gulp-rename');
 const replace      = require('gulp-replace');
 const sass         = require('gulp-sass')(require('sass'));
-const sassLint     = require('gulp-sass-lint');
 const uglify       = require('gulp-uglify');
 const lunr         = require('lunr');
+const stylelint    = require('stylelint');
 const merge        = require('merge');
 const path         = require('path');
 
@@ -76,12 +76,20 @@ if (fs.existsSync('./gulp-config.json')) {
 //
 
 // Base scss linting function
-// NOTE: see global linter rules and excluded files in .sass-lint.yml
-function lintSCSS(src) {
-  return gulp.src(src)
-    .pipe(sassLint())
-    .pipe(sassLint.format())
-    .pipe(sassLint.failOnError());
+// NOTE: see global linter rules and excluded files in .stylelintrc.json
+async function lintSCSS(src) {
+  const result = await stylelint.lint({
+    files: src,
+    formatter: 'string'
+  });
+
+  if (result.report) {
+    console.log(result.report);
+  }
+
+  if (result.errored) {
+    throw new Error('Stylelint found errors in SCSS files.');
+  }
 }
 
 // Compile scss files
@@ -258,7 +266,10 @@ gulp.task('components', gulp.parallel('move-components-fonts'));
 
 // Lint scss files. Do not perform linting on vendor scss files.
 gulp.task('scss-lint', () => {
-  return lintSCSS(`${config.src.scssPath}/**/*.scss`);
+  return lintSCSS([
+    `${config.src.scssPath}/**/*.scss`,
+    `!${config.src.scssPath}/bootstrap/**/*.scss`
+  ]);
 });
 
 // Compile framework scss files

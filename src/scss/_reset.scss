@@ -1,7 +1,7 @@
 a {
   text-decoration: $link-decoration;
 
-  @include hover-focus-active {
+  @include hover-focus-active() {
     text-decoration: $link-hover-decoration;
   }
 }

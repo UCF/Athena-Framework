@@ -49,7 +49,7 @@
       @each $modifier in (pull, push) {
         @for $i from 0 through $columns {
           .#{$modifier}#{$infix}-#{$i} {
-            @include make-col-modifier($modifier, $i, $columns)
+            @include make-col-modifier($modifier, $i, $columns);
           }
         }
       }
@@ -58,7 +58,7 @@
       @for $i from 0 through ($columns - 1) {
         @if not ($infix == '' and $i == 0) { // Avoid emitting useless .offset-0
           .offset#{$infix}-#{$i} {
-            @include make-col-modifier(offset, $i, $columns)
+            @include make-col-modifier(offset, $i, $columns);
           }
         }
       }

@@ -15,7 +15,7 @@
   .card-link {
     color: $text-color;
 
-    @include hover-focus {
+    @include hover-focus() {
       color: get-hover-color($text-color);
     }
   }
@@ -48,7 +48,7 @@
   // sass-lint:disable no-qualifying-elements
   a.list-group-item,
   button.list-group-item {
-    @include hover-focus {
+    @include hover-focus() {
       background-color: darken($bg-color, 5%);
     }
   }

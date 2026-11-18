@@ -27,7 +27,7 @@
 
     abbr[title]::after {
       // sass-lint:disable quotes
-      content: " (" attr(title) ")";
+      content: ' (' attr(title) ')';
       // sass-lint:enable quotes
     }
 
@@ -184,31 +184,31 @@
           border: $border-width-thicker solid $brand-primary !important;
         }
 
-        &:not(.disabled):not(disabled) {
+        &:not(.disabled):not(:disabled) {
           color: #000 !important;
         }
       }
 
       .list-group-item-success {
-        &:not(.disabled):not(disabled) {
+        &:not(.disabled):not(:disabled) {
           color: $brand-success-aw !important;
         }
       }
 
       .list-group-item-info {
-        &:not(.disabled):not(disabled) {
+        &:not(.disabled):not(:disabled) {
           color: $brand-info-aw !important;
         }
       }
 
       .list-group-item-warning {
-        &:not(.disabled):not(disabled) {
+        &:not(.disabled):not(:disabled) {
           color: $brand-warning-aw !important;
         }
       }
 
       .list-group-item-danger {
-        &:not(.disabled):not(disabled) {
+        &:not(.disabled):not(:disabled) {
           color: $brand-danger-aw !important;
         }
       }
@@ -241,9 +241,9 @@
     }
 
     .progress {
+      border: $border-width solid #ddd !important;
       // for browsers that can support it:
       -webkit-print-color-adjust: exact; // sass-lint:disable-line no-vendor-prefixes
-      border: $border-width solid #ddd !important;
     }
 
     .progress-bar {

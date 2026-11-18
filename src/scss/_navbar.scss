@@ -83,7 +83,7 @@
     padding: $navbar-nav-link-padding-y $navbar-nav-link-padding-x;
     text-transform: uppercase;
 
-    @include hover-focus-active {
+    @include hover-focus-active() {
       text-decoration: none; // unset underline
     }
 
@@ -171,7 +171,7 @@
         &.bg-primary {
           .navbar-nav {
             .dropdown-item {
-              @include hover-focus {
+              @include hover-focus() {
                 @include media-breakpoint-down($breakpoint) {
                   background-color: rgba(0, 0, 0, .1);
                 }
@@ -186,7 +186,7 @@
               color: $navbar-light-color;
             }
 
-            @include hover-focus {
+            @include hover-focus() {
               @include media-breakpoint-down($breakpoint) {
                 background-color: $navbar-light-hover-bg-color;
                 color: $navbar-light-hover-color;
@@ -209,7 +209,7 @@
               color: $navbar-inverse-color;
             }
 
-            @include hover-focus {
+            @include hover-focus() {
               @include media-breakpoint-down($breakpoint) {
                 background-color: $navbar-inverse-hover-bg-color;
                 color: $navbar-inverse-hover-color;
@@ -242,7 +242,7 @@
         }
 
         .dropdown-item {
-          @include hover-focus {
+          @include hover-focus() {
             @include media-breakpoint-down($breakpoint) {
               background-color: transparent;
             }
@@ -362,7 +362,7 @@
     // sass-lint:disable-block nesting-depth
     .navbar-nav {
       .nav-link {
-        @include hover-focus {
+        @include hover-focus() {
           background-color: rgba(0, 0, 0, .1);
 
           &.dropdown-toggle::after {
@@ -392,7 +392,7 @@
     // Allow brand hover state color to be modified separately from
     // other link colors. Must use qualifying selector here to not
     // target .navbar-brand applied to non-link elements
-    @include hover-focus {
+    @include hover-focus() {
       color: $navbar-light-brand-hover-color;
     }
   }
@@ -403,7 +403,7 @@
     }
 
     .nav-link {
-      @include hover-focus {
+      @include hover-focus() {
         background-color: $navbar-light-hover-bg-color;
       }
     }
@@ -447,7 +447,7 @@
     // Allow brand hover state color to be modified separately from
     // other link colors. Must use qualifying selector here to not
     // target .navbar-brand applied to non-link elements
-    @include hover-focus {
+    @include hover-focus() {
       color: $navbar-inverse-brand-hover-color;
     }
   }
@@ -458,7 +458,7 @@
     }
 
     .nav-link {
-      @include hover-focus {
+      @include hover-focus() {
         background-color: $navbar-inverse-hover-bg-color;
       }
     }
