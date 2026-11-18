@@ -4,4 +4,6 @@ package.json
 gulp-config.template.json
 
 # Ignore vendor files
-src/js/bootstrap/*
+docs/**
+dist/**
+_docs/static/**

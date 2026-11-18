@@ -29,6 +29,7 @@
     "bootstrap": "^5.3.9",
     "clipboard": "^2.0.10",
     "eleventy-xml-plugin": "^0.1.0",
+    "esbuild": "^0.28.2",
     "eslint": "^8.11.0",
     "gulp": "^4.0.2",
     "gulp-autoprefixer": "^8.0.0",
@@ -52,10 +53,8 @@
     "markdown-it-anchor": "^8.4.1",
     "markdown-it-toc-done-right": "^4.2.0",
     "merge": "^2.1.1",
-    "objectFitPolyfill": "2.1.1",
     "path": "^0.12.7",
     "sass": "^1.108.2",
-    "Stickyfill": "github:wilddeer/stickyfill#semver:^1.1.4",
     "stylelint": "^16.26.1",
     "stylelint-config-twbs-bootstrap": "^16.1.0"
   },
@@ -71,10 +70,6 @@
     "not Explorer <= 11",
     "not kaios <= 2.5"
   ],
-  "dependencies": {
-    "jquery": "^3.6.0",
-    "tether": "^1.4.7"
-  },
   "scripts": {
     "version": "gulp default && gulp gh-pages && git add --all"
   },

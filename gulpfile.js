@@ -1,6 +1,7 @@
 /* eslint no-sync: "off", no-console: "off" */
 
 const exec         = require('child_process').exec;
+const esbuild      = require('esbuild');
 const fs           = require('fs');
 const gulp         = require('gulp');
 const autoprefixer = require('gulp-autoprefixer');
@@ -296,12 +297,34 @@ gulp.task('css', gulp.series('scss-lint', 'scss-build'));
 // Run eslint on js files in src.jsPath. Do not perform linting
 // on vendor js files. See .eslintignore for globally ignored files.
 gulp.task('es-lint', () => {
-  return lintJS(`${config.src.jsPath}/*.js`, config.src.jsPath);
+  return lintJS(`${config.src.jsPath}/**/*.js`, config.src.jsPath);
 });
 
-// Concat and uglify framework js files through babel
+// Bundle framework js with esbuild. Bootstrap's plugins and Athena's modules
+// are ES modules; the output is a single minified IIFE that exposes them on
+// `window.bootstrap`.
 gulp.task('js-build', () => {
-  return buildJS(`${config.src.jsPath}/framework.js`, 'framework.min.js', config.dist.jsPath, true, true);
+  const banner = config.prj.header
+    .replace('<%= config.pkg.version %>', config.pkg.version)
+    .replace('<%= config.pkg.homepage %>', config.pkg.homepage)
+    .replace('<%= config.prj.yearRange %>', config.prj.yearRange)
+    .replace('<%= config.pkg.author.name %>', config.pkg.author.name)
+    .replace('<%= config.pkg.license %>', config.pkg.license);
+
+  return esbuild.build({
+    entryPoints: [`${config.src.jsPath}/framework.js`],
+    outfile: `${config.dist.jsPath}/framework.min.js`,
+    bundle: true,
+    format: 'iife',
+    globalName: 'bootstrap',
+    minify: true,
+    sourcemap: false,
+    legalComments: 'inline',
+    // ES2019 is the lowest syntax level Bootstrap 5's source can be lowered
+    // to; it covers the browsers in package.json's browserslist.
+    target: 'es2019',
+    banner: { js: banner.trim() }
+  });
 });
 
 // All js-related tasks
