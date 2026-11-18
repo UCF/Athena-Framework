@@ -25,6 +25,7 @@
 @import 'bootstrap/scss/maps';
 @import 'bootstrap/scss/mixins';
 @import 'bootstrap/scss/utilities';
+@import 'utilities';
 
 @import 'mixins';
 
@@ -104,5 +105,12 @@
 //
 
 @import 'bootstrap/scss/utilities/api';
+
+@import 'utilities/background';
+@import 'utilities/text';
+@import 'utilities/position';
+@import 'utilities/media-background';
+@import 'utilities/state';
+@import 'utilities/filter';
 
 @import 'print';

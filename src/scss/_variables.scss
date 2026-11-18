@@ -281,7 +281,7 @@ $table-cell-padding-x:    .75rem !default;
 $table-cell-padding-y-sm: .3rem !default;
 $table-cell-padding-x-sm: .3rem !default;
 $table-striped-bg:        #fdf9e8 !default;
-$table-hover-bg:          #fff4c8 !default;
+$table-hover-bg:          #fff5ce !default;
 $table-border-color:      $athena-gray-200 !default;
 
 
@@ -605,6 +605,19 @@ $filter-blur:       blur(5px) !default; // athena
 
 // Scale factor for .hover-scale-* utilities
 $zoom: 1.25 !default; // athena
+
+// Extended background colors (.bg-primary-darkest, .bg-metallic, etc.)
+$athena-extended-colors: (
+  'primary-lightest': $athena-gold-lightest,
+  'primary-lighter': $athena-gold-lighter,
+  'primary-darker': $athena-gold-darker,
+  'primary-darkest': $athena-gold-darkest,
+  'metallic-lightest': $athena-metallic-gold-lightest,
+  'metallic-lighter': $athena-metallic-gold-lighter,
+  'metallic': $athena-metallic-gold,
+  'metallic-darker': $athena-metallic-gold-darker,
+  'metallic-darkest': $athena-metallic-gold-darkest
+) !default; // athena
 
 // Opacity variants for transparent background utilities (.bg-*-t-*)
 $bg-transparencies: (
