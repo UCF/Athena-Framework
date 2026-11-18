@@ -1,41 +1,30 @@
-a {
-  text-decoration: $link-decoration;
-
-  @include hover-focus-active() {
-    text-decoration: $link-hover-decoration;
-  }
-}
+// Reset - Athena
+//
+// Opinionated element resets applied on top of Bootstrap's Reboot.
 
 a,
 button {
-  // Add transitions on link hover.
-  @if ($enable-transitions) {
+  @if $enable-transitions {
     transition: $link-transition;
   }
 
-  // Modify default focus outlines globally.
-  &:not([disabled]) {
-    &:focus {
-      outline: $focus-outline;
-    }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
 
-    &:hover,
-    &:active {
-      outline: none;
-    }
+// Athena uses a visible outline for keyboard focus everywhere, instead of
+// Bootstrap's per-component box-shadow focus rings.
+a,
+button,
+[tabindex] {
+  &:focus-visible {
+    outline: $focus-outline;
+    outline-offset: 0;
   }
 }
 
 // Force unitalicized text
 cite {
   font-style: normal;
-}
-
-// Opinionated font family reset on elements affected by Bootstrap's resets.
-button,
-input,
-optgroup,
-select,
-textarea {
-  font-family: $font-family-base;
 }

@@ -1,0 +1,97 @@
+// Maps - Athena
+//
+// Modifications to Bootstrap's Sass maps. Imported after Bootstrap's
+// _variables.scss and _variables-dark.scss and before Bootstrap's _maps.scss,
+// so every component and utility that loops over these maps picks up Athena's
+// additions.
+//
+// Bootstrap declares the maps below with `!default`, so Athena defines them in
+// full here rather than merging into them later.
+
+// Athena adds two theme colors to Bootstrap's set.
+$athena-theme-colors: (
+  'default': $default,
+  'complementary': $complementary
+) !default;
+
+$theme-colors: map-merge($theme-colors, $athena-theme-colors);
+
+$theme-colors-text: (
+  'primary': $primary-text-emphasis,
+  'secondary': $secondary-text-emphasis,
+  'success': $success-text-emphasis,
+  'info': $info-text-emphasis,
+  'warning': $warning-text-emphasis,
+  'danger': $danger-text-emphasis,
+  'light': $light-text-emphasis,
+  'dark': $dark-text-emphasis,
+  'default': $default,
+  'complementary': $complementary
+) !default;
+
+$theme-colors-bg-subtle: (
+  'primary': $primary-bg-subtle,
+  'secondary': $secondary-bg-subtle,
+  'success': $success-bg-subtle,
+  'info': $info-bg-subtle,
+  'warning': $warning-bg-subtle,
+  'danger': $danger-bg-subtle,
+  'light': $light-bg-subtle,
+  'dark': $dark-bg-subtle,
+  'default': tint-color($default, 80%),
+  'complementary': tint-color($complementary, 80%)
+) !default;
+
+$theme-colors-border-subtle: (
+  'primary': $primary-border-subtle,
+  'secondary': $secondary-border-subtle,
+  'success': $success-border-subtle,
+  'info': $info-border-subtle,
+  'warning': $warning-border-subtle,
+  'danger': $danger-border-subtle,
+  'light': $light-border-subtle,
+  'dark': $dark-border-subtle,
+  'default': tint-color($default, 60%),
+  'complementary': tint-color($complementary, 60%)
+) !default;
+
+@if $enable-dark-mode {
+  $theme-colors-text-dark: (
+    'primary': $primary-text-emphasis-dark,
+    'secondary': $secondary-text-emphasis-dark,
+    'success': $success-text-emphasis-dark,
+    'info': $info-text-emphasis-dark,
+    'warning': $warning-text-emphasis-dark,
+    'danger': $danger-text-emphasis-dark,
+    'light': $light-text-emphasis-dark,
+    'dark': $dark-text-emphasis-dark,
+    'default': tint-color($default, 40%),
+    'complementary': tint-color($complementary, 40%)
+  ) !default;
+
+  $theme-colors-bg-subtle-dark: (
+    'primary': $primary-bg-subtle-dark,
+    'secondary': $secondary-bg-subtle-dark,
+    'success': $success-bg-subtle-dark,
+    'info': $info-bg-subtle-dark,
+    'warning': $warning-bg-subtle-dark,
+    'danger': $danger-bg-subtle-dark,
+    'light': $light-bg-subtle-dark,
+    'dark': $dark-bg-subtle-dark,
+    'default': shade-color($default, 80%),
+    'complementary': shade-color($complementary, 80%)
+  ) !default;
+
+  $theme-colors-border-subtle-dark: (
+    'primary': $primary-border-subtle-dark,
+    'secondary': $secondary-border-subtle-dark,
+    'success': $success-border-subtle-dark,
+    'info': $info-border-subtle-dark,
+    'warning': $warning-border-subtle-dark,
+    'danger': $danger-border-subtle-dark,
+    'light': $light-border-subtle-dark,
+    'dark': $dark-border-subtle-dark,
+    'default': shade-color($default, 40%),
+    'complementary': shade-color($complementary, 40%)
+  ) !default;
+}

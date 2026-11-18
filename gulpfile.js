@@ -16,7 +16,6 @@ const replace      = require('gulp-replace');
 const sass         = require('gulp-sass')(require('sass'));
 const uglify       = require('gulp-uglify');
 const lunr         = require('lunr');
-const stylelint    = require('stylelint');
 const merge        = require('merge');
 const path         = require('path');
 
@@ -78,6 +77,7 @@ if (fs.existsSync('./gulp-config.json')) {
 // Base scss linting function
 // NOTE: see global linter rules and excluded files in .stylelintrc.json
 async function lintSCSS(src) {
+  const stylelint = (await import('stylelint')).default;
   const result = await stylelint.lint({
     files: src,
     formatter: 'string'
@@ -99,9 +99,17 @@ function buildCSS(src, filename, dest, applyHeader) {
 
   return gulp.src(src)
     .pipe(sass({
-      includePaths: [config.src.scssPath, config.packagesPath]
+      loadPaths: [config.src.scssPath, config.packagesPath],
+      // Bootstrap 5.3 still uses `@import` and Sass's global functions, so
+      // Athena must too until Bootstrap 6 (Athena v3). Silence only these
+      // known deprecations; any other warning still prints.
+      quietDeps: true,
+      silenceDeprecations: ['import', 'global-builtin', 'color-functions', 'if-function']
     })
-      .on('error', sass.logError))
+      .on('error', function (error) {
+        sass.logError.call(this, error);
+        process.exitCode = 1;
+      }))
     .pipe(cleanCSS())
     .pipe(autoprefixer({
       // Supported browsers added in package.json ("browserslist")

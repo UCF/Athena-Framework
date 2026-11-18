@@ -1,0 +1,22 @@
+// Root - Athena
+//
+// Exposes Athena's brand tokens as `--athena-*` CSS custom properties, and
+// applies Athena's responsive body font size through Bootstrap's own
+// `--bs-body-font-size` property.
+
+:root,
+[data-bs-theme='light'] {
+  --athena-gold: #{$athena-gold};
+  --athena-black: #{$athena-black};
+  --athena-white: #{$athena-white};
+  --athena-link: #{$athena-link};
+  --athena-link-on-dark: #{$athena-link-on-dark};
+  --athena-font-sans: #{inspect($athena-font-sans)};
+  --athena-font-condensed: #{inspect($athena-font-condensed)};
+  --athena-font-mono: #{inspect($athena-font-mono)};
+  --#{$prefix}body-font-size: #{$font-size-body};
+
+  @include media-breakpoint-up(md) {
+    --#{$prefix}body-font-size: #{$font-size-body-md};
+  }
+}

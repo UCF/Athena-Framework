@@ -1,0 +1,73 @@
+// Athena Tokens
+//
+// The single source of truth for Athena's brand values: color, type, and
+// shape. Every other Athena partial and every Bootstrap override derives its
+// values from the variables in this file. No hex values or font stacks should
+// be hard-coded anywhere else.
+//
+// This file is intentionally free of dependencies (no Bootstrap functions,
+// variables, or mixins) so that, in Athena v3, it can be passed directly to
+// `@use "bootstrap" with (...)` and Bootstrap 6's token maps.
+//
+// All tokens are also exposed as `--athena-*` CSS custom properties in
+// _root.scss.
+
+
+//
+// Color
+//
+
+$athena-gold:             #fc0 !default;
+$athena-black:            #000 !default;
+$athena-white:            #fff !default;
+$athena-metallic-gold:    #bc9a36 !default;
+$athena-complementary:    #0275d8 !default;
+$athena-link:             #0262b6 !default;
+$athena-link-on-dark:     #fff !default;
+
+// Neutrals
+$athena-gray-100:         #f7f7f9 !default;
+$athena-gray-200:         #eceeef !default;
+$athena-gray-300:         #ccc !default;
+$athena-gray-500:         #767676 !default;
+$athena-gray-600:         #636c72 !default;
+$athena-gray-700:         #464a4c !default;
+$athena-gray-800:         #292b2c !default;
+
+// Functional state colors (forms, alerts, validation). These are not brand
+// accent colors.
+$athena-success:          #2ecc71 !default;
+$athena-info:             #81cfe0 !default;
+$athena-warning:          #f4b350 !default;
+$athena-danger:           #ff6445 !default;
+
+// State colors that meet 4.5:1 contrast as text on white
+$athena-success-emphasis: #477e5e !default;
+$athena-info-emphasis:    #298194 !default;
+$athena-warning-emphasis: #966e31 !default;
+$athena-danger-emphasis:  #c44f38 !default;
+$athena-gold-emphasis:    #786000 !default;
+
+
+//
+// Type
+//
+
+$athena-font-sans:        'UCF Sans Serif Alt', 'Helvetica Neue', Arial, sans-serif !default;
+$athena-font-condensed:   'UCF Condensed Alt', sans-serif !default;
+$athena-font-slab-serif:  'UCF Slab Serif Alt', serif !default;
+$athena-font-serif:       Georgia, 'Times New Roman', Times, serif !default;
+$athena-font-mono:        SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace !default;
+$athena-font-headings:    inherit !default;
+
+$athena-font-weight-headings: 600 !default;
+
+
+//
+// Shape
+//
+
+$athena-radius:           .25rem !default;
+$athena-radius-sm:        .2rem !default;
+$athena-radius-lg:        .3rem !default;
+$athena-radius-control:   0 !default; // buttons, form controls, and most components
