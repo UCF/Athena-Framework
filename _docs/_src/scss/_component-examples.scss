@@ -50,13 +50,13 @@
 }
 
 .afd-example-container-header {
-  background-color: lighten($brand-primary, 50%);
+  background-color: lighten($primary, 50%);
   height: 3rem;
   margin-bottom: .5rem;
 }
 
 .afd-example-container-sidebar {
-  background-color: lighten($brand-warning, 25%);
+  background-color: lighten($warning, 25%);
   float: right;
   height: 8rem;
   width: 4rem;
@@ -79,7 +79,7 @@
 
 .afd-example {
   @include clearfix();
-  border: solid $gray-lightest;
+  border: solid $gray-100;
   border-width: .2rem 0 0;
   margin: 1rem -1rem;
   padding: 1rem;
@@ -219,7 +219,7 @@
     }
 
     .type-info {
-      color: $gray;
+      color: $gray-500;
       vertical-align: middle;
     }
   }
@@ -242,7 +242,7 @@
 
 // Example modals
 .afd-example-modal {
-  background-color: $gray-lightest;
+  background-color: $gray-100;
 
   .modal {
     bottom: auto;
@@ -278,7 +278,7 @@
 
 // Popovers
 .afd-example-popover-static {
-  background-color: $gray-lightest;
+  background-color: $gray-100;
   padding-bottom: 1.5rem;
 
   .popover {
@@ -328,8 +328,8 @@
 //
 
 .highlight {
-  background-color: $gray-lightest;
-  margin: 1rem (-$grid-gutter-width-base * .5);
+  background-color: $gray-100;
+  margin: 1rem (-$grid-gutter-width * .5);
   -ms-overflow-style: -ms-autohiding-scrollbar;
   padding: 1rem;
 
@@ -347,7 +347,7 @@
     padding: 0;
 
     code {
-      color: $gray-dark;
+      color: $gray-600;
       font-size: inherit;
     }
   }

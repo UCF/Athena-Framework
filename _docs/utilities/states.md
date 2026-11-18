@@ -1,12 +1,13 @@
 ---
 layout: docs
 title: States
+description: Athena's hover, focus, and active state utilities, including parent and child state changes.
 tags: utilities
 ---
 
-The Athena Framework provides utility classes for defining unique style changes on hover, focus, and active element states. These utility classes make it easy to develop complex interactive components on-the-fly, without the need for additional CSS.
+Athena's state utilities change an element's style on hover, focus, and active states, so you can build interactive effects without writing CSS. Bootstrap 5 has no equivalent.
 
-Despite the names starting with just `.hover-`, these style adjustments are applied to hover, active, *and* focus states.
+The classes start with `.hover-`, but they apply on hover, focus, *and* active states. Keyboard users get the same effect as mouse users.
 
 
 ## Contents
@@ -18,68 +19,70 @@ Despite the names starting with just `.hover-`, these style adjustments are appl
 
 ### Show/hide (opacity)
 
-{% example html %}
+{% example %}
 <a href="#" class="hover-show">Shown on hover</a>
 <a href="#" class="hover-hide">Hidden on hover</a>
 {% endexample %}
 
-Show/hide states can be combined with Athena's `.fade` class for a smoother transition:
+An element hidden with `.hover-show` is still in the page and can still receive focus. Don't hide content that users need to read before they interact with it.
 
-{% example html %}
-<a href="#" class="hover-show fade">Shown on hover (with fade)</a>
-<a href="#" class="hover-hide fade">Hidden on hover (with fade)</a>
-{% endexample %}
+Don't combine these classes with Bootstrap 5's `.fade`. In Bootstrap 5, `.fade` hides any element without `.show`, which overrides `.hover-hide`.
 
 ### Scale up/down
 
-{% example html %}
+Scale transitions are turned off for users who set `prefers-reduced-motion`.
+
+{% example %}
 <a href="#" class="d-inline-block hover-scale-up">Zooms in on hover (scale+)</a>
 <a href="#" class="d-inline-block hover-scale-down">Zooms out on hover (scale-)</a>
 {% endexample %}
 
 ### Color transitions
 
-{% example html %}
-<a href="#" class="hover-text-white">Transitions to white on hover</a>
-<a href="#" class="hover-text-black">Transitions to black on hover</a>
+{% example %}
+<p><a href="#" class="hover-text-black">Transitions to black on hover</a></p>
+<p><a href="#" class="hover-text-secondary">Transitions to secondary (black) on hover</a></p>
+<div class="bg-secondary p-2">
+  <a href="#" class="bg-secondary-link hover-text-white">Transitions to white on hover</a>
+</div>
 {% endexample %}
 
 ### Text underline
 
-{% example html %}
-<p class="hover-text-underline">Underlines on hover</p>
+{% example %}
+<a href="#" class="text-decoration-none hover-text-underline">Underlines on hover</a>
 {% endexample %}
 
 ### Filters
 
 Athena's [available filters]({{ '/utilities/filters' | url }}) also have their own set of state classes, which apply filter effects on hover/active/focus:
 
-{% example html %}
-<img src="https://unsplash.it/100/100" class="hover-filter-sepia">
-<img src="https://unsplash.it/100/100" class="hover-filter-grayscale">
-<img src="https://unsplash.it/100/100" class="hover-filter-brightness">
-<img src="https://unsplash.it/100/100" class="hover-filter-blur">
+{% example %}
+<img src="https://picsum.photos/id/1011/100/100" class="hover-filter-sepia" alt="Sample photo with a sepia filter on hover">
+<img src="https://picsum.photos/id/1011/100/100" class="hover-filter-grayscale" alt="Sample photo with a grayscale filter on hover">
+<img src="https://picsum.photos/id/1011/100/100" class="hover-filter-brightness" alt="Sample photo with a brightness filter on hover">
+<img src="https://picsum.photos/id/1011/100/100" class="hover-filter-blur" alt="Sample photo with a blur filter on hover">
 {% endexample %}
 
 To _disable_ a filter on hover, use the `.hover-filter-none` class:
 
-{% example html %}
-<img src="https://unsplash.it/100/100" class="hover-filter-none filter-sepia">
+{% example %}
+<img src="https://picsum.photos/id/1011/100/100" class="hover-filter-none filter-sepia" alt="Sample photo with a sepia filter that is removed on hover">
 {% endexample %}
 
 
 ## Parent + child state utilities
 
-Want to apply state changes to a child element when its parent's state changes? No problem: use our parent and child state utilities to establish the needed relationship between both elements.
+To change a child element when its parent is hovered or focused, use the parent and child state utilities.
 
 ### How to use
-Parent + child state classes are easy to use: simply apply the `.hover-parent` class to the parent element that should trigger effects when interacted with, and apply a `.hover-child-*` class to the child element.  Available child classes are listed below.
+Add `.hover-parent` to the parent element that triggers the effect, and a `.hover-child-*` class to the child. The available child classes are listed below. For keyboard users to trigger the effect, the parent must be focusable, such as a link.
 
-Hover over the blue backgrounds in the examples below, and you'll see the child element change:
+Hover over the light blue backgrounds below to see the child element change.
 
 ### Show/hide (opacity)
 
-{% example html %}
+{% example %}
 <div class="hover-parent bg-info mb-1">
   <p class="hover-child-show p-2 d-inline-block bg-default">Shown on hover</p>
 </div>
@@ -87,19 +90,11 @@ Hover over the blue backgrounds in the examples below, and you'll see the child 
 <div class="hover-parent bg-info mb-1">
   <p class="hover-child-hide p-2 d-inline-block bg-default">Hidden on hover</p>
 </div>
-
-<div class="hover-parent bg-info mb-1">
-  <p class="hover-child-show fade p-2 d-inline-block bg-default">Shown on hover (with fade)</p>
-</div>
-
-<div class="hover-parent bg-info mb-1">
-  <p class="hover-child-hide fade p-2 d-inline-block bg-default">Hidden on hover (with fade)</p>
-</div>
 {% endexample %}
 
 ### Scale up/down
 
-{% example html %}
+{% example %}
 <div class="hover-parent bg-info mb-1">
   <p class="hover-child-scale-up p-2 d-inline-block bg-default">Zooms in on hover (scale+)</p>
 </div>
@@ -111,19 +106,19 @@ Hover over the blue backgrounds in the examples below, and you'll see the child 
 
 ### Color transitions
 
-{% example html %}
+{% example %}
 <div class="hover-parent bg-info mb-1">
-  <p class="hover-child-text-white text-primary p-2 d-inline-block bg-default">Transitions to white on hover</p>
+  <p class="hover-child-text-white p-2 d-inline-block bg-secondary text-primary">Transitions from Bold Gold to white on hover</p>
 </div>
 
 <div class="hover-parent bg-info mb-1">
-  <p class="hover-child-text-black p-2 d-inline-block bg-default">Transitions to black on hover</p>
+  <p class="hover-child-text-black p-2 d-inline-block bg-light">Transitions to black on hover</p>
 </div>
 {% endexample %}
 
 ### Text underline
 
-{% example html %}
+{% example %}
 <div class="hover-parent bg-info mb-1">
   <p class="hover-child-text-underline p-2 d-inline-block bg-default">Underlines on hover</p>
 </div>
@@ -131,24 +126,24 @@ Hover over the blue backgrounds in the examples below, and you'll see the child 
 
 ### Filters
 
-{% example html %}
+{% example %}
 <div class="hover-parent bg-info mb-1 pt-5">
-    <img src="https://unsplash.it/100/100" class="hover-child-filter-sepia">
+    <img src="https://picsum.photos/id/1011/100/100" class="hover-child-filter-sepia" alt="Sample photo with a sepia filter when its parent is hovered">
 </div>
 
 <div class="hover-parent bg-info mb-1 pt-5">
-    <img src="https://unsplash.it/100/100" class="hover-child-filter-grayscale">
+    <img src="https://picsum.photos/id/1011/100/100" class="hover-child-filter-grayscale" alt="Sample photo with a grayscale filter when its parent is hovered">
 </div>
 
 <div class="hover-parent bg-info mb-1 pt-5">
-    <img src="https://unsplash.it/100/100" class="hover-child-filter-brightness">
+    <img src="https://picsum.photos/id/1011/100/100" class="hover-child-filter-brightness" alt="Sample photo with a brightness filter when its parent is hovered">
 </div>
 
 <div class="hover-parent bg-info mb-1 pt-5">
-    <img src="https://unsplash.it/100/100" class="hover-child-filter-blur">
+    <img src="https://picsum.photos/id/1011/100/100" class="hover-child-filter-blur" alt="Sample photo with a blur filter when its parent is hovered">
 </div>
 {% endexample %}
 
 ### Pointer events
 
-Depending on the complexity of the element you're using parent + child state utilities with, you may also need to apply pointer event adjustments to the parent or child element.  See our [pointer event utility class]({{ '/utilities/pointer-events' | url }}) docs for more information.
+With more complex parent and child setups, you may need to adjust pointer events on the parent or child. See the [pointer event utilities]({{ '/utilities/pointer-events' | url }}).

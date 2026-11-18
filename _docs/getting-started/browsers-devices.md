@@ -6,7 +6,7 @@ tags: getting-started
 date: 2020-01-06 # for ordering purposes only
 ---
 
-Athena supports a wide variety of modern browsers and devices, and some older ones. See which exact ones below, as well as detailed information on known quirks and bugs.
+Athena v2 supports the same browsers as Bootstrap 5.3: the latest releases of all major browsers, plus some older versions.
 
 ## Contents
 
@@ -14,54 +14,46 @@ Athena supports a wide variety of modern browsers and devices, and some older on
 
 ## Supported browsers
 
-Athena supports the **latest two stable releases** of all major browsers and platforms, listed below, as well as [Internet Explorer 11*](#internet-explorer).
+Athena's CSS and JavaScript are built for the browsers in this [browserslist](https://github.com/browserslist/browserslist) configuration, taken from Bootstrap 5:
+
+{% highlight 'plaintext' %}
+>= 0.5%
+last 2 major versions
+not dead
+Chrome >= 60
+Firefox >= 60
+Firefox ESR
+iOS >= 12
+Safari >= 12
+not Explorer <= 11
+not kaios <= 2.5
+{% endhighlight %}
 
 ### Mobile browser support
 
 - Chrome (Android)
-- Safari (iOS)
+- Safari and Chrome (iOS 12 and later)
+- Firefox (Android and iOS)
 
 ### Desktop browser support
 
-- Chrome (Windows, MacOS)
-- Firefox (Windows, MacOS)
-- Edge (Windows, MacOS)
-- Safari (MacOS)
+- Chrome, Edge and Firefox (Windows and macOS)
+- Safari (macOS)
 
 ### Internet Explorer
 
-Internet Explorer 11 is supported; IE 10 and older are not. Please be aware that some CSS3 properties and HTML5 elements are not fully supported in IE 11, or require prefixed properties for full functionality. Visit [Can I use...](http://caniuse.com/) for details on browser support of CSS3 and HTML5 features.
+**Internet Explorer is not supported.** Athena v1 supported Internet Explorer 11; v2 does not. Microsoft retired Internet Explorer in 2022.
 
 ### Other browsers
-Alternative browsers which use the latest version of WebKit, Blink, or Gecko, whether directly or via the platform's web view API, are not explicitly supported. However, Athena should (in most cases) display and function correctly in these browsers as well.
 
-Unofficially, Athena should look and behave well enough in Chromium and Chrome for Linux and Firefox for Linux, though they are not officially supported.
+Alternative browsers built on current versions of WebKit, Blink or Gecko aren't explicitly supported, but Athena should display and function correctly in them. Proxy browsers (such as Opera Mini and UC Browser Mini) are not supported.
 
-Note that proxy browsers (such as Opera Mini, Opera Mobile's Turbo mode, UC Browser Mini, Amazon Silk) are not supported.
+
+## Looking ahead: Athena v3
+
+Bootstrap 6 requires Chrome and Edge 130, Firefox 132 and Safari 18 (iOS 18), with no fallbacks for older browsers. Athena v3 will be built on Bootstrap 6, so its browser floor will rise accordingly. We'll decide on v3's floor once Bootstrap 6 reaches beta, after checking UCF's own analytics.
 
 
 ## Cross-browser quirks
 
-General notes regarding cross-browser oddities and lack of support are noted below, most of which are inherited directly from Bootstrap 4.  We recommend referencing [Bootstrap's wall of browser bugs](https://getbootstrap.com/docs/4.0/browser-bugs/) for the most up-to-date list of browser quirks you may encounter when using Athena.
-
-### Modals and dropdowns on mobile
-
-#### Overflow and scrolling
-
-Support for `overflow: hidden;` on the `<body>` element is quite limited in iOS and Android. To that end, when you scroll past the top or bottom of a modal in either of those devices' browsers, the `<body>` content will begin to scroll. See [Chrome bug #175502](https://bugs.chromium.org/p/chromium/issues/detail?id=175502) (fixed in Chrome v40) and [WebKit bug #153852](https://bugs.webkit.org/show_bug.cgi?id=153852).
-
-#### iOS text fields and scrolling
-
-As of iOS 9.2, while a modal is open, if the initial touch of a scroll gesture is within the boundary of a textual `<input>` or a `<textarea>`, the `<body>` content underneath the modal will be scrolled instead of the modal itself. See [WebKit bug #153856](https://bugs.webkit.org/show_bug.cgi?id=153856).
-
-#### Navbar Dropdowns
-
-The `.dropdown-backdrop` element isn't used on iOS in the nav because of the complexity of z-indexing. Thus, to close dropdowns in navbars, you must directly click the dropdown element (or [any other element which will fire a click event in iOS](https://developer.mozilla.org/en-US/docs/Web/Events/click#Safari_Mobile)).
-
-### Validators
-
-In order to provide the best possible experience to old and buggy browsers, Athena uses [CSS browser hacks](http://browserhacks.com) in several places to target special CSS to certain browser versions in order to work around bugs in the browsers themselves. These hacks understandably cause CSS validators to complain that they are invalid. In a couple places, we also use bleeding-edge CSS features that aren't yet fully standardized, but these are used purely for progressive enhancement.
-
-These validation warnings don't matter in practice since the non-hacky portion of our CSS does fully validate and the hacky portions don't interfere with the proper functioning of the non-hacky portion, hence why we deliberately ignore these particular warnings.
-
-Our HTML docs likewise have some trivial and inconsequential HTML validation warnings due to our inclusion of a workaround for [a certain Firefox bug](https://bugzilla.mozilla.org/show_bug.cgi?id=654072).
+For known browser bugs that affect Bootstrap-based components, including modals and dropdowns on iOS, see [Bootstrap's browser and device notes](https://getbootstrap.com/docs/5.3/getting-started/browsers-devices/).

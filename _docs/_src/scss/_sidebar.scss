@@ -10,15 +10,14 @@
 
 .afd-toc-item {
   + .afd-toc-item {
-    margin-top: $spacer-y;
+    margin-top: $spacer;
   }
 }
 
 .afd-toc-link {
   @extend .btn;
   @extend .btn-sm;
-  @include button-variant($black, darken($body-bg, 3%), darken($body-bg, 3%));
-  @include button-variant-overrides($black, darken($body-bg, 3%), darken($body-bg, 3%));
+  @include button-variant($gray-100, $gray-100, $black, $gray-200, $gray-200, $black);
   display: flex;
   justify-content: space-between;
   margin-bottom: .5rem;
@@ -27,7 +26,7 @@
   &.active:not(.collapsed),
   &[aria-expanded="true"] {
     .fa-chevron-down {
-      color: $brand-complementary;
+      color: $black;
       transform: rotate(-180deg);
     }
   }

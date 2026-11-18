@@ -15,31 +15,35 @@ Use Athena's custom button styles for actions in forms, dialogs, and more. Inclu
 
 ## Examples
 
-Athena includes several predefined button styles:
+Athena includes several predefined button styles. Button text is uppercase with added letter spacing, and buttons have a 3px border and square corners.
 
-{% example html %}
+{% example %}
 <button type="button" class="btn btn-default">Default</button>
 <button type="button" class="btn btn-primary">Primary</button>
 <button type="button" class="btn btn-secondary">Secondary</button>
-<button type="button" class="btn btn-complementary">Complementary</button>
 <button type="button" class="btn btn-success">Success</button>
 <button type="button" class="btn btn-info">Info</button>
 <button type="button" class="btn btn-warning">Warning</button>
 <button type="button" class="btn btn-danger">Danger</button>
-<button type="button" class="btn btn-inverse">Inverse</button>
+<button type="button" class="btn btn-light">Light</button>
+<button type="button" class="btn btn-dark">Dark</button>
 <button type="button" class="btn btn-link">Link</button>
 {% endexample %}
+
+`.btn-default` is Athena-specific: a white button with a thin gray border. Its padding is adjusted so it lines up with buttons that use the thicker border. `.btn-primary` is Bold Gold with black text, and `.btn-secondary` is black. Success, info, warning, and danger are light functional colors that take black text.
+
+`.btn-complementary` and `.btn-inverse` are retired. For a black button use `.btn-secondary`; see the [migration guide]({{ '/migration' | url }}) for details.
 
 {% include callout-warning-color-assistive-technologies.md %}
 
 
 ## Button tags
 
-The `.btn` classes are designed to be used with the `<button>` element. However, you can also use these classes on `<a>` or `<input>` elements (though some browsers may apply a slightly different rendering).
+The `.btn` classes are designed to be used with the `<button>` element. You can also use them on `<a>` or `<input>` elements, though some browsers may render them slightly differently.
 
-When using button classes on `<a>` elements that are used to trigger in-page functionality (like collapsing content), rather than linking to new pages or sections within the current page, these links should be given a `role="button"` to appropriately convey their purpose to assistive technologies such as screen readers.
+When using button classes on `<a>` elements that trigger in-page functionality (like collapsing content), rather than linking to new pages or sections within the current page, give these links `role="button"` so assistive technologies convey their purpose.
 
-{% example html %}
+{% example %}
 <a class="btn btn-primary" href="#" role="button">Link</a>
 <button class="btn btn-primary" type="submit">Button</button>
 <input class="btn btn-primary" type="button" value="Input">
@@ -50,29 +54,30 @@ When using button classes on `<a>` elements that are used to trigger in-page fun
 
 ## Outline buttons
 
-In need of a button, but not the hefty background colors they bring? Replace the default modifier classes with the `.btn-outline-*` ones for a stylish bordered button with white background.
+Replace the modifier classes with `.btn-outline-*` for a bordered button with a transparent background.
 
-Note that a "default" outline button variant is not provided, since `.btn-default` is already styled with an outline.
+**Athena differs from Bootstrap here:** on light backgrounds, outline buttons use black text with a colored border, since most theme colors fail contrast as text on white. On hover, the button fills with its color.
 
-{% example html %}
+`.btn-default` is already a light bordered button, so you'll rarely need `.btn-outline-default`.
+
+{% example %}
 <button type="button" class="btn btn-outline-primary">Primary</button>
 <button type="button" class="btn btn-outline-secondary">Secondary</button>
-<button type="button" class="btn btn-outline-complementary">Complementary</button>
 <button type="button" class="btn btn-outline-success">Success</button>
 <button type="button" class="btn btn-outline-info">Info</button>
 <button type="button" class="btn btn-outline-warning">Warning</button>
 <button type="button" class="btn btn-outline-danger">Danger</button>
-<button type="button" class="btn btn-outline-inverse">Inverse</button>
+<button type="button" class="btn btn-outline-dark">Dark</button>
 {% endexample %}
 
-Use the `.btn-outline-i-` outline variants against dark backgrounds for adequate text color contrast.
+### Inverse outline buttons
 
-Note that "secondary" and "inverse" variants aren't provided here.
+Against dark backgrounds, use Athena's `.btn-outline-i-{color}` variants, which use white text with a colored border. They are available for primary, default, success, info, warning, and danger. Secondary, light, and dark variants aren't provided, since they would be redundant.
 
-{% example html %}
-<div class="bg-inverse p-2">
+{% example %}
+<div class="bg-secondary p-3">
   <button type="button" class="btn btn-outline-i-primary">Primary</button>
-  <button type="button" class="btn btn-outline-i-complementary">Complementary</button>
+  <button type="button" class="btn btn-outline-i-default">Default</button>
   <button type="button" class="btn btn-outline-i-success">Success</button>
   <button type="button" class="btn btn-outline-i-info">Info</button>
   <button type="button" class="btn btn-outline-i-warning">Warning</button>
@@ -83,31 +88,50 @@ Note that "secondary" and "inverse" variants aren't provided here.
 
 ## Sizes
 
-Fancy larger or smaller buttons? Add `.btn-lg` or `.btn-sm` for additional sizes.
+Add `.btn-lg` or `.btn-sm` for larger or smaller buttons. Button font sizes step up at the `md` breakpoint.
 
-{% example html %}
+{% example %}
 <button type="button" class="btn btn-primary btn-lg">Large button</button>
 <button type="button" class="btn btn-secondary btn-lg">Large button</button>
 {% endexample %}
 
-{% example html %}
+{% example %}
 <button type="button" class="btn btn-primary btn-sm">Small button</button>
 <button type="button" class="btn btn-secondary btn-sm">Small button</button>
 {% endexample %}
 
-Create block level buttons—those that span the full width of a parent—by adding `.btn-block`.
+### Block buttons
 
-{% example html %}
-<button type="button" class="btn btn-primary btn-lg btn-block">Block level button</button>
-<button type="button" class="btn btn-secondary btn-lg btn-block">Block level button</button>
+`.btn-block` is not available in v2. To make buttons span the full width of their parent, wrap them in a `.d-grid` container and use a [gap utility]({{ '/utilities/spacing' | url }}) to space them.
+
+{% example %}
+<div class="d-grid gap-2">
+  <button type="button" class="btn btn-primary">Block button</button>
+  <button type="button" class="btn btn-secondary">Block button</button>
+</div>
+{% endexample %}
+
+Use responsive display utilities to switch between stacked and inline buttons. Here the buttons are full width until the `md` breakpoint.
+
+{% example %}
+<div class="d-grid gap-2 d-md-block">
+  <button type="button" class="btn btn-primary">Button</button>
+  <button type="button" class="btn btn-secondary">Button</button>
+</div>
+{% endexample %}
+
+For a single full-width button, `.w-100` also works.
+
+{% example %}
+<button type="button" class="btn btn-primary w-100">Full-width button</button>
 {% endexample %}
 
 
 ## Active state
 
-Buttons will appear pressed (with a darker background, darker border, and inset shadow) when active. **There's no need to add a class to `<button>`s as they use a pseudo-class**. However, you can still force the same active appearance with `.active` (and include the <code>aria-pressed="true"</code> attribute) should you need to replicate the state programmatically.
+Buttons appear pressed when active. **There's no need to add a class to `<button>`s, as they use a pseudo-class.** You can still force the active appearance with `.active` (and include `aria-pressed="true"`) if you need to replicate the state programmatically.
 
-{% example html %}
+{% example %}
 <a href="#" class="btn btn-primary btn-lg active" role="button" aria-pressed="true">Primary link</a>
 <a href="#" class="btn btn-secondary btn-lg active" role="button" aria-pressed="true">Link</a>
 {% endexample %}
@@ -115,83 +139,93 @@ Buttons will appear pressed (with a darker background, darker border, and inset 
 
 ## Disabled state
 
-Make buttons look inactive by adding the `disabled` boolean attribute to any `<button>` element.
+Make buttons look inactive by adding the `disabled` boolean attribute to any `<button>` element. Disabled buttons have `pointer-events: none` applied.
 
-{% example html %}
+{% example %}
 <button type="button" class="btn btn-lg btn-primary" disabled>Primary button</button>
 <button type="button" class="btn btn-secondary btn-lg" disabled>Button</button>
 {% endexample %}
 
-Disabled buttons using the `<a>` element behave a bit different:
+Disabled buttons using the `<a>` element behave a bit differently:
 
-- `<a>`s don't support the `disabled` attribute, so you must add the `.disabled` class to make it visually appear disabled.
-- Some future-friendly styles are included to disable all `pointer-events` on anchor buttons. In browsers which support that property, you won't see the disabled cursor at all.
-- Disabled buttons should include the `aria-disabled="true"` attribute to indicate the state of the element to assistive technologies.
+- `<a>`s don't support the `disabled` attribute, so add the `.disabled` class to make them appear disabled.
+- Remove the `href` attribute so the link can't be followed or focused.
+- Include `aria-disabled="true"` to indicate the state to assistive technologies.
 
-{% example html %}
-<a href="#" class="btn btn-primary btn-lg disabled" role="button" aria-disabled="true">Primary link</a>
-<a href="#" class="btn btn-secondary btn-lg disabled" role="button" aria-disabled="true">Link</a>
+{% example %}
+<a class="btn btn-primary btn-lg disabled" role="button" aria-disabled="true">Primary link</a>
+<a class="btn btn-secondary btn-lg disabled" role="button" aria-disabled="true">Link</a>
 {% endexample %}
 
 {% callout 'warning' %}
 #### Link functionality caveat
 
-The `.disabled` class uses `pointer-events: none` to try to disable the link functionality of `<a>`s, but that CSS property is not yet standardized. In addition, even in browsers that do support `pointer-events: none`, keyboard navigation remains unaffected, meaning that sighted keyboard users and users of assistive technologies will still be able to activate these links. So to be safe, add a `tabindex="-1"` attribute on these links (to prevent them from receiving keyboard focus) and use custom JavaScript to disable their functionality.
+If you must keep the `href` on a disabled link, `.disabled` uses `pointer-events: none` to block mouse clicks, but keyboard users can still focus and activate the link. Add `tabindex="-1"` to keep it out of the tab order, and use your own JavaScript to disable its functionality.
 {% endcallout %}
 
 
 ## JavaScript behavior
 
-Do more with buttons using Athena's included JavaScript. Control button states or create groups of buttons for more components like toolbars.
+Do more with buttons using Athena's included JavaScript.
 
 ### Toggle states
 
-Add `data-toggle="button"` to toggle a button's `active` state. If you're pre-toggling a button, you must manually add the `.active` class **and** `aria-pressed="true"` to the `<button>`.
+Add `data-bs-toggle="button"` to toggle a button's `active` state. If you're pre-toggling a button, you must add the `.active` class **and** `aria-pressed="true"` yourself.
 
-{% example html %}
-<button type="button" class="btn btn-primary" data-toggle="button" aria-pressed="false" autocomplete="off">
-  Single toggle
-</button>
+{% example %}
+<button type="button" class="btn btn-primary" data-bs-toggle="button">Toggle button</button>
+<button type="button" class="btn btn-primary active" data-bs-toggle="button" aria-pressed="true">Active toggle button</button>
 {% endexample %}
 
 ### Checkbox and radio buttons
 
-Athena's `.button` styles can be applied to other elements, such as `<label>`s, to provide checkbox or radio style button toggling. Add `data-toggle="buttons"` to a `.btn-group` containing those modified buttons to enable toggling in their respective styles.
+v1's `data-toggle="buttons"` pattern is gone. In v2, style a native checkbox or radio as a button by adding `.btn-check` to the `<input>` and button classes to its `<label>`. No JavaScript is needed, and the input's `checked` state is the source of truth.
 
-The checked state for these buttons is **only updated via `click` event** on the button. If you use another method to update the input—e.g., with `<input type="reset">` or by manually applying the input's `checked` property—you'll need to toggle `.active` on the `<label>` manually.
+{% example %}
+<div class="btn-group" role="group" aria-label="Checkbox toggle button group">
+  <input type="checkbox" class="btn-check" id="btncheck1" autocomplete="off" checked>
+  <label class="btn btn-outline-secondary" for="btncheck1">Checkbox 1</label>
 
-Note that pre-checked buttons require you to manually add the `.active` class to the input's `<label>`.
+  <input type="checkbox" class="btn-check" id="btncheck2" autocomplete="off">
+  <label class="btn btn-outline-secondary" for="btncheck2">Checkbox 2</label>
 
-{% example html %}
-<div class="btn-group" data-toggle="buttons">
-  <label class="btn btn-secondary active">
-    <input type="checkbox" checked autocomplete="off"> Checkbox 1 (pre-checked)
-  </label>
-  <label class="btn btn-secondary">
-    <input type="checkbox" autocomplete="off"> Checkbox 2
-  </label>
-  <label class="btn btn-secondary">
-    <input type="checkbox" autocomplete="off"> Checkbox 3
-  </label>
+  <input type="checkbox" class="btn-check" id="btncheck3" autocomplete="off">
+  <label class="btn btn-outline-secondary" for="btncheck3">Checkbox 3</label>
 </div>
 {% endexample %}
 
-{% example html %}
-<div class="btn-group" data-toggle="buttons">
-  <label class="btn btn-secondary active">
-    <input type="radio" name="options" id="option1" autocomplete="off" checked> Radio 1 (preselected)
-  </label>
-  <label class="btn btn-secondary">
-    <input type="radio" name="options" id="option2" autocomplete="off"> Radio 2
-  </label>
-  <label class="btn btn-secondary">
-    <input type="radio" name="options" id="option3" autocomplete="off"> Radio 3
-  </label>
+{% example %}
+<div class="btn-group" role="group" aria-label="Radio toggle button group">
+  <input type="radio" class="btn-check" name="btnradio" id="btnradio1" autocomplete="off" checked>
+  <label class="btn btn-outline-secondary" for="btnradio1">Radio 1</label>
+
+  <input type="radio" class="btn-check" name="btnradio" id="btnradio2" autocomplete="off">
+  <label class="btn btn-outline-secondary" for="btnradio2">Radio 2</label>
+
+  <input type="radio" class="btn-check" name="btnradio" id="btnradio3" autocomplete="off">
+  <label class="btn btn-outline-secondary" for="btnradio3">Radio 3</label>
 </div>
 {% endexample %}
 
 ### Methods
 
+Create a button instance with the constructor:
+
+{% highlight 'js' %}
+const button = new bootstrap.Button('#myButton');
+{% endhighlight %}
+
 | Method | Description |
 | --- | --- |
-| `$().button('toggle')` |Toggles push state. Gives the button the appearance that it has been activated.  |
+| `toggle()` | Toggles push state. Gives the button the appearance that it has been activated. |
+| `dispose()` | Destroys the button instance. |
+| `bootstrap.Button.getInstance(element)` | Returns the button instance associated with an element, or `null`. |
+| `bootstrap.Button.getOrCreateInstance(element)` | Returns the button instance associated with an element, or creates one. |
+
+To toggle every button with `.btn` on the page:
+
+{% highlight 'js' %}
+document.querySelectorAll('.btn').forEach((el) => {
+  bootstrap.Button.getOrCreateInstance(el).toggle();
+});
+{% endhighlight %}

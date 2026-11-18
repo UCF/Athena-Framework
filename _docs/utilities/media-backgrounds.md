@@ -1,10 +1,11 @@
 ---
 layout: docs
 title: Media Backgrounds
+description: Place a responsive image or muted video behind a container's content with Athena's media backgrounds.
 tags: utilities
 ---
 
-Media backgrounds are an easy way of applying large images or video as a background.  They behave similarly to an image applied to an element using `background-image`, but with the advantage of being able to utilize `srcset` and `<picture> <source>`s for automated responsive switchouts of images.  For videos, media backgrounds provide a consistent, responsive option for full-screen scaling, stretching, and positioning.
+Media backgrounds place a large image or video behind a container's content. They behave like an image set with `background-image`, but they can use `srcset` and `<picture>` `<source>` elements to serve the right image size for each screen. For videos, they give a consistent, responsive way to scale and position the video. Media backgrounds are an Athena feature.
 
 
 ## Contents
@@ -14,22 +15,23 @@ Media backgrounds are an easy way of applying large images or video as a backgro
 
 ## How it works
 
-- Media backgrounds require a parent element, `.media-background-container`, and one or more `.media-background` child elements.
-- `.media-background-container` can be any element, as long as it is capable of being relatively-positioned.  The parent element wraps the media background and any content that should be overlaid on top of the media background.  The media background is absolutely positioned within the parent, and sized using an `object-fit` utility class.
-- Because the media background is absolutely positioned within the parent element, it will not affect the parent element's height–similarly to a standard background image.  You may wish to apply a `min-height` value to the parent element if you want to force a certain amount of the background image to always be shown.
-- Because media backgrounds rely on the `object-fit` property, which isn't supported in IE or Edge, Athena includes the objectFitPolyfill.js library out-of-the-box for consistent functionality cross-browser.
+- Media backgrounds need a parent element with `.media-background-container` and one or more children with `.media-background`.
+- The parent can be any element that can be relatively positioned. It wraps the media background and any content laid over it. The media background is absolutely positioned inside the parent and sized with `object-fit`.
+- Because the media background is absolutely positioned, it doesn't affect the parent's height, just like a CSS background image. Set a `min-height` on the parent if you need a certain amount of the background to show.
+- `.media-background` crops to fill the container (`object-fit: cover`) by default. Add one of Bootstrap's `.object-fit-*` classes to change that.
+- Media backgrounds use the browser's native `object-fit`. v1's objectFitPolyfill and its `mediaBackground` jQuery plugin are removed.
 
 
 ## Usage
 
-Media backgrounds can be `<img>`, `<picture>` or `<video>` elements.  However, the `.media-background` and `.object-fit-*` classes are applied differently depending on the element:
+Media backgrounds can be `<img>`, `<picture>`, or `<video>` elements. Where the `.media-background` class goes depends on the element.
 
 ### Image
 
-Apply `.media-background` and your `.object-fit-*` class directly to the `<img>` element:
+Apply `.media-background` directly to the `<img>` element. Media backgrounds are usually decorative, so give them an empty `alt` attribute.
 
 <div class="media-background-container">
-  <img class="media-background object-fit-cover" src="//via.placeholder.com/600x300/" alt="">
+  <img class="media-background" src="https://picsum.photos/id/1018/1200/400" alt="">
   <div class="p-5">
     Your content here...
   </div>
@@ -37,21 +39,20 @@ Apply `.media-background` and your `.object-fit-*` class directly to the `<img>`
 
 {% highlight 'html' %}
 <div class="media-background-container">
-  <img class="media-background object-fit-cover" srcset="..." src="..." alt="">
+  <img class="media-background" srcset="..." src="..." alt="">
   Your content here...
 </div>
 {% endhighlight %}
 
 ### Picture
 
-Apply `.media-background` and your `.object-fit-*` class to the inner `<img>` element (do not apply to `<source>`s):
+Apply `.media-background` to the inner `<img>` element, not to the `<source>` elements.
 
 <div class="media-background-container">
   <picture>
-    <source srcset="//via.placeholder.com/800x300" media="(min-width: 768px)">
-    <source srcset="//via.placeholder.com/767x300" media="(min-width: 576px)">
-    <source srcset="//via.placeholder.com/575x300" media="(max-width: 575px)">
-    <img class="media-background object-fit-cover" src="//via.placeholder.com/800x300" alt="">
+    <source srcset="https://picsum.photos/id/1018/1200/400" media="(min-width: 768px)">
+    <source srcset="https://picsum.photos/id/1018/768/400" media="(min-width: 576px)">
+    <img class="media-background" src="https://picsum.photos/id/1018/576/400" alt="">
   </picture>
   <div class="p-5">
     Your content here...
@@ -61,31 +62,25 @@ Apply `.media-background` and your `.object-fit-*` class to the inner `<img>` el
 {% highlight 'html' %}
 <div class="media-background-container">
   <picture>
-    <source srcset="..." media="..."></source>
-    <source srcset="..." media="..."></source>
-    <img class="media-background object-fit-cover" src="..." alt="">
+    <source srcset="..." media="...">
+    <source srcset="..." media="...">
+    <img class="media-background" src="..." alt="">
   </picture>
   Your content here...
 </div>
 {% endhighlight %}
 
-{% callout 'info' %}
-#### Picture elements and `srcset`
-
-Note that IE 11 [does not support the `<picture>` element and its `<source>` children](http://caniuse.com/#search=picture) natively.  In addition, because the `srcset` attribute is also not supported in IE nor Edge, make sure you always include an `<img>` as the last child element within any `<picture>`, and that that image uses the `src` attribute to define the url.
-
-For better cross-browser handling of the `<picture>` element and srcset attribute, you may wish to incorporate a polyfill into your project, such as [Picturefill](http://scottjehl.github.io/picturefill/).  Note that polyfills such as Picturefill have their own usage guidelines that may differ from what's noted above.
-{% endcallout %}
+Always include an `<img>` as the last child of the `<picture>`, with its `src` set. Browsers use it when no `<source>` matches.
 
 ### Video
 
-Apply `.media-background` and your `.object-fit-*` class directly to the `<video>` element (do not apply to `<source>`s).
+Apply `.media-background` directly to the `<video>` element, not to the `<source>` elements.
 
-Note that media background videos must be included using the `<video>` element.  Embedded YouTube videos (and most other video embed services) are not supported due to their usage of iframes.
+Media background videos must use the `<video>` element. YouTube and most other embed services use iframes, which media backgrounds don't support.
 
 <div class="media-background-container">
-  <video class="media-background object-fit-cover" muted playsinline>
-    <source src="https://www.ucf.edu/wp-content/uploads/2017/01/Vignette-One-02.mp4">
+  <video class="media-background" muted playsinline>
+    <source src="https://www.ucf.edu/wp-content/uploads/2017/01/Vignette-One-02.mp4" type="video/mp4">
   </video>
   <div class="p-5 text-white">
     Your content here...
@@ -94,8 +89,8 @@ Note that media background videos must be included using the `<video>` element. 
 
 {% highlight 'html' %}
 <div class="media-background-container">
-  <video class="media-background object-fit-cover" muted playsinline>
-    <source src="...">
+  <video class="media-background" muted playsinline>
+    <source src="..." type="video/mp4">
   </video>
   Your content here...
 </div>
@@ -104,51 +99,46 @@ Note that media background videos must be included using the `<video>` element. 
 {% callout 'danger' %}
 #### Mute your video!
 
-**Never include sound on media background videos.** Ensure the `muted` attribute is _always_ present when using a video as a media background!
+**Never include sound on media background videos.** Always include the `muted` attribute.
 {% endcallout %}
 
 {% callout 'warning' %}
 #### Media background video accessibility
 
-[For accessibility reasons](https://www.w3.org/TR/WCAG20/#time-limits-pause), **videos that play automatically and run for more than 5 seconds should be pauseable by the user**.  Athena does not include a means of doing this out of the box, but we suggest utilizing [button toggling]({{ '/components/buttons' | url }}#toggle-states) with some custom JavaScript that toggles video playback on click.  Whatever playback toggler you implement should be **visible for all users**, **positioned somewhere relative to the video**, and **work via keyboard input**.
+[WCAG 2.1 requires](https://www.w3.org/TR/WCAG21/#pause-stop-hide) that **video that plays automatically for more than 5 seconds can be paused by the user**. Athena doesn't include a pause control. We suggest a [toggle button]({{ '/components/buttons' | url }}#toggle-states) with a few lines of JavaScript that call the video's `play()` and `pause()` methods. The control should be **visible to all users**, **placed near the video**, and **usable from the keyboard**. Respect `prefers-reduced-motion` too: don't autoplay when the user has asked for reduced motion.
 
-Additionally, be mindful of the type of video content you use as a media background--flashing lights, fast cuts (transitions between scenes), and fast-moving imagery are not appropriate for use behind your site's content. Slow-moving vignettes with minimal cuts are ideal.
+Choose background video carefully. Flashing lights, fast cuts, and fast-moving imagery don't belong behind page content. Slow vignettes with few cuts work best.
 {% endcallout %}
 
 {% callout 'warning' %}
 #### Media background videos on mobile devices
 
-Keep in mind that iOS Safari and Chrome for Android have stricter requirements for allowing autoplaying videos to load than most desktop browsers.  See [this document on Webkit `<video>` policies](https://webkit.org/blog/6784/new-video-policies-for-ios/) and [this document on Autoplay policies in Chrome](https://developers.google.com/web/updates/2017/09/autoplay-policy-changes) for more information.
+Mobile browsers only autoplay video that is muted, so always include the `muted` and `playsinline` attributes. Add a [`poster` image](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video#poster) as well. It shows while the video loads and on devices with data-saving settings that block video.
 
-The best way to ensure your videos work as expected on mobile devices is to always include the `muted` and `playsinline` attributes on your `<video>` elements.  Additionally, we strongly recommend providing a [`poster` image](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video#attr-poster) to accommodate devices that enable "data saving" features (such as [Chrome for Android's Data Saver setting](https://developer.chrome.com/multidevice/data-compression), which will not display video at all when enabled, but will still show poster images).  Poster images are also good to have on desktop browsers, to use as a placeholder until the video finishes loading in.
-
-Finally, **be mindful of your video's filesize**--excessively large media background videos will slow down your website, which is harmful to the user experience, hurts SEO, and drains your users' device battery and data usage.  Make sure your video file is optimized for web; compression tools such as [ffmpeg](https://www.ffmpeg.org/) can help reduce your video's filesize significantly when used properly.  If you have the ability to use a static image instead of video on mobile devices, we encourage you to do so.
+**Keep the video file small.** Large background videos slow the page, hurt search ranking, and use up visitors' data and battery. Compress the file for the web (tools such as [ffmpeg](https://www.ffmpeg.org/) help), and consider a still image on phones.
 {% endcallout %}
 
 ### Object-fit
 
-An `object-fit` utility class is **required** for the media background to scale properly.  The following options are available; for more information on how they behave, see [https://css-tricks.com/almanac/properties/o/object-fit/](https://css-tricks.com/almanac/properties/o/object-fit/):
+`.media-background` uses `object-fit: cover` by default, which fills the container and crops the edges. To change that, add one of Bootstrap's object-fit classes:
+
+- `.object-fit-cover` (the default for media backgrounds)
 - `.object-fit-contain`
-- `.object-fit-cover`
 - `.object-fit-fill`
-- `.object-fit-none` (unsets an existing object-fit rule)
-- `.object-fit-scale-down`
+- `.object-fit-scale`
+- `.object-fit-none`
+
+v1's `.object-fit-scale-down` is `.object-fit-scale` in Bootstrap 5. v1's `.object-fit-none` unset the rule; Bootstrap's sets `object-fit: none`, which shows the media at its natural size. Each class also has responsive forms, such as `.object-fit-md-contain`. See [MDN's `object-fit` reference](https://developer.mozilla.org/en-US/docs/Web/CSS/object-fit) for how each value behaves.
 
 ### Object-position
 
-Custom `object-position` values are supported by media backgrounds, but for full cross-browser support, they must also be added to the media background elements using the `data-object-position` attribute (so that the polyfill can apply them in IE/Edge).  See the [polyfill documentation](https://github.com/constancecchen/object-fit-polyfill#usage) for more information.
+Set `object-position` inline or in your own CSS to control which part of the media stays in view when it's cropped. The `data-object-position` attribute that v1's polyfill needed is no longer required.
 
 {% highlight 'html' %}
-<img class="media-background object-fit-contain" style="object-position: 0 50%;" data-object-position="0 50%">
+<img class="media-background" src="..." alt="" style="object-position: 0 50%;">
 {% endhighlight %}
 
 
 ## Dynamic media background insertion
 
-Any media backgrounds added to the DOM after the page has finished loading will need to re-trigger the object-fit polyfill by using Athena's mediaBackground plugin.  After dynamically inserting the new element into the dom, simply call:
-
-{% highlight 'javascript' %}
-$('#my-media-background').mediaBackground();
-{% endhighlight %}
-
-...where `$('#my-media-background')` is a valid element with class `.media-background`.
+Media backgrounds added to the page after it loads work with no setup. v1's `mediaBackground` jQuery plugin is removed.

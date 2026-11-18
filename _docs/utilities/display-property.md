@@ -1,10 +1,11 @@
 ---
 layout: docs
 title: Display property
+description: Change the display value of an element, by breakpoint and for print, with responsive display utilities.
 tags: utilities
 ---
 
-Change the value of the [`display` property](https://developer.mozilla.org/en-US/docs/Web/CSS/display) with our responsive display utility classes. We purposely support only a subset of all possible values for `display`. Classes can be combined for various effects as you need.
+Change the value of the [`display` property](https://developer.mozilla.org/en-US/docs/Web/CSS/display) with responsive display utility classes. Only a subset of `display` values is supported. Combine classes as needed.
 
 
 ## Contents
@@ -12,16 +13,14 @@ Change the value of the [`display` property](https://developer.mozilla.org/en-US
 {:toc}
 
 
-## Display classes
+## Notation
 
-### Notation
+Display classes that apply to all [breakpoints]({{ '/layout/overview' | url }}#responsive-breakpoints), from `xs` to `xl`, have no breakpoint abbreviation, because they apply from `min-width: 0` up. The other breakpoints include an abbreviation.
 
-Display utility classes that apply to all [breakpoints]({{ '/layout/overview' | url }}#responsive-breakpoints), from `xs` to `xl`, have no breakpoint abbreviation in them. This is because those classes are applied from `min-width: 0;` and up, and thus are not bound by a media query. The remaining breakpoints, however, do include a breakpoint abbreviation.
-
-As such, the classes are named using the format:
+Classes are named using the format:
 
 * `.d-{value}` for `xs`
-* `.d-{breakpoint}-{value}` for `sm`, `md`, `lg`, and `xl`.
+* `.d-{breakpoint}-{value}` for `sm`, `md`, `lg`, and `xl`
 
 Where *value* is one of:
 
@@ -29,171 +28,83 @@ Where *value* is one of:
 * `inline`
 * `inline-block`
 * `block`
+* `grid`
+* `inline-grid`
 * `table`
 * `table-cell`
+* `table-row`
 * `flex`
 * `inline-flex`
 
-The media queries effect screen widths with the given breakpoint *or larger*. For example, `.d-lg-none` sets `display: none;` on both `lg` and `xl` screens.
+Each class applies at its breakpoint *and wider*. For example, `.d-lg-none` sets `display: none;` on both `lg` and `xl` screens. Athena has no `xxl` breakpoint.
 
 
-### Examples
+## Examples
 
-{% example html %}
+{% example %}
 <div class="d-inline p-2 bg-primary">d-inline</div>
-<div class="d-inline p-2 bg-inverse">d-inline</div>
+<div class="d-inline p-2 bg-secondary">d-inline</div>
 {% endexample %}
 
-{% example html %}
+{% example %}
 <span class="d-block p-2 bg-primary">d-block</span>
-<span class="d-block p-2 bg-inverse">d-block</span>
+<span class="d-block p-2 bg-secondary">d-block</span>
 {% endexample %}
 
 
-## Responsive hiding classes
+## Hiding elements
 
-For convenience, you can use `.hidden-*-up` and `.hidden-*-down` classes for showing and hiding content by breakpoint, as an alternative to combining multiple `.d-*` classes.
+Use `.d-none` with a responsive `.d-*` class to show or hide an element by breakpoint. These replace v1's `.hidden-*-up` and `.hidden-*-down` classes.
 
-Try to use these on a limited basis and avoid creating entirely different versions of the same site. Instead, use them to complement each device's presentation.
+To hide an element at a breakpoint and wider, add `.d-{breakpoint}-none`. To show it only at a breakpoint and wider, combine `.d-none` with `.d-{breakpoint}-block` (or another display value). To show it only within a range, combine both. For example, `.d-none .d-md-block .d-xl-none` shows an element on medium and large screens only.
 
-###  Available classes
+Use these sparingly. Don't build separate versions of the same content for each screen size.
 
-* The `.hidden-*-up` classes hide the element when the viewport is at the given breakpoint or wider. For example, `.hidden-md-up` hides an element on medium, large, and extra-large viewports. They can be considered aliases to `.d-*-none` classes.
-* The `.hidden-*-down` classes hide the element when the viewport is at the given breakpoint or smaller. For example, `.hidden-md-down` hides an element on extra-small, small, and medium viewports.
-* You can combine one `.hidden-*-up` class with one `.hidden-*-down` class to show an element only on a given interval of screen sizes. For example, `.hidden-sm-down.hidden-xl-up` shows the element only on medium and large viewports. Using multiple `.hidden-*-up` classes or multiple `.hidden-*-down` classes is redundant and pointless.
-
-<table class="table table-bordered table-striped responsive-utilities table-responsive">
+<table class="table table-bordered table-striped responsive-utilities">
   <thead>
     <tr>
-      <th></th>
-      <th>
-        Extra small devices
-        <small>Portrait phones (&lt;544px)</small>
-      </th>
-      <th>
-        Small devices
-        <small>Landscape phones (&ge;544px - &lt;768px)</small>
-      </th>
-      <th>
-        Medium devices
-        <small>Tablets (&ge;768px - &lt;992px)</small>
-      </th>
-      <th>
-        Large devices
-        <small>Desktops (&ge;992px - &lt;1200px)</small>
-      </th>
-      <th>
-        Extra large devices
-        <small>Desktops (&ge;1200px)</small>
-      </th>
+      <th scope="col">Screen size</th>
+      <th scope="col">Class</th>
     </tr>
   </thead>
   <tbody>
-    <tr>
-      <th scope="row"><code>.hidden-xs-down</code></th>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-visible">Visible</td>
-      <td class="is-visible">Visible</td>
-      <td class="is-visible">Visible</td>
-      <td class="is-visible">Visible</td>
-    </tr>
-    <tr>
-      <th scope="row"><code>.hidden-sm-down</code></th>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-visible">Visible</td>
-      <td class="is-visible">Visible</td>
-      <td class="is-visible">Visible</td>
-    </tr>
-    <tr>
-      <th scope="row"><code>.hidden-md-down</code></th>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-visible">Visible</td>
-      <td class="is-visible">Visible</td>
-    </tr>
-    <tr>
-      <th scope="row"><code>.hidden-lg-down</code></th>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-visible">Visible</td>
-    </tr>
-    <tr>
-      <th scope="row"><code>.hidden-xl-down</code></th>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-    </tr>
-    <tr>
-      <th scope="row"><code>.hidden-xs-up</code></th>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-    </tr>
-    <tr>
-      <th scope="row"><code>.hidden-sm-up</code></th>
-      <td class="is-visible">Visible</td>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-    </tr>
-    <tr>
-      <th scope="row"><code>.hidden-md-up</code></th>
-      <td class="is-visible">Visible</td>
-      <td class="is-visible">Visible</td>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-    </tr>
-    <tr>
-      <th scope="row"><code>.hidden-lg-up</code></th>
-      <td class="is-visible">Visible</td>
-      <td class="is-visible">Visible</td>
-      <td class="is-visible">Visible</td>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-    </tr>
-    <tr>
-      <th scope="row"><code>.hidden-xl-up</code></th>
-      <td class="is-visible">Visible</td>
-      <td class="is-visible">Visible</td>
-      <td class="is-visible">Visible</td>
-      <td class="is-visible">Visible</td>
-      <td class="is-hidden">Hidden</td>
-    </tr>
+    <tr><td>Hidden on all</td><td><code>.d-none</code></td></tr>
+    <tr><td>Hidden only on xs</td><td><code>.d-none .d-sm-block</code></td></tr>
+    <tr><td>Hidden only on sm</td><td><code>.d-sm-none .d-md-block</code></td></tr>
+    <tr><td>Hidden only on md</td><td><code>.d-md-none .d-lg-block</code></td></tr>
+    <tr><td>Hidden only on lg</td><td><code>.d-lg-none .d-xl-block</code></td></tr>
+    <tr><td>Hidden only on xl</td><td><code>.d-xl-none</code></td></tr>
+    <tr><td>Visible on all</td><td><code>.d-block</code></td></tr>
+    <tr><td>Visible only on xs</td><td><code>.d-block .d-sm-none</code></td></tr>
+    <tr><td>Visible only on sm</td><td><code>.d-none .d-sm-block .d-md-none</code></td></tr>
+    <tr><td>Visible only on md</td><td><code>.d-none .d-md-block .d-lg-none</code></td></tr>
+    <tr><td>Visible only on lg</td><td><code>.d-none .d-lg-block .d-xl-none</code></td></tr>
+    <tr><td>Visible only on xl</td><td><code>.d-none .d-xl-block</code></td></tr>
   </tbody>
 </table>
+
+To map v1 classes: `.hidden-{bp}-up` is `.d-{bp}-none`, and `.hidden-{bp}-down` is `.d-none` plus `.d-{next bp}-block`. For example, `.hidden-sm-down` is `.d-none .d-md-block`.
 
 ### Test cases
 
-Resize your browser or load on different devices to test the responsive utility classes.
-
-Green checkmarks indicate the element **is visible** in your current viewport.
+Resize your browser or load the page on different devices to test these classes. Green checkmarks show what's visible at your current viewport.
 
 <div class="row responsive-utilities-test visible-on">
   <div class="col-6 col-sm-3">
-    <span class="hidden-sm-up visible">&#10004; Visible on extra small</span>
-    <span class="hidden-xs-down not-visible">Extra small</span>
+    <span class="d-sm-none visible">&#10004; Visible on extra small</span>
+    <span class="d-none d-sm-block not-visible">Extra small</span>
   </div>
   <div class="col-6 col-sm-3">
-    <span class="hidden-md-up visible">&#10004; Visible on small or narrower</span>
-    <span class="hidden-sm-down not-visible">Small or narrower</span>
+    <span class="d-md-none visible">&#10004; Visible on small or narrower</span>
+    <span class="d-none d-md-block not-visible">Small or narrower</span>
   </div>
   <div class="col-6 col-sm-3">
-    <span class="hidden-lg-up visible">&#10004; Visible on medium or narrower</span>
-    <span class="hidden-md-down not-visible">Medium or narrower</span>
+    <span class="d-lg-none visible">&#10004; Visible on medium or narrower</span>
+    <span class="d-none d-lg-block not-visible">Medium or narrower</span>
   </div>
   <div class="col-6 col-sm-3">
-    <span class="hidden-xl-up visible">&#10004; Visible on large or narrower</span>
-    <span class="hidden-lg-down not-visible">Large or narrower</span>
+    <span class="d-xl-none visible">&#10004; Visible on large or narrower</span>
+    <span class="d-none d-xl-block not-visible">Large or narrower</span>
   </div>
 </div>
 
@@ -201,83 +112,44 @@ Green checkmarks indicate the element **is visible** in your current viewport.
 
 <div class="row responsive-utilities-test visible-on">
   <div class="col-6 col-sm-3">
-    <span class="hidden-xs-down visible">&#10004; Visible on small or wider</span>
-    <span class="hidden-sm-up not-visible">Small or wider</span>
+    <span class="d-none d-sm-block visible">&#10004; Visible on small or wider</span>
+    <span class="d-sm-none not-visible">Small or wider</span>
   </div>
   <div class="col-6 col-sm-3">
-    <span class="hidden-sm-down visible">&#10004; Visible on medium or wider</span>
-    <span class="hidden-md-up not-visible">Medium or wider</span>
+    <span class="d-none d-md-block visible">&#10004; Visible on medium or wider</span>
+    <span class="d-md-none not-visible">Medium or wider</span>
   </div>
   <div class="col-6 col-sm-3">
-    <span class="hidden-md-down visible">&#10004; Visible on large or wider</span>
-    <span class="hidden-lg-up not-visible">Large or wider</span>
+    <span class="d-none d-lg-block visible">&#10004; Visible on large or wider</span>
+    <span class="d-lg-none not-visible">Large or wider</span>
   </div>
   <div class="col-6 col-sm-3">
-    <span class="hidden-lg-down visible">&#10004; Visible on extra large</span>
-    <span class="hidden-xl-up not-visible">Extra large</span>
-  </div>
-</div>
-
-<hr>
-
-<div class="row responsive-utilities-test visible-on">
-  <div class="col-6 col-sm-4">
-    <span class="hidden-sm-up visible">&#10004; Your viewport is exactly extra small</span>
-    <span class="hidden-xs-down not-visible">Your viewport is NOT exactly extra small</span>
-  </div>
-  <div class="col-6 col-sm-4">
-    <span class="hidden-xs-down hidden-md-up visible">&#10004; Your viewport is exactly small</span>
-    <span class="hidden-sm-only not-visible">Your viewport is NOT exactly small</span>
-  </div>
-  <div class="col-6 col-sm-4">
-    <span class="hidden-sm-down hidden-lg-up visible">&#10004; Your viewport is exactly medium</span>
-    <span class="hidden-md-only not-visible">Your viewport is NOT exactly medium</span>
-  </div>
-  </div>
-
-<div class="row responsive-utilities-test visible-on">
-  <div class="col-6 col-sm-4">
-    <span class="hidden-md-down hidden-xl-up visible">&#10004; Your viewport is exactly large</span>
-    <span class="hidden-lg-only not-visible">Your viewport is NOT exactly large</span>
-  </div>
-  <div class="col-6 col-sm-4">
-    <span class="hidden-lg-down visible">&#10004; Your viewport is exactly extra large</span>
-    <span class="hidden-xl-only not-visible">Your viewport is NOT exactly extra large</span>
+    <span class="d-none d-xl-block visible">&#10004; Visible on extra large</span>
+    <span class="d-xl-none not-visible">Extra large</span>
   </div>
 </div>
 
 
-## Print visibility classes
+## Display in print
 
-<p>Similar to the responsive hiding classes noted above, use these for toggling content for print.</p>
-<table class="table table-bordered table-striped responsive-utilities table-responsive">
+Change an element's `display` when printing with `.d-print-{value}`. The values are the same as above. These replace v1's `.visible-print-*` and `.hidden-print` classes.
+
+{% example %}
+<div class="d-print-none">Screen only (hidden when printed)</div>
+<div class="d-none d-print-block">Print only (hidden on screen)</div>
+<div class="d-none d-lg-block d-print-block">Hidden up to large on screen, but always shown when printed</div>
+{% endexample %}
+
+<table class="table table-bordered">
   <thead>
-    <tr>
-      <th>Class</th>
-      <th>Browser</th>
-      <th>Print</th>
-    </tr>
+    <tr><th scope="col">v1 class</th><th scope="col">v2 class</th></tr>
   </thead>
   <tbody>
-    <tr>
-      <th><code>.visible-print-block</code></th>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-visible">Visible<br>(as <code>display: block</code>)</td>
-    </tr>
-    <tr>
-      <th><code>.visible-print-inline</code></th>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-visible">Visible<br>(as <code>display: inline</code>)</td>
-    </tr>
-    <tr>
-      <th><code>.visible-print-inline-block</code></th>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-visible">Visible<br>(as <code>display: inline-block</code>)</td>
-    </tr>
-    <tr>
-      <th><code>.hidden-print</code></th>
-      <td class="is-visible">Visible</td>
-      <td class="is-hidden">Hidden</td>
-    </tr>
+    <tr><td><code>.hidden-print</code></td><td><code>.d-print-none</code></td></tr>
+    <tr><td><code>.visible-print-block</code></td><td><code>.d-none .d-print-block</code></td></tr>
+    <tr><td><code>.visible-print-inline</code></td><td><code>.d-none .d-print-inline</code></td></tr>
+    <tr><td><code>.visible-print-inline-block</code></td><td><code>.d-none .d-print-inline-block</code></td></tr>
   </tbody>
 </table>
+
+To hide something visually but keep it for screen readers, use [`.visually-hidden`]({{ '/utilities/screenreaders' | url }}), not `.d-none`.

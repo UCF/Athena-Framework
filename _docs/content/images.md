@@ -5,7 +5,7 @@ description: Documentation and examples for styling images with Athena.
 tags: content
 ---
 
-Opt your images into responsive behavior (so they never become larger than their parent elements) and add lightweight styles to them—all via classes.
+Opt your images into responsive behavior (so they never become larger than their parent elements) and add lightweight styles to them, all with classes.
 
 
 ## Contents
@@ -15,71 +15,75 @@ Opt your images into responsive behavior (so they never become larger than their
 
 ## Responsive images
 
-Responsive behavior for images in Athena is opt-in, via the `.img-fluid` class. `max-width: 100%;` and `height: auto;` are applied to the image so that it scales with the parent element.
+Responsive behavior for images is opt-in, with the `.img-fluid` class. It applies `max-width: 100%;` and `height: auto;` so the image scales with its parent element.
 
 <div class="afd-example">
   <img data-src="holder.js/100px250" class="img-fluid" alt="Generic responsive image">
 </div>
 
 {% highlight 'html' %}
-<img src="..." class="img-fluid" alt="Responsive image">
+<img src="..." class="img-fluid" alt="...">
 {% endhighlight %}
+
+`.img-fluid` scales an image down but doesn't reduce its file size. The UCF brand's guidance for web images is no more than 300KB and 1920px wide for hero images, and no more than 150KB and 1200px wide for inline images. Use `srcset` or a `<picture>` element to serve smaller files to smaller screens.
 
 
 ## Image thumbnails
 
-In addition to our [border-radius utilities]({{ '/utilities/borders' | url }}), you can use `.img-thumbnail` to give an image a rounded 1px border appearance.
+Use `.img-thumbnail` to give an image a 1px border with a little padding. Like everything in Athena, thumbnails have square corners.
 
 <div class="afd-example afd-example-images">
-  <img data-src="holder.js/200x200" class="img-thumbnail" alt="A generic square placeholder image with a white border around it, making it resemble a photograph taken with an old instant camera">
+  <img data-src="holder.js/200x200" class="img-thumbnail" alt="A generic square placeholder image with a thin border around it">
 </div>
 
 {% highlight 'html' %}
-<img src="..." alt="..." class="img-thumbnail">
+<img src="..." class="img-thumbnail" alt="...">
 {% endhighlight %}
+
+Athena's border radius is `0` throughout, so Bootstrap's `.rounded` classes have no visible effect, and `.rounded-circle` and `.rounded-pill` are not included. Use the [border utilities]({{ '/utilities/borders' | url }}) for other border styles.
 
 
 ## Aligning images
 
-Align images with the [helper float classes]({{ '/utilities/float' | url }}#responsive-floats) or [text alignment classes]({{ '/utilities/typography' | url }}#text-alignment). `block`-level images can be centered using [the `.mx-auto` margin utility class]({{ '/utilities/spacing' | url }}#horizontal-centering).
+Align images with the [float utilities]({{ '/utilities/float' | url }}) or [text alignment utilities]({{ '/utilities/typography' | url }}#text-alignment). Center block-level images with [the `.mx-auto` margin utility]({{ '/utilities/spacing' | url }}#horizontal-centering).
 
 <div class="afd-example afd-example-images">
-  <img data-src="holder.js/200x200" class="rounded float-left" alt="A generic square placeholder image with rounded corners">
-  <img data-src="holder.js/200x200" class="rounded float-right" alt="A generic square placeholder image with rounded corners">
+  <img data-src="holder.js/200x200" class="float-start" alt="A generic square placeholder image">
+  <img data-src="holder.js/200x200" class="float-end" alt="A generic square placeholder image">
 </div>
 
 {% highlight 'html' %}
-<img src="..." class="rounded float-left" alt="...">
-<img src="..." class="rounded float-right" alt="...">
+<img src="..." class="float-start" alt="...">
+<img src="..." class="float-end" alt="...">
 {% endhighlight %}
 
 <div class="afd-example afd-example-images">
-  <img data-src="holder.js/200x200" class="rounded mx-auto d-block" alt="A generic square placeholder image with rounded corners">
+  <img data-src="holder.js/200x200" class="mx-auto d-block" alt="A generic square placeholder image">
 </div>
 
 {% highlight 'html' %}
-<img src="..." class="rounded mx-auto d-block" alt="...">
+<img src="..." class="mx-auto d-block" alt="...">
 {% endhighlight %}
 
 <div class="afd-example afd-example-images">
   <div class="text-center">
-    <img data-src="holder.js/200x200" class="rounded" alt="A generic square placeholder image with rounded corners">
+    <img data-src="holder.js/200x200" alt="A generic square placeholder image">
   </div>
 </div>
 
 {% highlight 'html' %}
 <div class="text-center">
-  <img src="..." class="rounded" alt="...">
+  <img src="..." alt="...">
 </div>
 {% endhighlight %}
 
 
 ## Picture elements
 
-If you are using the `<picture>` element to specify multiple `<source>` elements for a specific `<img>`, make sure to add the `.img-*` classes to the `<img>` and not to the `<picture>` tag.
+If you use the `<picture>` element to specify multiple `<source>` elements for an `<img>`, add the `.img-*` classes to the `<img>`, not to the `<picture>` tag.
 
 {% highlight 'html' %}
-​<picture>
+<picture>
   <source srcset="...">
   <img src="..." class="img-fluid img-thumbnail" alt="...">
 </picture>

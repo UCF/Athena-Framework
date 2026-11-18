@@ -16,7 +16,7 @@ List groups are a flexible and powerful component for displaying a series of con
 ## Basic example
 The most basic list group is an unordered list with list items and the proper classes. Build upon it with the options that follow, or with your own CSS as needed.
 
-{% example html %}
+{% example %}
 <ul class="list-group">
   <li class="list-group-item">Cras justo odio</li>
   <li class="list-group-item">Dapibus ac facilisis in</li>
@@ -29,11 +29,11 @@ The most basic list group is an unordered list with list items and the proper cl
 
 ## Active items
 
-Add `.active` to a `.list-group-item` to indicate the current active selection.
+Add `.active` to a `.list-group-item` to indicate the current active selection. In Athena, the active item uses Bold Gold with black text. Add `aria-current="true"` so assistive technologies announce it.
 
-{% example html %}
+{% example %}
 <ul class="list-group">
-  <li class="list-group-item active">Cras justo odio</li>
+  <li class="list-group-item active" aria-current="true">Cras justo odio</li>
   <li class="list-group-item">Dapibus ac facilisis in</li>
   <li class="list-group-item">Morbi leo risus</li>
   <li class="list-group-item">Porta ac consectetur ac</li>
@@ -44,11 +44,11 @@ Add `.active` to a `.list-group-item` to indicate the current active selection.
 
 ## Disabled items
 
-Add `.disabled` to a `.list-group-item` to make it _appear_ disabled. Note that some elements with `.disabled` will also require custom JavaScript to fully disable their click events (e.g., links).
+Add `.disabled` to a `.list-group-item` to make it _appear_ disabled, and add `aria-disabled="true"`. Some elements with `.disabled` also need custom JavaScript to fully disable their click events (for example, links).
 
-{% example html %}
+{% example %}
 <ul class="list-group">
-  <li class="list-group-item disabled">Cras justo odio</li>
+  <li class="list-group-item disabled" aria-disabled="true">Cras justo odio</li>
   <li class="list-group-item">Dapibus ac facilisis in</li>
   <li class="list-group-item">Morbi leo risus</li>
   <li class="list-group-item">Porta ac consectetur ac</li>
@@ -63,23 +63,23 @@ Use `<a>`s or `<button>`s to create _actionable_ list group items with hover, di
 
 Be sure to **not use the standard `.btn` classes here**.
 
-{% example html %}
+{% example %}
 <div class="list-group">
-  <a href="#" class="list-group-item active">
+  <a href="#" class="list-group-item list-group-item-action active" aria-current="true">
     Cras justo odio
   </a>
   <a href="#" class="list-group-item list-group-item-action">Dapibus ac facilisis in</a>
   <a href="#" class="list-group-item list-group-item-action">Morbi leo risus</a>
   <a href="#" class="list-group-item list-group-item-action">Porta ac consectetur ac</a>
-  <a href="#" class="list-group-item list-group-item-action disabled">Vestibulum at eros</a>
+  <a class="list-group-item list-group-item-action disabled" aria-disabled="true">Vestibulum at eros</a>
 </div>
 {% endexample %}
 
-With `<button>`s, you can also make use of the `disabled` attribute instead of the `.disabled` class. Sadly, `<a>`s don't support the disabled attribute.
+With `<button>`s, you can use the `disabled` attribute instead of the `.disabled` class. `<a>`s don't support the `disabled` attribute, so for a disabled link, remove its `href` and add `aria-disabled="true"` as shown above.
 
-{% example html %}
+{% example %}
 <div class="list-group">
-  <button type="button" class="list-group-item list-group-item-action active">
+  <button type="button" class="list-group-item list-group-item-action active" aria-current="true">
     Cras justo odio
   </button>
   <button type="button" class="list-group-item list-group-item-action">Dapibus ac facilisis in</button>
@@ -94,7 +94,7 @@ With `<button>`s, you can also make use of the `disabled` attribute instead of t
 
 Add `.list-group-flush` to remove outer borders and render list group items edge-to-edge in a parent container (e.g., cards).
 
-{% example html %}
+{% example %}
 <ul class="list-group list-group-flush">
   <li class="list-group-item">Cras justo odio</li>
   <li class="list-group-item">Dapibus ac facilisis in</li>
@@ -105,13 +105,41 @@ Add `.list-group-flush` to remove outer borders and render list group items edge
 {% endexample %}
 
 
+## Numbered
+
+Add `.list-group-numbered` to an `<ol class="list-group">` to number the items with a CSS counter.
+
+{% example %}
+<ol class="list-group list-group-numbered">
+  <li class="list-group-item">Submit your application</li>
+  <li class="list-group-item">Send official transcripts</li>
+  <li class="list-group-item">Pay the enrollment deposit</li>
+</ol>
+{% endexample %}
+
+
+## Horizontal
+
+Add `.list-group-horizontal` to lay items out in a row at all breakpoints, or `.list-group-horizontal-{sm|md|lg|xl}` to switch to a row from that breakpoint up. Athena has no `xxl` breakpoint. Horizontal list groups can't be combined with `.list-group-flush`.
+
+{% example %}
+<ul class="list-group list-group-horizontal-md">
+  <li class="list-group-item">An item</li>
+  <li class="list-group-item">A second item</li>
+  <li class="list-group-item">A third item</li>
+</ul>
+{% endexample %}
+
 ## Contextual classes
 
-Use contextual classes to style list items with a stateful background and color.
+Use contextual classes to style list items with a stateful background and color. A variant is generated for every theme color, including Athena's `default`.
 
-{% example html %}
+{% example %}
 <ul class="list-group">
   <li class="list-group-item">Dapibus ac facilisis in</li>
+  <li class="list-group-item list-group-item-primary">Primary list group item</li>
+  <li class="list-group-item list-group-item-secondary">Secondary list group item</li>
+  <li class="list-group-item list-group-item-default">Default list group item</li>
   <li class="list-group-item list-group-item-success">Dapibus ac facilisis in</li>
   <li class="list-group-item list-group-item-info">Cras sit amet nibh libero</li>
   <li class="list-group-item list-group-item-warning">Porta ac consectetur ac</li>
@@ -121,7 +149,7 @@ Use contextual classes to style list items with a stateful background and color.
 
 Contextual classes also work with `.list-group-item-action`. Note the addition of the hover styles here not present in the previous example. Also supported is the `.active` state; apply it to indicate an active selection on a contextual list group item.
 
-{% example html %}
+{% example %}
 <div class="list-group">
   <a href="#" class="list-group-item list-group-item-action">Dapibus ac facilisis in</a>
   <a href="#" class="list-group-item list-group-item-action list-group-item-success">Dapibus ac facilisis in</a>
@@ -136,21 +164,21 @@ Contextual classes also work with `.list-group-item-action`. Note the addition o
 
 ## With badges
 
-Add badges to any list group item to show unread counts, activity, and more with the help of some [utilities]({{ '/utilities/flexbox' | url }}).
+Add [badges]({{ '/components/badge' | url }}) to any list group item to show unread counts, activity, and more with the help of some [flexbox utilities]({{ '/utilities/flexbox' | url }}). Badges have square corners in Athena v2; `.badge-pill` no longer exists.
 
-{% example html %}
+{% example %}
 <ul class="list-group">
   <li class="list-group-item d-flex justify-content-between align-items-center">
     Cras justo odio
-    <span class="badge badge-default badge-pill">14</span>
+    <span class="badge text-bg-secondary">14</span>
   </li>
   <li class="list-group-item d-flex justify-content-between align-items-center">
     Dapibus ac facilisis in
-    <span class="badge badge-default badge-pill">2</span>
+    <span class="badge text-bg-secondary">2</span>
   </li>
   <li class="list-group-item d-flex justify-content-between align-items-center">
     Morbi leo risus
-    <span class="badge badge-default badge-pill">1</span>
+    <span class="badge text-bg-secondary">1</span>
   </li>
 </ul>
 {% endexample %}
@@ -160,9 +188,9 @@ Add badges to any list group item to show unread counts, activity, and more with
 
 Add nearly any HTML within, even for linked list groups like the one below, with the help of [flexbox utilities]({{ '/utilities/flexbox' | url }}).
 
-{% example html %}
+{% example %}
 <div class="list-group">
-  <a href="#" class="list-group-item list-group-item-action flex-column align-items-start active">
+  <a href="#" class="list-group-item list-group-item-action active" aria-current="true">
     <div class="d-flex w-100 justify-content-between">
       <h5 class="mb-1">List group item heading</h5>
       <small>3 days ago</small>
@@ -170,21 +198,21 @@ Add nearly any HTML within, even for linked list groups like the one below, with
     <p class="mb-1">Donec id elit non mi porta gravida at eget metus. Maecenas sed diam eget risus varius blandit.</p>
     <small>Donec id elit non mi porta.</small>
   </a>
-  <a href="#" class="list-group-item list-group-item-action flex-column align-items-start">
+  <a href="#" class="list-group-item list-group-item-action">
     <div class="d-flex w-100 justify-content-between">
       <h5 class="mb-1">List group item heading</h5>
-      <small class="text-muted">3 days ago</small>
+      <small class="text-body-secondary">3 days ago</small>
     </div>
     <p class="mb-1">Donec id elit non mi porta gravida at eget metus. Maecenas sed diam eget risus varius blandit.</p>
-    <small class="text-muted">Donec id elit non mi porta.</small>
+    <small class="text-body-secondary">Donec id elit non mi porta.</small>
   </a>
-  <a href="#" class="list-group-item list-group-item-action flex-column align-items-start">
+  <a href="#" class="list-group-item list-group-item-action">
     <div class="d-flex w-100 justify-content-between">
       <h5 class="mb-1">List group item heading</h5>
-      <small class="text-muted">3 days ago</small>
+      <small class="text-body-secondary">3 days ago</small>
     </div>
     <p class="mb-1">Donec id elit non mi porta gravida at eget metus. Maecenas sed diam eget risus varius blandit.</p>
-    <small class="text-muted">Donec id elit non mi porta.</small>
+    <small class="text-body-secondary">Donec id elit non mi porta.</small>
   </a>
 </div>
 {% endexample %}

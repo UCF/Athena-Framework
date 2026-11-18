@@ -1,6 +1,7 @@
 ---
 layout: docs
 title: Flexbox
+description: Manage the layout, alignment, and sizing of flex containers and items with responsive flexbox utilities.
 tags: utilities
 ---
 
@@ -16,11 +17,11 @@ Quickly manage the layout, alignment, and sizing of grid columns, navigation, co
 
 Apply `display` utilities to create a flexbox container and transform **direct children elements** into flex items. Flex containers and items are able to be modified further with additional flex properties.
 
-{% example html %}
+{% example %}
 <div class="d-flex p-2 afd-highlight">I'm a flexbox container!</div>
 {% endexample %}
 
-{% example html %}
+{% example %}
 <div class="d-inline-flex p-2 afd-highlight">I'm an inline flexbox container!</div>
 {% endexample %}
 
@@ -37,7 +38,7 @@ Set the direction of flex items in a flex container with direction utilities. In
 
 Use `.flex-row` to set a horizontal direction (the browser default), or `.flex-row-reverse` to start the horizontal direction from the opposite side.
 
-{% example html %}
+{% example %}
 <div class="d-flex flex-row afd-highlight mb-3">
   <div class="p-2 afd-highlight">Flex item 1</div>
   <div class="p-2 afd-highlight">Flex item 2</div>
@@ -52,7 +53,7 @@ Use `.flex-row` to set a horizontal direction (the browser default), or `.flex-r
 
 Use `.flex-column` to set a vertical direction, or `.flex-column-reverse`  to start the vertical direction from the opposite side.
 
-{% example html %}
+{% example %}
 <div class="d-flex flex-column afd-highlight mb-3">
   <div class="p-2 afd-highlight">Flex item 1</div>
   <div class="p-2 afd-highlight">Flex item 2</div>
@@ -75,7 +76,7 @@ Responsive variations also exist for `flex-direction`.
 
 ## Justify content
 
-Use `justify-content` utilities on flexbox containers to change the alignment of flex items on the main axis (the x-axis to start, y-axis if `flex-direction: column`). Choose from `start` (browser default), `end`, `center`, `between`, or `around`.
+Use `justify-content` utilities on flexbox containers to change the alignment of flex items on the main axis (the x-axis to start, y-axis if `flex-direction: column`). Choose from `start` (browser default), `end`, `center`, `between`, `around`, or `evenly`.
 
 <div class="afd-example">
   <div class="d-flex justify-content-start afd-highlight mb-3">
@@ -98,7 +99,12 @@ Use `justify-content` utilities on flexbox containers to change the alignment of
     <div class="p-2 afd-highlight">Flex item</div>
     <div class="p-2 afd-highlight">Flex item</div>
   </div>
-  <div class="d-flex justify-content-around afd-highlight">
+  <div class="d-flex justify-content-around afd-highlight mb-3">
+    <div class="p-2 afd-highlight">Flex item</div>
+    <div class="p-2 afd-highlight">Flex item</div>
+    <div class="p-2 afd-highlight">Flex item</div>
+  </div>
+  <div class="d-flex justify-content-evenly afd-highlight">
     <div class="p-2 afd-highlight">Flex item</div>
     <div class="p-2 afd-highlight">Flex item</div>
     <div class="p-2 afd-highlight">Flex item</div>
@@ -111,6 +117,7 @@ Use `justify-content` utilities on flexbox containers to change the alignment of
 <div class="d-flex justify-content-center">...</div>
 <div class="d-flex justify-content-between">...</div>
 <div class="d-flex justify-content-around">...</div>
+<div class="d-flex justify-content-evenly">...</div>
 {% endhighlight %}
 
 Responsive variations also exist for `justify-content`.
@@ -120,7 +127,8 @@ Responsive variations also exist for `justify-content`.
 - `.justify-content{{ bp.abbr }}-end`
 - `.justify-content{{ bp.abbr }}-center`
 - `.justify-content{{ bp.abbr }}-between`
-- `.justify-content{{ bp.abbr }}-around`{% endfor %}
+- `.justify-content{{ bp.abbr }}-around`
+- `.justify-content{{ bp.abbr }}-evenly`{% endfor %}
 
 
 ## Align items
@@ -223,11 +231,52 @@ Responsive variations also exist for `align-self`.
 - `.align-self{{ bp.abbr }}-stretch`{% endfor %}
 
 
+## Fill
+
+Use `.flex-fill` on a series of sibling elements to make them take up all the available horizontal space, in proportion to their content.
+
+{% example %}
+<div class="d-flex afd-highlight">
+  <div class="p-2 flex-fill afd-highlight">Flex item with a lot of content</div>
+  <div class="p-2 flex-fill afd-highlight">Flex item</div>
+  <div class="p-2 flex-fill afd-highlight">Flex item</div>
+</div>
+{% endexample %}
+
+Responsive variations also exist for `flex-fill`.
+
+{% for bp in breakpoints %}
+- `.flex{{ bp.abbr }}-fill`{% endfor %}
+
+
+## Grow and shrink
+
+Use `.flex-grow-1` to let an item grow to fill the available space, and `.flex-shrink-1` to let it shrink when needed. `.flex-grow-0` and `.flex-shrink-0` turn these off.
+
+{% example %}
+<div class="d-flex afd-highlight mb-3">
+  <div class="p-2 flex-grow-1 afd-highlight">Flex item</div>
+  <div class="p-2 afd-highlight">Flex item</div>
+  <div class="p-2 afd-highlight">Third flex item</div>
+</div>
+<div class="d-flex afd-highlight">
+  <div class="p-2 w-100 afd-highlight">Flex item</div>
+  <div class="p-2 flex-shrink-1 afd-highlight">Flex item</div>
+</div>
+{% endexample %}
+
+Responsive variations also exist for `flex-grow` and `flex-shrink`.
+
+{% for bp in breakpoints %}
+- `.flex{{ bp.abbr }}-grow-0`, `.flex{{ bp.abbr }}-grow-1`
+- `.flex{{ bp.abbr }}-shrink-0`, `.flex{{ bp.abbr }}-shrink-1`{% endfor %}
+
+
 ## Auto margins
 
-Flexbox can do some pretty awesome things when you mix flex alignments with auto margins. Shown below are three examples of controlling flex items via auto margins: default (no auto margin), pushing two items to the right (`.mr-auto`), and pushing two items to the left (`.ml-auto`).
+Mixing flex alignment with auto margins gives you more control over item placement. Below are three examples of controlling flex items via auto margins: default (no auto margin), pushing two items to the end (`.me-auto`), and pushing two items to the start (`.ms-auto`).
 
-{% example html %}
+{% example %}
 <div class="d-flex afd-highlight mb-3">
   <div class="p-2 afd-highlight">Flex item</div>
   <div class="p-2 afd-highlight">Flex item</div>
@@ -235,7 +284,7 @@ Flexbox can do some pretty awesome things when you mix flex alignments with auto
 </div>
 
 <div class="d-flex afd-highlight mb-3">
-  <div class="mr-auto p-2 afd-highlight">Flex item</div>
+  <div class="me-auto p-2 afd-highlight">Flex item</div>
   <div class="p-2 afd-highlight">Flex item</div>
   <div class="p-2 afd-highlight">Flex item</div>
 </div>
@@ -243,19 +292,15 @@ Flexbox can do some pretty awesome things when you mix flex alignments with auto
 <div class="d-flex afd-highlight">
   <div class="p-2 afd-highlight">Flex item</div>
   <div class="p-2 afd-highlight">Flex item</div>
-  <div class="ml-auto p-2 afd-highlight">Flex item</div>
+  <div class="ms-auto p-2 afd-highlight">Flex item</div>
 </div>
 {% endexample %}
-
-### With justify-content
-
-**Unfortunately, IE 11 does not properly support auto margins on flex items whose parent has a non-default `justify-content` value.** [See this StackOverflow answer](https://stackoverflow.com/a/37535548) for more details.
 
 ### With align-items
 
 Move one flex item to the top or bottom of a container by mixing `align-items`, `flex-direction: column`, and `margin-top: auto` or `margin-bottom: auto`.
 
-{% example html %}
+{% example %}
 <div class="d-flex align-items-start flex-column afd-highlight mb-3" style="height: 200px;">
   <div class="mb-auto p-2 afd-highlight">Flex item</div>
   <div class="p-2 afd-highlight">Flex item</div>
@@ -359,22 +404,25 @@ Responsive variations also exist for `flex-wrap`.
 
 ## Order
 
-Change the _visual_ order of specific flex items with a handful of `order` utilities. We only provide options for making an item first or last, as well as a reset to use the DOM order. As `order` takes any integer value (e.g., `5`), add custom CSS for any additional values needed.
+Change the _visual_ order of flex items with `order` utilities. `.order-0` through `.order-5` set an explicit order, and `.order-first` and `.order-last` move an item to the start or end. For other values, add custom CSS.
 
-{% example html %}
+The visual order doesn't change the order screen readers and keyboard users follow, which is the source order. Use these classes for small layout adjustments, not to put content in a different reading order.
+
+{% example %}
 <div class="d-flex flex-nowrap afd-highlight">
-  <div class="flex-last p-2 afd-highlight">First flex item</div>
+  <div class="order-last p-2 afd-highlight">First flex item</div>
   <div class="p-2 afd-highlight">Second flex item</div>
-  <div class="flex-first p-2 afd-highlight">Third flex item</div>
+  <div class="order-first p-2 afd-highlight">Third flex item</div>
 </div>
 {% endexample %}
+
+v1's `.flex-first`, `.flex-last`, and `.flex-unordered` are now `.order-first`, `.order-last`, and `.order-0`.
 
 Responsive variations also exist for `order`.
 
 {% for bp in breakpoints %}
-- `.order{{ bp.abbr }}-first`
-- `.order{{ bp.abbr }}-last`
-- `.order{{ bp.abbr }}-unordered`{% endfor %}
+- `.order{{ bp.abbr }}-first`, `.order{{ bp.abbr }}-last`
+- `.order{{ bp.abbr }}-0` through `.order{{ bp.abbr }}-5`{% endfor %}
 
 
 ## Align content
@@ -529,5 +577,8 @@ Responsive variations also exist for `align-content`.
 - `.align-content{{ bp.abbr }}-start`
 - `.align-content{{ bp.abbr }}-end`
 - `.align-content{{ bp.abbr }}-center`
+- `.align-content{{ bp.abbr }}-between`
 - `.align-content{{ bp.abbr }}-around`
 - `.align-content{{ bp.abbr }}-stretch`{% endfor %}
+
+For space between flex items, use the [gap utilities]({{ '/utilities/spacing' | url }}#gap) on the container, or [stacks]({{ '/utilities/stacks' | url }}) for a vertical or horizontal layout in one class. Flexbox also replaces v1's media object; see the [migration guide]({{ '/migration' | url }}).

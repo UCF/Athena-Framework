@@ -1,10 +1,11 @@
 ---
 layout: docs
 title: Position
+description: Bootstrap 5's position, offset, and sticky utilities, plus Athena's responsive position classes.
 tags: utilities
 ---
 
-Position utilities are helpful for quickly placing a component outside the normal document flow, or for adjusting/defining the containing block for things like [stretched links]({{ '/utilities/stretched-links/' | url }}).
+Position utilities place an element outside the normal document flow, or set the containing block for things like [stretched links]({{ '/utilities/stretched-links/' | url }}). Bootstrap 5 provides the basic `position` values and edge offsets. Athena adds responsive classes that combine position, offsets, and `z-index`, so an element can be positioned at one breakpoint and back in the normal flow at another.
 
 
 ## Contents
@@ -12,148 +13,111 @@ Position utilities are helpful for quickly placing a component outside the norma
 {:toc}
 
 
-## Static
+## Position values
 
-Assign `position: static` to an element.  Note that directional position values previously set on the element (`top`, `right`, `bottom`, `left`) and `z-index` will have no effect.
+Bootstrap's position classes set `position` only. They aren't responsive.
 
 {% highlight 'html' %}
 <div class="position-static">...</div>
-{% endhighlight %}
-
-Responsive variations also exist for `.position-static`:
-
-- `.position-static`
-- `.position-sm-static`
-- `.position-md-static`
-- `.position-lg-static`
-- `.position-xl-static`
-
-
-## Relative
-
-Assign `position: relative` to an element.  This utility class also unsets any previously-set directional position values on the element (`top`, `right`, `bottom`, `left`), and `z-index` is reset (via `z-index: auto`).
-
-{% highlight 'html' %}
 <div class="position-relative">...</div>
+<div class="position-absolute">...</div>
+<div class="position-fixed">...</div>
+<div class="position-sticky">...</div>
 {% endhighlight %}
 
-Responsive variations also exist for `.position-relative`:
 
-- `.position-relative`
-- `.position-sm-relative`
-- `.position-md-relative`
-- `.position-lg-relative`
-- `.position-xl-relative`
+## Arrange elements
+
+Place an element with the edge classes `.top-*`, `.bottom-*`, `.start-*`, and `.end-*`. Each takes `0`, `50`, or `100` (percent). `.start` and `.end` replace left and right.
+
+{% example %}
+<div class="position-relative bg-body-tertiary" style="height: 160px;">
+  <div class="position-absolute top-0 start-0 bg-secondary p-2">Top start</div>
+  <div class="position-absolute top-0 end-0 bg-secondary p-2">Top end</div>
+  <div class="position-absolute bottom-0 start-0 bg-secondary p-2">Bottom start</div>
+  <div class="position-absolute bottom-0 end-0 bg-secondary p-2">Bottom end</div>
+</div>
+{% endexample %}
+
+### Center elements
+
+`.translate-middle` shifts an element back by half its own width and height, which centers it on its offset point. `.translate-middle-x` and `.translate-middle-y` work in one direction.
+
+{% example %}
+<div class="position-relative bg-body-tertiary" style="height: 160px;">
+  <div class="position-absolute top-50 start-50 translate-middle bg-primary p-2">Centered</div>
+</div>
+{% endexample %}
 
 
-## Absolute
+## Responsive position (Athena)
 
-Position an element at the top or bottom of its [containing block]({{ '/utilities/stretched-links/' | url }}#identifying-the-containing-block), from edge to edge. Keep in mind that an absolutely-positioned element without a containing block will be positioned relative to the document.
+These Athena classes apply at their breakpoint and wider. Each also has an unprefixed form for all screen sizes, except where noted.
 
-Note that `z-index` is reset with this class (via `z-index: auto`); if you need to adjust z-index stacking, you'll need custom CSS.
+### Static
 
-### Absolute Top
+`.position-{breakpoint}-static` sets `position: static`. Offsets (`top`, `right`, `bottom`, `left`) and `z-index` set on the element stop having an effect.
+
+{% for bp in breakpoints %}
+- `.position{{ bp.abbr }}-static`{% endfor %}
+
+### Relative
+
+`.position-{breakpoint}-relative` sets `position: relative` and also resets offsets (`inset: auto`) and `z-index: auto`, so it can undo an absolute or fixed class from a smaller breakpoint.
+
+The unprefixed `.position-relative` is Bootstrap's. It sets `position` only and doesn't reset offsets or `z-index`.
+
+{% for bp in breakpoints %}
+- `.position{{ bp.abbr }}-relative`{% endfor %}
+
+### Absolute top and bottom
+
+Place an element at the top or bottom of its [containing block]({{ '/utilities/stretched-links/' | url }}#identifying-the-containing-block), from edge to edge. Without a positioned ancestor, it's placed relative to the document. These classes set `z-index: auto`; adjust stacking with the [z-index utilities]({{ '/utilities/z-index' | url }}).
 
 {% highlight 'html' %}
 <div class="position-absolute-top">...</div>
-{% endhighlight %}
-
-Responsive variations also exist for `.position-absolute-top`:
-
-- `.position-absolute-top`
-- `.position-sm-absolute-top`
-- `.position-md-absolute-top`
-- `.position-lg-absolute-top`
-- `.position-xl-absolute-top`
-
-### Absolute Bottom
-
-{% highlight 'html' %}
 <div class="position-absolute-bottom">...</div>
 {% endhighlight %}
 
-Responsive variations also exist for `.position-absolute-bottom`:
+{% for bp in breakpoints %}
+- `.position{{ bp.abbr }}-absolute-top`, `.position{{ bp.abbr }}-absolute-bottom`{% endfor %}
 
-- `.position-absolute-bottom`
-- `.position-sm-absolute-bottom`
-- `.position-md-absolute-bottom`
-- `.position-lg-absolute-bottom`
-- `.position-xl-absolute-bottom`
+This example is absolute at `md` and wider and in the normal flow below that.
 
+{% example %}
+<div class="position-relative bg-body-tertiary" style="min-height: 120px;">
+  <div class="position-md-absolute-bottom bg-secondary p-2">Absolute bottom from md up</div>
+</div>
+{% endexample %}
 
-## Fixed
+### Fixed top and bottom
 
-Position an element at the top or bottom of the viewport, from edge to edge. Be sure you understand the ramifications of fixed position in your project; you may need to add aditional CSS.
+Place an element at the top or bottom of the viewport, from edge to edge. Fixed elements cover page content, so you may need to add padding to the `<body>` or another element to make room.
 
-### Fixed Top
+`.fixed-{breakpoint}-top` and `.fixed-{breakpoint}-bottom` are aliases for the same rules, kept from v1.
 
 {% highlight 'html' %}
 <div class="position-fixed-top">...</div>
-{% endhighlight %}
-
-You can also use the alias `.fixed-top` for backward compatibility with previous versions of Athena.
-
-Responsive variations also exist for `.position-fixed-top`/`.fixed-top`:
-
-- `.position-fixed-top`
-- `.position-sm-fixed-top`
-- `.position-md-fixed-top`
-- `.position-lg-fixed-top`
-- `.position-xl-fixed-top`
-- `.fixed-top`
-- `.fixed-sm-top`
-- `.fixed-md-top`
-- `.fixed-lg-top`
-- `.fixed-xl-top`
-
-### Fixed Bottom
-
-{% highlight 'html' %}
 <div class="position-fixed-bottom">...</div>
 {% endhighlight %}
 
-You can also use the alias `.fixed-bottom` for backward compatibility with previous versions of Athena.
-
-Responsive variations also exist for `.position-fixed-bottom`/`.fixed-bottom`:
-
-- `.position-fixed-bottom`
-- `.position-sm-fixed-bottom`
-- `.position-md-fixed-bottom`
-- `.position-lg-fixed-bottom`
-- `.position-xl-fixed-bottom`
-- `.fixed-bottom`
-- `.fixed-sm-bottom`
-- `.fixed-md-bottom`
-- `.fixed-lg-bottom`
-- `.fixed-xl-bottom`
+{% for bp in breakpoints %}
+- `.position{{ bp.abbr }}-fixed-top`, `.fixed{{ bp.abbr }}-top`
+- `.position{{ bp.abbr }}-fixed-bottom`, `.fixed{{ bp.abbr }}-bottom`{% endfor %}
 
 
 ## Sticky top
 
-Position an element at the top of the viewport, from edge to edge, but only after you scroll past it.
+`.sticky-top` keeps an element at the top of the viewport once you scroll past it. `.sticky-bottom` does the same at the bottom. Both have responsive forms, such as `.sticky-md-top`.
 
 {% highlight 'html' %}
-<div class="position-sticky-top">...</div>
+<div class="sticky-top">...</div>
+<div class="sticky-lg-top">...</div>
+<div class="sticky-bottom">...</div>
 {% endhighlight %}
 
-You can also use the alias `.sticky-top` for backward compatibility with previous versions of Athena.
+v1's `.position-sticky-top` is now `.sticky-top`. Every supported browser handles `position: sticky` natively, so v1's Stickyfill polyfill and `stickyTop` jQuery plugin are removed. Elements added after page load need no setup.
 
-{% callout 'warning' %}
-### Not compatible with other position utilities
-Note that responsive variants for the sticky top utility are currently not available, and the sticky top utility is not compatible with Athena's other position utilities.
-{% endcallout %}
+A sticky element sticks only within its parent, and an ancestor with `overflow: hidden` stops it from sticking. Don't combine sticky classes with Athena's other position classes on the same element.
 
-{% callout 'warning' %}
-### Polyfill for `position: sticky`
-The sticky top utility uses CSS's `position: sticky`, which is polyfilled in Athena using Stickyfill for full cross-browser support; however, we still recommend testing its usage thoroughly in [browsers that require the polyfill](http://caniuse.com/#search=sticky) to ensure it behaves properly.
-{% endcallout %}
-
-### Dynamic `.position-sticky-top` insertion
-
-For any sticky top element inserted into the document after it has finished loading, or for elements whose sticky top class was added to an element on-the-fly, you'll need to use Athena's stickyTop plugin to initialize polyfill support for that element:
-
-{% highlight 'javascript' %}
-$('#my-sticky-elem').stickyTop();
-{% endhighlight %}
-
-...where `#my-sticky-elem` is a valid element with the class `.position-sticky-top` or `.sticky-top`.
+For a full-width bar that should stay in view, use `.sticky-top` before reaching for a fixed class. It doesn't cover content until the user scrolls.

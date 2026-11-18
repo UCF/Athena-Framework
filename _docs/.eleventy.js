@@ -109,7 +109,7 @@ module.exports = function (eleventyConfig) {
     // remove our manual newline entity insertions in the code sample:
     highlighted = highlighted.replace(/&amp;NewLine;/g, '');
 
-    return `<div class="highlight"><pre><code class="${code_class}">${highlighted}</code></pre></div>`;
+    return `<div class="highlight"><pre tabindex="0"><code class="${code_class}">${highlighted}</code></pre></div>`;
   });
 
   //
@@ -138,7 +138,7 @@ module.exports = function (eleventyConfig) {
     // remove our manual newline entity insertions in the code sample:
     highlighted = highlighted.replace(/&amp;NewLine;/g, '');
 
-    return `<div class="afd-example">${content}</div><div class="highlight"><pre><code class="nohighlight">${highlighted}</code></pre></div>`;
+    return `<div class="afd-example">${content}</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">${highlighted}</code></pre></div>`;
   });
 
   //

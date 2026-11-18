@@ -1,16 +1,17 @@
 ---
 layout: docs
 title: Vertical alignment
+description: Change the vertical alignment of inline, inline-block, inline-table, and table cell elements.
 tags: utilities
 ---
 
-Change the alignment of elements with the [`vertical-alignment`](https://developer.mozilla.org/en-US/docs/Web/CSS/vertical-align) utilities. Please note that vertical-align only affects inline, inline-block, inline-table, and table cell elements.
+Change the alignment of elements with the [`vertical-align`](https://developer.mozilla.org/en-US/docs/Web/CSS/vertical-align) utilities. `vertical-align` affects only inline, inline-block, inline-table, and table cell elements. To align flex items, use the [flexbox utilities]({{ '/utilities/flexbox' | url }}).
 
-Choose from  `.align-baseline`, `.align-top`, `.align-middle`, `.align-bottom`, `.align-text-bottom`, and `.align-text-top` as needed.
+Choose from `.align-baseline`, `.align-top`, `.align-middle`, `.align-bottom`, `.align-text-bottom`, and `.align-text-top`.
 
 With inline elements:
 
-{% example html %}
+{% example %}
 <span class="align-baseline">baseline</span>
 <span class="align-top">top</span>
 <span class="align-middle">middle</span>
@@ -21,7 +22,7 @@ With inline elements:
 
 With table cells:
 
-{% example html %}
+{% example %}
 <table style="height: 100px;">
   <tbody>
     <tr>

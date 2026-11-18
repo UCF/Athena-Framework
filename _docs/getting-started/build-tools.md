@@ -6,7 +6,7 @@ tags: getting-started
 date: 2020-01-03 # for ordering purposes only
 ---
 
-If you choose to utilize Athena's source files in your project, they should be included using whatever build tools best suit your project, such as [Grunt](http://gruntjs.com/) or [Gulp](http://gulpjs.com/). However, regardless of the build tools you choose, they will need to build your project's front-end assets in such a way that preserves Athena's core code while applying your overrides in a non-destructive way. We've outlined some examples below using Gulp.
+If you choose to utilize Athena's source files in your project, they should be included using whatever build tools best suit your project, such as [Gulp](https://gulpjs.com/), [Vite](https://vitejs.dev/) or a plain [Sass](https://sass-lang.com/) command. However, regardless of the build tools you choose, they will need to build your project's front-end assets in such a way that preserves Athena's core code while applying your overrides in a non-destructive way. We've outlined some examples below using Gulp.
 
 
 ## Contents
@@ -46,7 +46,7 @@ Assuming a basic project structure that looks something like this:
 const gulp = require('gulp');
 const cleanCSS = require('gulp-clean-css');
 const rename = require('gulp-rename');
-const sass = require('gulp-sass');
+const sass = require('gulp-sass')(require('sass'));
 
 // Config
 let config = {
@@ -71,7 +71,13 @@ gulp.task('fonts', () => {
 gulp.task('css', () => {
   return gulp.src(`${config.src.scssPath}/my-project.scss`)
     .pipe(sass({
-      includePaths: [config.src.scssPath, config.packagesPath]
+      // node_modules must be on the load path: Athena imports Bootstrap 5
+      // from it.
+      loadPaths: [config.src.scssPath, config.packagesPath],
+      // Bootstrap 5.3 (and therefore Athena v2) still uses @import and
+      // Sass's global functions; silence those known deprecations.
+      quietDeps: true,
+      silenceDeprecations: ['import', 'global-builtin', 'color-functions', 'if-function']
     })
       .on('error', sass.logError))
     .pipe(cleanCSS())
@@ -91,8 +97,8 @@ gulp.task('default', gulp.series('fonts', 'css', 'js'));
 {% endhighlight %}
 
 With this setup, you could automate the process of setting up your front-end assets by:
-- running `npm install` to install all the packages in your `package.json` file (which should include `ucf-athena-framework`, `gulp`, `gulp-clean-css`, `gulp-rename`, and `gulp-sass` as dependencies),
-- then running `gulp-default` to perform all the file processing tasks in the gulpfile.
+- running `npm install` to install all the packages in your `package.json` file (which should include `ucf-athena-framework`, `bootstrap@5.3.9`, `gulp`, `gulp-clean-css`, `gulp-rename`, `gulp-sass` and `sass` as dependencies),
+- then running `npx gulp` to perform all the file processing tasks in the gulpfile.
 
 After running those build steps, your project would look something like:
 
@@ -139,7 +145,7 @@ The following sample Sass file imports _all_ of Athena's styles into the project
 @import 'my-project-variables';
 
 // Package assets
-@import './ucf-athena-framework/src/scss/framework';
+@import 'ucf-athena-framework/src/scss/framework';
 // @import './some-other-vendor-package/some-stylesheet';
 
 // Project styles
@@ -148,21 +154,20 @@ The following sample Sass file imports _all_ of Athena's styles into the project
 
 ### Including _just_ Athena variables and mixins in your project
 
-If you want to keep Athena contained to an individual file, but still have access to its variables and mixins, you'll need to import Athena's variable and mixin files into your stylesheet individually.
+To keep Athena's CSS in its own file but still use its variables and mixins in your Sass, import Athena's configuration file. It loads Athena's tokens and variables along with Bootstrap's functions, variables, maps and mixins, in the correct order, without emitting any CSS.
 
 {% highlight 'scss' %}
 // Project-specific variables
 @import 'my-project-variables';
 
-// Package assets
-@import './ucf-athena-framework/src/scss/variables';
-@import './ucf-athena-framework/src/scss/mixins';
+// Athena and Bootstrap variables, functions and mixins (no CSS output)
+@import 'ucf-athena-framework/src/scss/config';
 
 // Project styles
 @import 'my-project-styles';
 {% endhighlight %}
 
-{% callout 'danger' %}
-#### Importing Bootstrap variables/mixins prior to v1.0.2
-Prior to v1.0.2, these instructions recommended importing additional files from Athena's copy of Bootstrap when attempting to port in Athena's variables and mixins into your project.  **This is no longer recommended** and will result in Sass warnings being thrown when imported.  In v1.0.2 onward, you should only import the files as shown under "Package assets" in the example above.
+{% callout 'warning' %}
+#### Sass `@import` and Athena v3
+Bootstrap 5.3 uses Sass's `@import`, so Athena v2 does too, and Dart Sass prints deprecation warnings for it unless they're silenced as shown above. Bootstrap 6 moves to `@use` and `@forward`; Athena v3 will follow. Keep your own Sass free of dependencies on Athena's internal partials beyond `framework` and `config` to make that move easier.
 {% endcallout %}

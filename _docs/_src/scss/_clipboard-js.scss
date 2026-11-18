@@ -18,7 +18,7 @@
 
 .btn-clipboard {
   background-color: transparent;
-  color: $gray-darkest;
+  color: $gray-800;
   cursor: pointer;
   display: block;
   font-size: 75%;
@@ -29,7 +29,7 @@
   z-index: 10;
 
   &:hover {
-    background-color: $brand-complementary;
+    background-color: $black;
     color: $white;
   }
 }

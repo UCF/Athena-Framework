@@ -5,20 +5,16 @@ const esbuild      = require('esbuild');
 const fs           = require('fs');
 const gulp         = require('gulp');
 const autoprefixer = require('gulp-autoprefixer');
-const babel        = require('gulp-babel');
 const cleanCSS     = require('gulp-clean-css');
 const eslint       = require('gulp-eslint-new');
 const isFixed      = require('gulp-eslint-if-fixed');
 const header       = require('gulp-header');
 const gulpif       = require('gulp-if');
-const include      = require('gulp-include');
 const rename       = require('gulp-rename');
 const replace      = require('gulp-replace');
 const sass         = require('gulp-sass')(require('sass'));
-const uglify       = require('gulp-uglify');
 const lunr         = require('lunr');
 const merge        = require('merge');
-const path         = require('path');
 
 
 let config = {
@@ -58,7 +54,6 @@ let config = {
   },
   sync: false,
   syncOptions: {},
-  examplesCSSKey: '',
   examplesBaseURL: '/examples',
   docSync: false,
   docSyncOptions: {},
@@ -139,39 +134,6 @@ function lintJS(src, dest) {
     }))
     .pipe(eslint.format())
     .pipe(isFixed(dest));
-}
-
-// Concat and uglify js files through babel
-function buildJS(src, filename, dest, applyHeader, forceIncludePaths) {
-  dest = dest || config.dist.jsPath;
-  applyHeader = applyHeader || false;
-  forceIncludePaths = forceIncludePaths || false;
-
-  return gulp.src(src)
-    .pipe(gulpif(
-      forceIncludePaths,
-      include({
-        includePaths: [
-          path.dirname(src),
-          __dirname,
-          config.packagesPath
-        ]
-      }),
-      include()
-    ))
-    .on('error', console.log) // eslint-disable-line no-console
-    .pipe(babel())
-    .pipe(uglify({
-      output: {
-        // try to preserve non-standard headers (e.g. from objectFitPolyfill)
-        comments: /^(!|---)/
-      }
-    }))
-    .pipe(gulpif(applyHeader, header(config.prj.header, {
-      config: config
-    })))
-    .pipe(rename(filename))
-    .pipe(gulp.dest(dest));
 }
 
 // Generates a search index for the documentation.
@@ -351,10 +313,24 @@ gulp.task('docs-scss', () => {
   return buildCSS(`${config.docs.src.scssPath}/docs.scss`, 'docs.min.css', config.docs.dist.cssPath, true);
 });
 
-// Concat and uglify js files through babel
-gulp.task('docs-js', () => {
-  return buildJS(`${config.docs.src.jsPath}/docs.js`, 'docs.min.js', config.docs.dist.jsPath, false, true);
-});
+// Bundle docs js with esbuild, and copy the framework bundle alongside it
+gulp.task('docs-js', gulp.parallel(
+  () => {
+    return esbuild.build({
+      entryPoints: [`${config.docs.src.jsPath}/docs.js`],
+      outfile: `${config.docs.dist.jsPath}/docs.min.js`,
+      bundle: true,
+      format: 'iife',
+      minify: true,
+      legalComments: 'inline',
+      target: 'es2019'
+    });
+  },
+  () => {
+    return gulp.src(`${config.dist.jsPath}/*.js`)
+      .pipe(gulp.dest(config.docs.dist.jsPath));
+  }
+));
 
 // Default task for docs.  Runs all preliminary docs-related tasks that do not
 // actually build the docs.
@@ -445,18 +421,6 @@ gulp.task('gh-pages', gulp.series('gh-pages-build', 'gh-pages-index'));
 // Local examples build
 //
 
-// Generates a custom local config file for the example files.
-gulp.task('examples-config', (done) => {
-  const localConfig = [
-    '{',
-    `"cloud_typography_key": "${config.examplesCSSKey}"`,
-    '}'
-  ].join('\n');
-
-  fs.writeFileSync(`${config.examplesPath}/_data/config.json`, localConfig);
-  done();
-});
-
 // Generates a new local build of example files.
 gulp.task('examples-build', (done) => {
   exec(
@@ -472,7 +436,7 @@ gulp.task('examples-build', (done) => {
 });
 
 // All examples-related tasks.
-gulp.task('examples', gulp.series('examples-config', 'examples-build'));
+gulp.task('examples', gulp.series('examples-build'));
 
 
 //

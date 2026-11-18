@@ -1,6 +1,8 @@
 # Athena Framework
 
-A front-end web framework for UCF websites and applications.  Developed and maintained by [UCF Web Communications](https://www.ucf.edu/brand/contact-us/).
+A front-end web framework for UCF websites and applications, built on [Bootstrap 5.3](https://getbootstrap.com/docs/5.3/) and styled to the [2026 UCF brand](https://www.ucf.edu/brand/). Developed and maintained by [UCF Web Communications](https://www.ucf.edu/brand/contact-us/).
+
+Upgrading a site from Athena v1? See the [migration guide](https://ucf.github.io/Athena-Framework/migration/).
 
 
 ## Quick Links
@@ -18,8 +20,8 @@ _These instructions are for installation and development of the project for core
 
 ### Installation requirements
 
-- [Node.js 5.6.0+](https://nodejs.org/en/download/)
-- [gulp-cli 2.0.0+](https://github.com/gulpjs/gulp/blob/v3.9.1/docs/getting-started.md#1-install-gulp-globally)
+- [Node.js 22+](https://nodejs.org/en/download/) (see `.nvmrc`)
+- [gulp-cli](https://gulpjs.com/docs/en/getting-started/quick-start/), or run tasks with `npx gulp`
 
 ### Installation instructions
 
@@ -68,7 +70,7 @@ The examples site will get built to `examples/`.
 
 #### dist/
 
-Contains distributable framework files, including fallback fonts, minified CSS, and minified JS.
+Contains distributable framework files: the brand web fonts, minified CSS, and minified JS, plus the optional v1 compatibility stylesheet and script.
 
 #### docs/
 
@@ -94,6 +96,8 @@ Contains project dependencies installed via npm.
 
 Contains the primary source files for the framework, including font files, Sass, and JavaScript.
 
+Athena does not copy Bootstrap into `src/`. Its Sass and JavaScript import Bootstrap 5.3.9 from `node_modules/`, so `npm install` is required before building. Brand values (colors, fonts, corner radii) live in `src/scss/_athena-tokens.scss`; Bootstrap overrides and Athena's own variables live in `src/scss/_variables.scss`.
+
 ### Framework development workflow
 
 The Athena Framework comes with an extensive set of gulp tasks, which we use as the primary means of automating repetitive tasks, such as minification, concatenation, and moving of files.
@@ -110,24 +114,7 @@ However, documentation-related gulp tasks do not save distributable files to a t
 
 ### Gulp config options
 
-Some key settings used in the framework's gulpfile are configurable via your `gulp-config.json` file.  Available settings and their default values are listed below:
-
-<table>
-<thead>
-<tr>
-<th>Option</th>
-<th>Default</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>examplesCSSKey</code></td>
-<td><code>""</code></td>
-<td>If you'd like to enable premium webfonts on your local examples files, you can specify the URL of a Cloud.Typography CSS key here (e.g. <code>https://cloud.typography.com/000000/000000/css/fonts.css</code>).</td>
-</tr>
-</tbody>
-</table>
+Settings in the gulpfile's `config` object can be overridden for your local environment with a `gulp-config.json` file (start from `gulp-config.template.json`). No overrides are required for a standard local build.
 
 ### Gulp tasks
 
@@ -159,12 +146,12 @@ Our gulpfile contains a lot of functions and tasks--however, you likely won't (a
 </tr>
 <tr>
 <td><code>gulp css</code></td>
-<td>The primary CSS processing task for the framework.  Lints and compiles Sass files in <code>src/scss/</code>, and saves minified distributable CSS to <code>dist/css/</code>.  The framework's copyright header also gets prepended to the distributable CSS during this step.</td>
+<td>The primary CSS processing task for the framework.  Lints Sass files in <code>src/scss/</code> with stylelint, then compiles <code>framework.scss</code> and <code>framework-v1-compat.scss</code> and saves minified distributable CSS to <code>dist/css/</code>.  The framework's copyright header also gets prepended to the distributable CSS during this step.</td>
 </tr>
 <tr>
 <td><code>gulp js</code></td>
-<td>The primary JS processing task for the framework.  Lints (most) JS files in <code>src/js/</code>, and then concatenates + minifies JS files in <code>src/js/</code>, saving distributable JS to <code>dist/js/</code>.  The framework's copyright header also gets prepended to the distributable JS during this step.</td>
-</t>
+<td>The primary JS processing task for the framework.  Lints JS files in <code>src/js/</code> with ESLint, then bundles <code>framework.js</code> (Bootstrap's plugins, Popper and Athena's modules) and <code>framework-v1-compat.js</code> with esbuild, saving minified distributable JS to <code>dist/js/</code>.  The framework's copyright header also gets prepended to the distributable JS during this step.</td>
+</tr>
 <tr>
 <td><code>gulp docs-local</code></td>
 <td>The primary task for building out minified CSS and JS for the framework documentation, and for building a new local copy of the documentation site. The static documentation site will be built from <code>_docs/</code> and saved to <code>docs-local/</code>.
@@ -175,6 +162,7 @@ Due to the way our documentation project is set up, we create minified CSS and J
 <td><code>gulp docs-watch</code></td>
 <td>Watches changes to all files in <code>_docs/</code> (except <code>_docs/static/</code>) and runs <code>gulp docs-local</code>) when changes are saved.</td>
 </tr>
+<tr>
 <td><code>gulp examples</code></td>
 <td>The primary task for building a local set of example files to test the framework against. Files from <code>_examples/</code> will be built out as a static site and saved to <code>examples/</code>.</td>
 </tr>
@@ -190,4 +178,6 @@ We highly encourage feedback and suggestions from the UCF web development commun
 
 The Athena Framework is released under the [MIT License](https://github.com/UCF/Athena-Framework/blob/master/LICENSE). Included third-party assets (such as webfonts and JavaScript libraries) may be released under separate licenses.
 
-Documentation for the Athena Framework is released as a derivative of Bootstrap 4 alpha.6's documentation under [Creative Commons](https://github.com/UCF/Athena-Framework/blob/master/docs/LICENSE).
+The brand web fonts in `src/fonts/` (Montserrat, Oswald and Roboto Mono) are licensed under the SIL Open Font License; each font's directory includes its license.
+
+Documentation for the Athena Framework is released as a derivative of Bootstrap's documentation under [Creative Commons](https://github.com/UCF/Athena-Framework/blob/master/docs/LICENSE).

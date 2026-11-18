@@ -1,49 +1,56 @@
 ---
 layout: docs
-title: Embeds
+title: Ratios
+description: Keep videos, maps, and other embeds at a fixed aspect ratio with Bootstrap 5's ratio helper.
 tags: utilities
 ---
 
-Create responsive video or slideshow embeds based on the width of the parent by creating an intrinsic ratio that scales on any device.
+Use the ratio helper to keep an embed, such as a YouTube `<iframe>`, at a fixed aspect ratio as its parent changes width. It replaces v1's `.embed-responsive` classes.
 
-Rules are directly applied to `<iframe>`, `<embed>`, `<video>`, and `<object>` elements; optionally use an explicit descendant class `.embed-responsive-item` when you want to match the styling for other attributes.
-
-**Pro-Tip!** You don't need to include `frameborder="0"` in your `<iframe>`s as we override that for you.
+The helper sizes any direct child, so you don't need a class on the `<iframe>`, `<video>`, or other embedded element.
 
 
 ## Example
 
-Wrap any embed like an `<iframe>` in a parent element with `.embed-responsive` and an aspect ratio class. The `.embed-responsive-item` isn’t strictly required, but we encourage it.
+Wrap the embed in a parent element with `.ratio` and an aspect ratio class. Give every `<iframe>` a `title` that describes its content.
 
-{% example html %}
-<div class="embed-responsive embed-responsive-16by9">
-  <iframe class="embed-responsive-item" src="//www.youtube.com/embed/zpOULjyy-n8?rel=0" allowfullscreen></iframe>
+{% example %}
+<div class="ratio ratio-16x9">
+  <iframe src="https://www.youtube.com/embed/zpOULjyy-n8?rel=0" title="YouTube video" allowfullscreen></iframe>
 </div>
 {% endexample %}
 
 
 ## Aspect ratios
 
-Aspect ratios can be customized with modifier classes.
+Four aspect ratio classes are included.
 
 {% highlight 'html' %}
-<!-- 21:9 aspect ratio -->
-<div class="embed-responsive embed-responsive-21by9">
-  <iframe class="embed-responsive-item" src="..."></iframe>
+<div class="ratio ratio-1x1">
+  <iframe src="..." title="..."></iframe>
 </div>
-
-<!-- 16:9 aspect ratio -->
-<div class="embed-responsive embed-responsive-16by9">
-  <iframe class="embed-responsive-item" src="..."></iframe>
+<div class="ratio ratio-4x3">
+  <iframe src="..." title="..."></iframe>
 </div>
-
-<!-- 4:3 aspect ratio -->
-<div class="embed-responsive embed-responsive-4by3">
-  <iframe class="embed-responsive-item" src="..."></iframe>
+<div class="ratio ratio-16x9">
+  <iframe src="..." title="..."></iframe>
 </div>
-
-<!-- 1:1 aspect ratio -->
-<div class="embed-responsive embed-responsive-1by1">
-  <iframe class="embed-responsive-item" src="..."></iframe>
+<div class="ratio ratio-21x9">
+  <iframe src="..." title="..."></iframe>
 </div>
 {% endhighlight %}
+
+v1's `.embed-responsive-21by9`, `-16by9`, `-4by3`, and `-1by1` map to `.ratio-21x9`, `.ratio-16x9`, `.ratio-4x3`, and `.ratio-1x1`. `.embed-responsive-item` is no longer needed.
+
+
+## Custom ratios
+
+Each ratio class sets the `--bs-aspect-ratio` custom property. Set it inline for any other ratio, as a percentage of height to width.
+
+{% example %}
+<div class="ratio bg-body-tertiary" style="--bs-aspect-ratio: 50%;">
+  <div class="p-3">2x1</div>
+</div>
+{% endexample %}
+
+To add ratio classes, extend the `$aspect-ratios` Sass map.

@@ -5,22 +5,24 @@ description: Documentation and examples for displaying related images and text w
 tags: content
 ---
 
-Anytime you need to display a piece of content—like an image with an optional caption, consider using a `<figure>`.
+When you need to display a piece of content, like an image with an optional caption, consider using a `<figure>`.
 
-Use the included `.figure` , `.figure-img` and `.figure-caption` classes to provide some baseline styles for the HTML5 `<figure>` and `<figcaption>` elements. Images in figures have no explicit size, so be sure to add the `.img-fluid` class to your `<img>` to make it responsive.
+Use the `.figure`, `.figure-img`, and `.figure-caption` classes for baseline styles on the HTML `<figure>` and `<figcaption>` elements. Images in figures have no explicit size, so add `.img-fluid` to your `<img>` to make it responsive.
 
-{% example html %}
+Athena sets every `<figcaption>` and `.figure-caption` in Roboto Mono. The brand reserves Roboto Mono for figure notes and very short captions, so keep captions brief: a credit, a date, or a one-line description. Longer explanatory text belongs in the body copy.
+
+{% example %}
 <figure class="figure">
-  <img data-src="holder.js/400x300" class="figure-img img-fluid rounded" alt="A generic square placeholder image with rounded corners in a figure.">
+  <img data-src="holder.js/400x300" class="figure-img img-fluid" alt="A generic placeholder image in a figure.">
   <figcaption class="figure-caption">A caption for the above image.</figcaption>
 </figure>
 {% endexample %}
 
-Aligning the figure's caption is easy with our [text utilities](/utilities/typography/#text-alignment).
+Align the caption with the [text alignment utilities]({{ '/utilities/typography' | url }}#text-alignment).
 
-{% example html %}
+{% example %}
 <figure class="figure">
-  <img data-src="holder.js/400x300" class="figure-img img-fluid rounded" alt="A generic square placeholder image with rounded corners in a figure.">
-  <figcaption class="figure-caption text-right">A caption for the above image.</figcaption>
+  <img data-src="holder.js/400x300" class="figure-img img-fluid" alt="A generic placeholder image in a figure.">
+  <figcaption class="figure-caption text-end">A caption for the above image.</figcaption>
 </figure>
 {% endexample %}

@@ -6,7 +6,7 @@ tags: getting-started
 date: 2020-01-07 # for ordering purposes only
 ---
 
-The Athena Framework provides a rich suite of tools for building accessible websites and applications--but it's important that developers and content editors understand how to implement these tools to meet Section 508 compliance and <abbr title="Web Content Accessibility Guidelines">WCAG</abbr> 2.0 AA requirements.
+The Athena Framework provides a rich suite of tools for building accessible websites and applications--but it's important that developers and content editors understand how to implement these tools to meet Section 508 and <abbr title="Web Content Accessibility Guidelines">WCAG</abbr> 2.1 AA requirements. WCAG 2.1 AA is also the minimum standard set by the UCF brand guidelines.
 
 {% callout 'info' %}
 ## Accessibility Basics
@@ -23,7 +23,7 @@ Please see our [Additional Resources](#additional-resources) section for further
 
 ## Overview and limitations
 
-The overall accessibility of any project built with Athena depends in large part on the author's markup, additional styling, and scripting they've included. However, provided that these have been implemented correctly, websites and applications using Athena should be able to fulfill WCAG 2.0 AA and Section 508 accessibility requirements.
+The overall accessibility of any project built with Athena depends in large part on the author's markup, additional styling, and scripting they've included. However, provided that these have been implemented correctly, websites and applications using Athena should be able to fulfill WCAG 2.1 AA and Section 508 accessibility requirements.
 
 ### Structural markup
 
@@ -37,23 +37,38 @@ Because Athena's components are purposely designed to be fairly generic, authors
 
 ### Color contrast
 
-Colors in Athena have been modified from Bootstrap's defaults to ensure they meet [WCAG 2.0 AA color contrast requirements](https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-contrast.html) (color contrast ratio of at least 4.5 to 1). In addition, most components include overrides unique to Athena that apply accessible text colors out-of-the-box. However, projects that apply custom color overrides should be tested on a per-case basis to ensure they still meet color contrast requirements.
+Athena's colors follow the 2026 UCF brand palette and were chosen to meet [WCAG 2.1 AA contrast requirements](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html): at least 4.5:1 for body text, and 3:1 for large text and interface components. A few things to know:
+
+- **Bold Gold text fails on white** (1.83:1). Use `.text-primary` only on dark backgrounds; on light ones, use `.text-primary-emphasis`.
+- **Horizon Blue measures 3.54:1 on white**, below the 4.5:1 text minimum. Athena uses it for links on dark surfaces only, and a darker Horizon Blue for links on light surfaces.
+- Every theme color's `.text-*-emphasis` variant meets 4.5:1 on white and on Athena's light grays.
+- Athena's `.bg-*` utilities set an accessible text color automatically.
+
+Projects that override Athena's colors should test contrast case by case.
+
+### Focus indicators
+
+Athena draws keyboard focus as a solid 3px outline: black on light surfaces and Bold Gold on dark ones (inside `data-bs-theme="dark"`, `.bg-secondary` or `.bg-dark`). Don't remove focus outlines.
+
+### Reduced motion
+
+Athena's transitions and animations, like Bootstrap's, respect the user's `prefers-reduced-motion` setting.
 
 ### Visually hidden content
 
-Content which should be visually hidden, but remain accessible to assistive technologies such as screen readers, can be styled using the `.sr-only` class. This can be useful in situations where additional visual information or cues (such as meaning denoted through the use of color) need to also be conveyed to non-visual users.
+Content which should be visually hidden, but remain accessible to assistive technologies such as screen readers, can be styled using the `.visually-hidden` class. This can be useful in situations where additional visual information or cues (such as meaning denoted through the use of color) need to also be conveyed to non-visual users.
 
 {% highlight 'html' %}
 <p class="text-danger">
-  <span class="sr-only">Danger: </span>
+  <span class="visually-hidden">Danger: </span>
   This action is not reversible
 </p>
 {% endhighlight %}
 
-For visually hidden interactive controls, such as traditional "skip" links, `.sr-only` can be combined with the `.sr-only-focusable` class. This will ensure that the control becomes visible once focused (for sighted keyboard users).
+For visually hidden interactive controls, such as traditional "skip" links, use the `.visually-hidden-focusable` class. This will ensure that the control becomes visible once focused (for sighted keyboard users).
 
 {% highlight 'html' %}
-<a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+<a class="visually-hidden-focusable" href="#content">Skip to main content</a>
 {% endhighlight %}
 
 
@@ -67,7 +82,7 @@ For visually hidden interactive controls, such as traditional "skip" links, `.sr
 ### Accessibility validation tools
 - [WAVE accessibility evaluation tool (browser extensions available)](https://wave.webaim.org/)
 - [WebAIM Color Contrast Checker](https://webaim.org/resources/contrastchecker/)
-- [ChromeVox (free screenreader extension for Chrome)](https://chrome.google.com/webstore/detail/chromevox/kgejglhpjiefppelpmljglcjbhoiplfn?hl=en)
-- [Accessibility Developer Tools (provides accessibility auditing tools to Chrome Developer Tools)](https://chrome.google.com/webstore/detail/accessibility-developer-t/fpkknkljclfencbdbgkenhalefipecmb)
+- [axe DevTools browser extension](https://www.deque.com/axe/devtools/)
+- [Lighthouse accessibility audits (built into Chrome)](https://developer.chrome.com/docs/lighthouse/accessibility/)
 - [NoCoffee vision impairment simulator (Chrome extension)](https://chrome.google.com/webstore/detail/nocoffee/jjeeggmbnhckmgdhmgdckeigabjfbddl?hl=en-US)
 - ["HTML Codesniffer" bookmarklet for identifying accessibility issues](https://github.com/squizlabs/HTML_CodeSniffer)
