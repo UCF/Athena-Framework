@@ -36,6 +36,31 @@
   @include athena-bg-variant($name, $color);
 }
 
+// Links and inline code on colored backgrounds take the background's text
+// color (still underlined), since Athena's link colors fail contrast on most
+// theme colors. Dark surfaces (secondary, dark) keep Horizon Blue links; see
+// _reset.scss.
+@each $name, $color in map-remove($theme-colors, 'secondary', 'dark') {
+  .bg-#{$name},
+  .text-bg-#{$name} {
+    --#{$prefix}link-color-rgb: #{to-rgb(color-contrast($color))};
+    --#{$prefix}link-hover-color-rgb: #{to-rgb(color-contrast($color))};
+
+    code {
+      color: inherit;
+    }
+  }
+}
+
+.bg-secondary,
+.bg-dark,
+.text-bg-secondary,
+.text-bg-dark {
+  code {
+    color: inherit;
+  }
+}
+
 @each $name, $color in $athena-extended-colors {
   .bg-#{$name} {
     background-color: $color !important;

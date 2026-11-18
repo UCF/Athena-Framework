@@ -57,14 +57,15 @@ $athena-info:             #81cfe0 !default;
 $athena-warning:          #f4b350 !default;
 $athena-danger:           #ff6445 !default;
 
-// Text versions of the colors above. Each meets 4.5:1 on white and on
-// $athena-gray-100 and $athena-gray-200.
+// Text versions of the colors above. Each meets 4.5:1 on white, on
+// $athena-gray-100 and $athena-gray-200, and on its own subtle (80% tint)
+// background, as used by alerts and list groups.
 $athena-success-emphasis: #437658 !default;
 $athena-info-emphasis:    #257587 !default;
 $athena-warning-emphasis: #8a652d !default;
-$athena-danger-emphasis:  #b64934 !default;
+$athena-danger-emphasis:  #ad4531 !default;
 $athena-gold-emphasis:    $athena-gold-darkest !default;
-$athena-gray-emphasis:    $athena-gray-600 !default;
+$athena-gray-emphasis:    $athena-gray-700 !default;
 
 // Keyboard focus indicator, on light and dark surfaces
 $athena-focus:            $athena-black !default;

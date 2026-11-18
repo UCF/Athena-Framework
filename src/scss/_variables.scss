@@ -54,7 +54,7 @@ $info:          $athena-info !default;
 $warning:       $athena-warning !default;
 $danger:        $athena-danger !default;
 $light:         $athena-gray-100 !default;
-$dark:          $athena-gray-800 !default;
+$dark:          $athena-black !default; // the brand's dark surface is black
 $default:       $athena-gray-500 !default; // athena
 
 // Athena's state colors are light, so text on them is black. Lower the
@@ -232,23 +232,22 @@ $headings-line-height-min: .875 !default; // athena
 $font-sans-serif-heading-size-ratio: .9 !default; // athena
 
 // Display headings: a fluid size on phones, then fixed sizes at sm and md.
-// Athena keeps display-1 through display-4; Bootstrap's display-5 and
-// display-6 are also generated.
+// Each level is smaller than the one before it at every breakpoint.
 $display-font-sizes: (
   1: 14vw,
   2: 12vw,
   3: 9.5vw,
   4: 7vw,
-  5: 3rem,
-  6: 2.5rem
+  5: 6vw,
+  6: 5vw
 ) !default;
 $display-font-sizes-sm: (
   1: 5rem,
   2: 4.5rem,
   3: 3.5rem,
   4: 2.5rem,
-  5: 3rem,
-  6: 2.5rem
+  5: 2.25rem,
+  6: 2rem
 ) !default; // athena
 $display-font-sizes-md: (
   1: 6rem,

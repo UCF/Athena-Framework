@@ -13,6 +13,22 @@ $utilities: map-merge(
       map-get($utilities, 'rounded'),
       (values: map-remove(map-get(map-get($utilities, 'rounded'), 'values'), circle, pill))
     ),
+    'rounded-top': map-merge(
+      map-get($utilities, 'rounded-top'),
+      (values: map-remove(map-get(map-get($utilities, 'rounded-top'), 'values'), circle, pill))
+    ),
+    'rounded-end': map-merge(
+      map-get($utilities, 'rounded-end'),
+      (values: map-remove(map-get(map-get($utilities, 'rounded-end'), 'values'), circle, pill))
+    ),
+    'rounded-bottom': map-merge(
+      map-get($utilities, 'rounded-bottom'),
+      (values: map-remove(map-get(map-get($utilities, 'rounded-bottom'), 'values'), circle, pill))
+    ),
+    'rounded-start': map-merge(
+      map-get($utilities, 'rounded-start'),
+      (values: map-remove(map-get(map-get($utilities, 'rounded-start'), 'values'), circle, pill))
+    ),
     // Responsive width, height and max sizes, as in Athena v1
     'width': map-merge(map-get($utilities, 'width'), (responsive: true)),
     'height': map-merge(map-get($utilities, 'height'), (responsive: true)),

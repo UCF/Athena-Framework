@@ -138,12 +138,17 @@
 // color and weight modifiers reset that opacity so the color reads as set.
 //
 
+.hr-2,
+.hr-3 {
+  border-top-width: var(--athena-hr-width);
+}
+
 .hr-2 {
-  border-top-width: $border-width-thicker;
+  --athena-hr-width: #{$border-width-thicker};
 }
 
 .hr-3 {
-  border-top-width: $border-width-thickest;
+  --athena-hr-width: #{$border-width-thickest};
 }
 
 .hr-black,
@@ -169,7 +174,7 @@
     $infix: breakpoint-infix($breakpoint, $grid-breakpoints);
 
     .hr#{$infix}-vertical {
-      border-left: var(--#{$prefix}border-width) solid;
+      border-left: var(--athena-hr-width, var(--#{$prefix}border-width)) solid;
       border-top: 0;
       height: 100%;
       margin: 0 $spacer;
@@ -178,7 +183,7 @@
 
     .hr#{$infix}-horizontal {
       border-left: 0;
-      border-top: var(--#{$prefix}border-width) solid;
+      border-top: var(--athena-hr-width, var(--#{$prefix}border-width)) solid;
       height: auto;
       margin: $spacer auto;
       width: auto;
