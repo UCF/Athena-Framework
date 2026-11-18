@@ -1,4 +1,23 @@
+//
+// Jumbotron (Athena)
+//
+// Bootstrap 5 removed the jumbotron. Athena keeps it as its own component
+// because UCF sites use it widely.
+//
+
 .jumbotron {
-  // Allow for configurable border-radius
-  @include border-radius($jumbotron-border-radius);
+  background-color: $jumbotron-bg;
+  border-radius: $jumbotron-border-radius;
+  margin-bottom: 2rem;
+  padding: $jumbotron-padding ($jumbotron-padding * .5);
+
+  @include media-breakpoint-up(sm) {
+    padding: $jumbotron-padding-sm $jumbotron-padding;
+  }
+}
+
+.jumbotron-fluid {
+  border-radius: 0;
+  padding-left: 0;
+  padding-right: 0;
 }

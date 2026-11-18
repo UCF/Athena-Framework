@@ -3,26 +3,21 @@
   to { opacity: 1; }
 }
 
-// Links, buttons, and more within the dropdown menu
-.dropdown-item {
-  @include unset-link-underline();
-  // Add a proper vertical padding variable
-  padding: $dropdown-item-padding-y $dropdown-item-padding-x;
-  // Remove white-space:nowrap to prevent long list items from creating scrollbars
-  white-space: normal;
+.dropdown-menu {
+  @include media-breakpoint-up(md) {
+    --#{$prefix}dropdown-min-width: #{$dropdown-min-width-md};
+  }
+
+  &.show {
+    animation: dropdown-fade-in .2s;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
 }
 
-// The dropdown menu
-.dropdown-menu {
-  border-radius: $dropdown-border-radius;
-  opacity: 0;
-
-  @include media-breakpoint-up(md) {
-    min-width: $dropdown-min-width-md;
-  }
-
-  .show & {
-    animation: dropdown-fade-in .2s;
-    opacity: 1;
-  }
+.dropdown-item {
+  text-decoration: none;
+  white-space: normal; // Let long items wrap instead of forcing a scrollbar
 }

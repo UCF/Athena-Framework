@@ -249,6 +249,18 @@ $lead-font-size:    1rem !default;
 $lead-font-size-md: 1.4rem !default; // athena
 $lead-font-weight:  400 !default;
 
+// Per-family size ratios and lead sizes. Retired with the serif and slab
+// serif faces in the brand typography update.
+$font-serif-heading-size-ratio:      1.1 !default; // athena
+$font-slab-serif-heading-size-ratio: 1.15 !default; // athena
+$font-condensed-heading-size-ratio:  1.75 !default; // athena
+$font-serif-lead-size:               $lead-font-size * 1.2 !default; // athena
+$font-serif-lead-size-md:            $lead-font-size-md * 1.14 !default; // athena
+$font-slab-serif-lead-size:          $lead-font-size * 1.25 !default; // athena
+$font-slab-serif-lead-size-md:       $lead-font-size-md * 1.2 !default; // athena
+$font-serif-lead-line-height:        1.325 !default; // athena
+$font-slab-serif-lead-line-height:   1.325 !default; // athena
+
 $small-font-size:   max(.7rem, .7em) !default;
 $sub-sup-font-size: max(.6rem, .6em) !default;
 
@@ -333,6 +345,12 @@ $input-group-addon-bg:    transparent !default;
 $input-group-addon-color: $athena-gray-500 !default;
 
 $form-icon-search-color:  $athena-gray-500 !default; // athena
+
+// Validation text must meet 4.5:1 on white.
+$form-valid-color:         $athena-success-emphasis !default;
+$form-valid-border-color:  $athena-success !default;
+$form-invalid-color:       $athena-danger-emphasis !default;
+$form-invalid-border-color: $athena-danger !default;
 
 
 //

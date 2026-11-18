@@ -1,26 +1,10 @@
-body {
-  font-size: $font-size-base;
-
-  @include media-breakpoint-up(md) {
-    font-size: $font-size-base-md;
-  }
-}
-
-
 //
 // Headings
 //
 
-// Base heading overrides (just applies base breakpoint-specific font sizing)
 @include font-family-heading-variant();
-
-// Serif overrides
 @include font-family-heading-variant($font-serif-heading-size-ratio, '.font-serif');
-
-// Slab serif overrides
 @include font-family-heading-variant($font-slab-serif-heading-size-ratio, '.font-slab-serif');
-
-// Condensed overrides
 @include font-family-heading-variant($font-condensed-heading-size-ratio, '.font-condensed');
 
 
@@ -28,16 +12,9 @@ body {
 // Display headings
 //
 
-// Base heading overrides (just applies base breakpoint-specific font sizing)
 @include font-family-display-variant();
-
-// Serif overrides
 @include font-family-display-variant($font-serif-heading-size-ratio, '.font-serif');
-
-// Slab serif overrides
 @include font-family-display-variant($font-slab-serif-heading-size-ratio, '.font-slab-serif');
-
-// Condensed overrides
 @include font-family-display-variant($font-condensed-heading-size-ratio, '.font-condensed');
 
 
@@ -46,17 +23,15 @@ body {
 //
 
 %heading-underline {
-  display: block; // Element must be block-level to display the underline correctly cross-browser
-  // sass-lint:disable no-important
-  font-family: $font-family-sans-serif !important; // This class is opinionated--we *always* want to display this heading using Gotham
-  // sass-lint:enable no-important
+  display: block; // Must be block-level to position the underline correctly
+  font-family: $font-family-sans-serif !important; // Opinionated: always the sans-serif face
   margin-bottom: $headings-margin-bottom * 2;
   padding-bottom: .65rem;
   position: relative;
   text-transform: uppercase;
 
   &::after {
-    border-bottom: $border-width-thicker solid;
+    border-bottom: $border-width-thicker solid var(--athena-heading-underline-color);
     bottom: 0;
     content: '';
     display: block;
@@ -68,19 +43,13 @@ body {
 }
 
 .heading-underline {
+  --athena-heading-underline-color: #{$primary};
   @extend %heading-underline;
-
-  &::after {
-    border-bottom-color: $brand-primary;
-  }
 }
 
 .heading-underline-inverse {
+  --athena-heading-underline-color: #{$white};
   @extend %heading-underline;
-
-  &::after {
-    border-bottom-color: $brand-inverse;
-  }
 }
 
 
@@ -88,31 +57,9 @@ body {
 // Lead text
 //
 
-// Base .lead overrides (just applies breakpoint-specific font sizing)
-@include font-family-lead-variant(
-  $lead-font-size,
-  $lead-font-size-md,
-  $lead-line-height
-);
-
-// Serif .lead overrides
-@include font-family-lead-variant(
-  $font-serif-lead-size,
-  $font-serif-lead-size-md,
-  $font-serif-lead-line-height,
-  '.font-serif'
-);
-
-// Slab serif .lead overrides
-@include font-family-lead-variant(
-  $font-slab-serif-lead-size,
-  $font-slab-serif-lead-size-md,
-  $font-slab-serif-lead-line-height,
-  '.font-slab-serif'
-);
-
-// There is intentionally not a .font-condensed variant included here;
-// Knockout is not well-suited for use in lead text
+@include font-family-lead-variant($lead-font-size, $lead-font-size-md, $line-height-base);
+@include font-family-lead-variant($font-serif-lead-size, $font-serif-lead-size-md, $font-serif-lead-line-height, '.font-serif');
+@include font-family-lead-variant($font-slab-serif-lead-size, $font-slab-serif-lead-size-md, $font-slab-serif-lead-line-height, '.font-slab-serif');
 
 
 //
@@ -123,35 +70,14 @@ body {
   padding: 1rem 0;
 }
 
-// Base .blockquote overrides (just applies breakpoint-specific font sizing)
-@include font-family-blockquote-variant(
-  $blockquote-font-size,
-  $blockquote-font-size-md,
-  $blockquote-line-height
-);
-
-// Serif .blockquote overrides
-@include font-family-blockquote-variant(
-  $font-serif-blockquote-size,
-  $font-serif-blockquote-size-md,
-  $font-serif-blockquote-line-height,
-  '.font-serif'
-);
-
-// Slab serif .blockquote overrides
-@include font-family-blockquote-variant(
-  $font-slab-serif-blockquote-size,
-  $font-slab-serif-blockquote-size-md,
-  $font-slab-serif-blockquote-line-height,
-  '.font-slab-serif'
-);
-
-// There is intentionally not a .font-condensed variant included here;
-// Knockout is not well-suited for use in blockquotes
+@include font-family-blockquote-variant($blockquote-font-size, $blockquote-font-size-md, $line-height-base);
+@include font-family-blockquote-variant($font-serif-lead-size, $font-serif-lead-size-md, $font-serif-lead-line-height, '.font-serif');
+@include font-family-blockquote-variant($font-slab-serif-lead-size, $font-slab-serif-lead-size-md, $font-slab-serif-lead-line-height, '.font-slab-serif');
 
 .blockquote-footer {
   font-family: $font-family-sans-serif;
   font-size: $blockquote-font-size * .75;
+  margin-top: 0;
 
   @include media-breakpoint-up(md) {
     font-size: $blockquote-font-size-md * .75;
@@ -162,22 +88,8 @@ body {
   }
 }
 
-// Opposite alignment of blockquote
-.blockquote-reverse {
-  padding-right: 0;
-
-  .blockquote-footer {
-    &::after {
-      content: ''; // nbsp, em dash
-    }
-  }
-}
-
 %blockquote-quotation {
-  padding-bottom: 1em;
-  padding-left: 2.75em;
-  padding-right: 0;
-  padding-top: 1.5em;
+  padding: 1.5em 0 1em 2.75em;
   position: relative;
   z-index: 0;
 
@@ -187,8 +99,8 @@ body {
   }
 
   &::before {
-    content: '“';
-    // Allow font family for quotation marks to be set separately
+    color: var(--athena-blockquote-quotation-color);
+    content: '\201C';
     font-family: $blockquote-quotation-mark-font-family;
     font-size: 5.25em;
     font-style: normal;
@@ -206,22 +118,16 @@ body {
 }
 
 .blockquote-quotation {
+  --athena-blockquote-quotation-color: #{$primary};
   @extend %blockquote-quotation;
-
-  &::before {
-    color: $brand-primary;
-  }
 }
 
 .blockquote-quotation-inverse {
+  --athena-blockquote-quotation-color: #{$white};
   @extend %blockquote-quotation;
 
   .blockquote-footer {
-    color: $gray-darker;
-  }
-
-  &::before {
-    color: $brand-inverse;
+    color: $gray-700;
   }
 }
 
@@ -229,78 +135,54 @@ body {
 //
 // Horizontal rules (dividers)
 //
-
-hr {
-  border-color: $hr-border-color;
-  border-width: $hr-border-width;
-}
+// Bootstrap 5 draws <hr> with a top border at reduced opacity. Athena's
+// color and weight modifiers reset that opacity so the color reads as set.
+//
 
 .hr-2 {
-  border-width: $border-width-thicker;
+  border-top-width: $border-width-thicker;
 }
 
 .hr-3 {
-  border-width: $border-width-thickest;
+  border-top-width: $border-width-thickest;
+}
+
+.hr-black,
+.hr-white,
+.hr-primary {
+  opacity: 1;
 }
 
 .hr-black {
-  border-color: $black;
+  color: $black;
 }
 
 .hr-white {
-  border-color: $white;
+  color: $white;
 }
 
 .hr-primary {
-  border-color: $brand-primary;
+  color: $primary;
 }
 
 @each $breakpoint in map-keys($grid-breakpoints) {
   @include media-breakpoint-up($breakpoint) {
-
     $infix: breakpoint-infix($breakpoint, $grid-breakpoints);
 
     .hr#{$infix}-vertical {
-      border-left-style: solid;
-      border-top-style: none;
+      border-left: var(--#{$prefix}border-width) solid;
+      border-top: 0;
       height: 100%;
-      margin-bottom: 0;
-      margin-left: $spacer-x;
-      margin-right: $spacer-x;
-      margin-top: 0;
+      margin: 0 $spacer;
       width: 0;
     }
 
     .hr#{$infix}-horizontal {
-      border-left-style: none;
-      border-top-style: solid;
+      border-left: 0;
+      border-top: var(--#{$prefix}border-width) solid;
       height: auto;
-      margin-bottom: $spacer-y;
-      margin-left: auto;
-      margin-right: auto;
-      margin-top: $spacer-y;
+      margin: $spacer auto;
       width: auto;
     }
-
-  }
-}
-
-
-//
-// Sub, sup
-//
-sub {
-  font-size: $sub-font-size-fixed; // IE11
-
-  @supports (font-size: $sub-font-size) {
-    font-size: $sub-font-size;
-  }
-}
-
-sup {
-  font-size: $sup-font-size-fixed; // IE11
-
-  @supports (font-size: $sup-font-size) {
-    font-size: $sup-font-size;
   }
 }
