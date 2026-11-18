@@ -497,6 +497,13 @@ $card-spacer-x:           1.25rem !default;
 $card-border-radius:      $athena-radius-control !default;
 $card-cap-bg:             $athena-gray-200 !default;
 
+// With square corners, inner radii must be set explicitly: Bootstrap's
+// calc(0 - border-width) default is invalid CSS and gets dropped.
+$card-inner-border-radius:          0 !default;
+$dropdown-inner-border-radius:      0 !default;
+$popover-inner-border-radius:       0 !default;
+$modal-content-inner-border-radius: 0 !default;
+
 
 //
 // Accordion
