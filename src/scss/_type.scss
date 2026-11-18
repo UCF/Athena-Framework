@@ -3,9 +3,10 @@
 //
 
 @include font-family-heading-variant();
-@include font-family-heading-variant($font-serif-heading-size-ratio, '.font-serif');
-@include font-family-heading-variant($font-slab-serif-heading-size-ratio, '.font-slab-serif');
-@include font-family-heading-variant($font-condensed-heading-size-ratio, '.font-condensed');
+
+// Montserrat headings, for the rare case a sans-serif heading is needed.
+// Montserrat sets larger than Oswald, so it's scaled down slightly.
+@include font-family-heading-variant($font-sans-serif-heading-size-ratio, '.font-sans-serif');
 
 
 //
@@ -13,9 +14,11 @@
 //
 
 @include font-family-display-variant();
-@include font-family-display-variant($font-serif-heading-size-ratio, '.font-serif');
-@include font-family-display-variant($font-slab-serif-heading-size-ratio, '.font-slab-serif');
-@include font-family-display-variant($font-condensed-heading-size-ratio, '.font-condensed');
+@include font-family-display-variant($font-sans-serif-heading-size-ratio, '.font-sans-serif');
+
+[class*='display-'] {
+  font-family: $headings-font-family;
+}
 
 
 //
@@ -24,7 +27,7 @@
 
 %heading-underline {
   display: block; // Must be block-level to position the underline correctly
-  font-family: $font-family-sans-serif !important; // Opinionated: always the sans-serif face
+  font-family: $headings-font-family;
   margin-bottom: $headings-margin-bottom * 2;
   padding-bottom: .65rem;
   position: relative;
@@ -58,8 +61,6 @@
 //
 
 @include font-family-lead-variant($lead-font-size, $lead-font-size-md, $line-height-base);
-@include font-family-lead-variant($font-serif-lead-size, $font-serif-lead-size-md, $font-serif-lead-line-height, '.font-serif');
-@include font-family-lead-variant($font-slab-serif-lead-size, $font-slab-serif-lead-size-md, $font-slab-serif-lead-line-height, '.font-slab-serif');
 
 
 //
@@ -71,8 +72,6 @@
 }
 
 @include font-family-blockquote-variant($blockquote-font-size, $blockquote-font-size-md, $line-height-base);
-@include font-family-blockquote-variant($font-serif-lead-size, $font-serif-lead-size-md, $font-serif-lead-line-height, '.font-serif');
-@include font-family-blockquote-variant($font-slab-serif-lead-size, $font-slab-serif-lead-size-md, $font-slab-serif-lead-line-height, '.font-slab-serif');
 
 .blockquote-footer {
   font-family: $font-family-sans-serif;
@@ -185,4 +184,16 @@
       width: auto;
     }
   }
+}
+
+
+//
+// Figure captions
+//
+// The brand reserves Roboto Mono for figure notes and very short captions.
+//
+
+.figure-caption,
+figcaption {
+  font-family: $figure-caption-font-family;
 }

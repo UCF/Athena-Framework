@@ -234,36 +234,11 @@ function getAthenaHeader() {
 // Installation of components/dependencies
 //
 
-// Web font processing
-gulp.task('move-components-font-sans-serif', () => {
-  return gulp.src([
-    `${config.src.fontPath}/ucf-sans-serif-alt/*`,
-    `!${config.src.fontPath}/ucf-sans-serif-alt/generator_config.txt`
-  ])
-    .pipe(gulp.dest(`${config.dist.fontPath}/ucf-sans-serif-alt`));
+// Web font processing: copy brand font files (and their licenses) to dist
+gulp.task('move-components-fonts', () => {
+  return gulp.src(`${config.src.fontPath}/**/*`, { encoding: false })
+    .pipe(gulp.dest(config.dist.fontPath));
 });
-
-gulp.task('move-components-font-condensed', () => {
-  return gulp.src([
-    `${config.src.fontPath}/ucf-condensed-alt/*`,
-    `!${config.src.fontPath}/ucf-condensed-alt/generator_config.txt`
-  ])
-    .pipe(gulp.dest(`${config.dist.fontPath}/ucf-condensed-alt`));
-});
-
-gulp.task('move-components-font-slab-serif', () => {
-  return gulp.src([
-    `${config.src.fontPath}/tulia/*`,
-    `!${config.src.fontPath}/tulia/generator_config.txt`
-  ])
-    .pipe(gulp.dest(`${config.dist.fontPath}/tulia`));
-});
-
-gulp.task('move-components-fonts', gulp.parallel(
-  'move-components-font-sans-serif',
-  'move-components-font-condensed',
-  'move-components-font-slab-serif'
-));
 
 // Run all component-related tasks
 gulp.task('components', gulp.parallel('move-components-fonts'));
@@ -346,7 +321,7 @@ gulp.task('docs-config', () => {
 
 // Web font processing
 gulp.task('docs-move-components-athena-fonts', () => {
-  return gulp.src(`${config.dist.fontPath}/**/*`)
+  return gulp.src(`${config.dist.fontPath}/**/*`, { encoding: false })
     .pipe(gulp.dest(config.docs.dist.fontPath));
 });
 

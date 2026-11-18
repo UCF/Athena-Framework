@@ -61,13 +61,15 @@ $athena-gold-emphasis:    #786000 !default;
 // Type
 //
 
-$athena-font-sans:        'UCF Sans Serif Alt', 'Helvetica Neue', Arial, sans-serif !default;
-$athena-font-condensed:   'UCF Condensed Alt', sans-serif !default;
-$athena-font-slab-serif:  'UCF Slab Serif Alt', serif !default;
-$athena-font-serif:       Georgia, 'Times New Roman', Times, serif !default;
-$athena-font-mono:        SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace !default;
-$athena-font-headings:    inherit !default;
+// The brand's web typefaces (2026 brand refresh, section 8.3). Oswald and
+// Montserrat are the licensed digital equivalents of the print typefaces URW
+// DIN Condensed and Gotham; Roboto Mono has no print equivalent.
+$athena-font-sans:        Montserrat, 'Helvetica Neue', Arial, sans-serif !default;
+$athena-font-condensed:   Oswald, 'Arial Narrow', sans-serif !default;
+$athena-font-mono:        'Roboto Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace !default;
+$athena-font-headings:    $athena-font-condensed !default;
 
+// The brand guidelines don't specify weights; these are Athena's defaults.
 $athena-font-weight-headings: 600 !default;
 
 

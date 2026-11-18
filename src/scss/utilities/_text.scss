@@ -6,18 +6,8 @@
   font-family: $font-family-sans-serif;
 }
 
-.font-serif {
-  font-family: $font-family-serif;
-}
-
-.font-slab-serif {
-  font-family: $font-family-slab-serif;
-}
-
 .font-condensed {
   font-family: $font-family-condensed;
-  font-weight: $font-weight-normal !important; // The condensed face ships in one weight
-  letter-spacing: .005em;
 }
 
 

@@ -174,8 +174,6 @@ $transition-filter:  filter .35s ease-in-out !default; // athena
 $font-family-sans-serif:  $athena-font-sans !default;
 $font-family-monospace:   $athena-font-mono !default;
 $font-family-condensed:   $athena-font-condensed !default; // athena
-$font-family-slab-serif:  $athena-font-slab-serif !default; // athena
-$font-family-serif:       $athena-font-serif !default; // athena
 
 // Bootstrap's rem math is based on a 1rem base. Athena's body text is
 // .875rem below the md breakpoint and 1rem above it; see _type.scss.
@@ -214,6 +212,7 @@ $headings-font-family:     $athena-font-headings !default;
 $headings-font-weight:     $athena-font-weight-headings !default;
 $headings-line-height:     1.1 !default;
 $headings-line-height-min: .875 !default; // athena
+$font-sans-serif-heading-size-ratio: .9 !default; // athena
 
 // Display headings: a fluid size on phones, then fixed sizes at sm and md.
 // Athena keeps display-1 through display-4; Bootstrap's display-5 and
@@ -249,25 +248,16 @@ $lead-font-size:    1rem !default;
 $lead-font-size-md: 1.4rem !default; // athena
 $lead-font-weight:  400 !default;
 
-// Per-family size ratios and lead sizes. Retired with the serif and slab
-// serif faces in the brand typography update.
-$font-serif-heading-size-ratio:      1.1 !default; // athena
-$font-slab-serif-heading-size-ratio: 1.15 !default; // athena
-$font-condensed-heading-size-ratio:  1.75 !default; // athena
-$font-serif-lead-size:               $lead-font-size * 1.2 !default; // athena
-$font-serif-lead-size-md:            $lead-font-size-md * 1.14 !default; // athena
-$font-slab-serif-lead-size:          $lead-font-size * 1.25 !default; // athena
-$font-slab-serif-lead-size-md:       $lead-font-size-md * 1.2 !default; // athena
-$font-serif-lead-line-height:        1.325 !default; // athena
-$font-slab-serif-lead-line-height:   1.325 !default; // athena
-
 $small-font-size:   max(.7rem, .7em) !default;
 $sub-sup-font-size: max(.6rem, .6em) !default;
 
 $blockquote-font-size:                  $lead-font-size !default;
 $blockquote-font-size-md:               $lead-font-size-md !default; // athena
 $blockquote-footer-color:               $athena-gray-600 !default;
-$blockquote-quotation-mark-font-family: Arial, sans-serif !default; // athena
+$blockquote-quotation-mark-font-family: $athena-font-condensed !default; // athena
+
+$figure-caption-font-size: .875em !default;
+$figure-caption-font-family: $athena-font-mono !default; // athena
 
 $hr-opacity: .1 !default;
 
