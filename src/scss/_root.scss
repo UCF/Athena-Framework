@@ -31,3 +31,14 @@
 .text-bg-dark {
   --athena-focus-color: #{$athena-focus-on-dark};
 }
+
+// Black backgrounds outside of dark mode also get dark mode's emphasis
+// colors, so .text-*-emphasis and .link-* utilities stay readable on them.
+.bg-secondary,
+.bg-dark,
+.text-bg-secondary,
+.text-bg-dark {
+  @each $color, $value in $theme-colors-text-dark {
+    --#{$prefix}#{$color}-text-emphasis: #{$value};
+  }
+}

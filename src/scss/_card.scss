@@ -10,6 +10,23 @@
 
 
 //
+// Colored cards
+//
+// Card headers and footers default to a light gray (var(--bs-secondary-bg)).
+// On a colored card, use a translucent tint of the card's own color instead,
+// so header text keeps the card's accessible text color.
+//
+
+@each $color, $value in $theme-colors {
+  .card.text-bg-#{$color},
+  .card.bg-#{$color} {
+    --#{$prefix}card-cap-bg: rgba(0, 0, 0, .075);
+    --#{$prefix}card-cap-color: inherit;
+  }
+}
+
+
+//
 // Inverse outline variants (Athena), for use against dark backgrounds
 //
 // A transparent card with a colored border and white text.
