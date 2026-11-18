@@ -16,24 +16,32 @@
 //
 // Color
 //
+// UCF brand palette (2026 brand refresh, version 1.01): Black and Bold Gold,
+// plus Horizon Blue, which is approved for web and digital links only.
+//
 
-$athena-gold:             #fc0 !default;
-$athena-gold-lightest:    #fdf9e8 !default;
-$athena-gold-lighter:     #ffeb9b !default;
-$athena-gold-darker:      #b18e00 !default;
-$athena-gold-darkest:     #786000 !default;
 $athena-black:            #000 !default;
+$athena-gold:             #edb80d !default; // Bold Gold (PMS 7406)
 $athena-white:            #fff !default;
-$athena-metallic-gold:          #bc9a36 !default;
-$athena-metallic-gold-lightest: #eee6cd !default;
-$athena-metallic-gold-lighter:  #e0ca99 !default;
-$athena-metallic-gold-darker:   #a88a30 !default;
-$athena-metallic-gold-darkest:  #947a2b !default;
-$athena-complementary:    #0275d8 !default;
-$athena-link:             #0262b6 !default;
-$athena-link-on-dark:     #fff !default;
+$athena-horizon-blue:     #4a8fba !default; // Links only; never an accent color
 
-// Neutrals
+// Links. Horizon Blue measures 5.93:1 on black but only 3.54:1 on white, below
+// the 4.5:1 the brand requires for text. On light surfaces Athena uses a
+// darker Horizon Blue (5.59:1 on white).
+// UNCONFIRMED: #376d91 is an Athena value pending UCF brand office sign-off.
+$athena-link:             #376d91 !default;
+$athena-link-on-dark:     $athena-horizon-blue !default;
+
+// Bold Gold tints and shades. The brand defines none; these are derived by
+// Athena (tints mix in white, shades mix in black) for backgrounds and for
+// gold text that must pass contrast on white.
+$athena-gold-lightest:    #fdf8e7 !default; // 90% tint
+$athena-gold-lighter:     #f8e39e !default; // 60% tint
+$athena-gold-darker:      #b28a0a !default; // 25% shade
+$athena-gold-darkest:     #765c06 !default; // 50% shade; 6.36:1 on white
+
+// Neutrals. The brand names white, light gray and dark gray but publishes no
+// values for the grays; these are Athena's.
 $athena-gray-100:         #f7f7f9 !default;
 $athena-gray-200:         #eceeef !default;
 $athena-gray-300:         #ccc !default;
@@ -42,19 +50,25 @@ $athena-gray-600:         #636c72 !default;
 $athena-gray-700:         #464a4c !default;
 $athena-gray-800:         #292b2c !default;
 
-// Functional state colors (forms, alerts, validation). These are not brand
-// accent colors.
+// Functional state colors for forms, alerts and validation. These are not
+// brand accent colors, and always take black text.
 $athena-success:          #2ecc71 !default;
 $athena-info:             #81cfe0 !default;
 $athena-warning:          #f4b350 !default;
 $athena-danger:           #ff6445 !default;
 
-// State colors that meet 4.5:1 contrast as text on white
-$athena-success-emphasis: #477e5e !default;
-$athena-info-emphasis:    #298194 !default;
-$athena-warning-emphasis: #966e31 !default;
-$athena-danger-emphasis:  #c44f38 !default;
-$athena-gold-emphasis:    #786000 !default;
+// Text versions of the colors above. Each meets 4.5:1 on white and on
+// $athena-gray-100 and $athena-gray-200.
+$athena-success-emphasis: #437658 !default;
+$athena-info-emphasis:    #257587 !default;
+$athena-warning-emphasis: #8a652d !default;
+$athena-danger-emphasis:  #b64934 !default;
+$athena-gold-emphasis:    $athena-gold-darkest !default;
+$athena-gray-emphasis:    $athena-gray-600 !default;
+
+// Keyboard focus indicator, on light and dark surfaces
+$athena-focus:            $athena-black !default;
+$athena-focus-on-dark:    $athena-gold !default;
 
 
 //
@@ -77,7 +91,9 @@ $athena-font-weight-headings: 600 !default;
 // Shape
 //
 
-$athena-radius:           .25rem !default;
-$athena-radius-sm:        .2rem !default;
-$athena-radius-lg:        .3rem !default;
-$athena-radius-control:   0 !default; // buttons, form controls, and most components
+// Square corners on buttons, images, cards and every other element (brand
+// section 8.3: "no rounded corners or circles").
+$athena-radius:           0 !default;
+$athena-radius-sm:        0 !default;
+$athena-radius-lg:        0 !default;
+$athena-radius-control:   0 !default;

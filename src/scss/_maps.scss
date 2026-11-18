@@ -8,10 +8,9 @@
 // Bootstrap declares the maps below with `!default`, so Athena defines them in
 // full here rather than merging into them later.
 
-// Athena adds two theme colors to Bootstrap's set.
+// Athena adds a gray "default" theme color to Bootstrap's set.
 $athena-theme-colors: (
-  'default': $default,
-  'complementary': $complementary
+  'default': $default
 ) !default;
 
 $theme-colors: map-merge($theme-colors, $athena-theme-colors);
@@ -25,8 +24,7 @@ $theme-colors-text: (
   'danger': $danger-text-emphasis,
   'light': $light-text-emphasis,
   'dark': $dark-text-emphasis,
-  'default': $default,
-  'complementary': $complementary
+  'default': $athena-gray-emphasis
 ) !default;
 
 $theme-colors-bg-subtle: (
@@ -38,8 +36,7 @@ $theme-colors-bg-subtle: (
   'danger': $danger-bg-subtle,
   'light': $light-bg-subtle,
   'dark': $dark-bg-subtle,
-  'default': tint-color($default, 80%),
-  'complementary': tint-color($complementary, 80%)
+  'default': tint-color($default, 80%)
 ) !default;
 
 $theme-colors-border-subtle: (
@@ -51,8 +48,7 @@ $theme-colors-border-subtle: (
   'danger': $danger-border-subtle,
   'light': $light-border-subtle,
   'dark': $dark-border-subtle,
-  'default': tint-color($default, 60%),
-  'complementary': tint-color($complementary, 60%)
+  'default': tint-color($default, 60%)
 ) !default;
 
 @if $enable-dark-mode {
@@ -65,8 +61,7 @@ $theme-colors-border-subtle: (
     'danger': $danger-text-emphasis-dark,
     'light': $light-text-emphasis-dark,
     'dark': $dark-text-emphasis-dark,
-    'default': tint-color($default, 40%),
-    'complementary': tint-color($complementary, 40%)
+    'default': tint-color($default, 40%)
   ) !default;
 
   $theme-colors-bg-subtle-dark: (
@@ -78,8 +73,7 @@ $theme-colors-border-subtle: (
     'danger': $danger-bg-subtle-dark,
     'light': $light-bg-subtle-dark,
     'dark': $dark-bg-subtle-dark,
-    'default': shade-color($default, 80%),
-    'complementary': shade-color($complementary, 80%)
+    'default': shade-color($default, 80%)
   ) !default;
 
   $theme-colors-border-subtle-dark: (
@@ -91,7 +85,6 @@ $theme-colors-border-subtle: (
     'danger': $danger-border-subtle-dark,
     'light': $light-border-subtle-dark,
     'dark': $dark-border-subtle-dark,
-    'default': shade-color($default, 40%),
-    'complementary': shade-color($complementary, 40%)
+    'default': shade-color($default, 40%)
   ) !default;
 }

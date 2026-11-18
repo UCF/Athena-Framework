@@ -17,14 +17,38 @@ button {
 // Bootstrap's per-component box-shadow focus rings.
 a,
 button,
-[tabindex] {
+[tabindex],
+.btn,
+.btn-close,
+.form-control,
+.form-select,
+.form-check-input,
+.form-range {
   &:focus-visible {
     outline: $focus-outline;
-    outline-offset: 0;
+    outline-offset: $focus-outline-offset;
   }
+}
+
+// Links on dark surfaces use Horizon Blue
+.bg-secondary,
+.bg-dark,
+.text-bg-secondary,
+.text-bg-dark {
+  --#{$prefix}link-color: #{$link-color-dark};
+  --#{$prefix}link-color-rgb: #{to-rgb($link-color-dark)};
+  --#{$prefix}link-hover-color: #{$link-hover-color-dark};
+  --#{$prefix}link-hover-color-rgb: #{to-rgb($link-hover-color-dark)};
 }
 
 // Force unitalicized text
 cite {
   font-style: normal;
+}
+
+// Bootstrap 5.3 updates `--bs-body-color` inside a `[data-bs-theme]` element
+// but doesn't apply it, so text in a nested dark section stays black. Apply
+// the theme's text color to any element that sets a color mode.
+[data-bs-theme] {
+  color: var(--#{$prefix}body-color);
 }

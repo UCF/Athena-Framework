@@ -5,9 +5,14 @@
 // every class below. Utilities that can't be expressed through the API
 // (hover states, multi-property helpers) live in src/scss/utilities/.
 
+// Square corners: drop the pill and circle radius utilities.
 $utilities: map-merge(
   $utilities,
   (
+    'rounded': map-merge(
+      map-get($utilities, 'rounded'),
+      (values: map-remove(map-get(map-get($utilities, 'rounded'), 'values'), circle, pill))
+    ),
     // Responsive width, height and max sizes, as in Athena v1
     'width': map-merge(map-get($utilities, 'width'), (responsive: true)),
     'height': map-merge(map-get($utilities, 'height'), (responsive: true)),

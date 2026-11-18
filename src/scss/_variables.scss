@@ -41,7 +41,6 @@ $gray-600: $athena-gray-600 !default;
 $gray-700: $athena-gray-700 !default;
 $gray-800: $athena-gray-800 !default;
 
-$blue:     $athena-complementary !default;
 $yellow:   $athena-gold !default;
 $green:    $athena-success !default;
 $cyan:     $athena-info !default;
@@ -57,13 +56,14 @@ $danger:        $athena-danger !default;
 $light:         $athena-gray-100 !default;
 $dark:          $athena-gray-800 !default;
 $default:       $athena-gray-500 !default; // athena
-$complementary: $athena-complementary !default; // athena
 
 // Athena's state colors are light, so text on them is black. Lower the
 // contrast threshold Bootstrap uses to pick black or white text accordingly.
 $min-contrast-ratio: 3 !default;
 
 // Text colors that meet 4.5:1 on white, used for `.text-*-emphasis`.
+// Bold Gold itself fails on white (1.83:1); never use .text-primary on a
+// light background.
 $primary-text-emphasis: $athena-gold-emphasis !default;
 $success-text-emphasis: $athena-success-emphasis !default;
 $info-text-emphasis:    $athena-info-emphasis !default;
@@ -108,12 +108,25 @@ $line-height: (
 $body-color: $athena-black !default;
 $body-bg:    $athena-white !default;
 
+// Dark color mode (`data-bs-theme="dark"`). The brand uses black for
+// navigation, footers and dark sections.
+$body-color-dark:           $athena-white !default;
+$body-bg-dark:              $athena-black !default;
+$body-secondary-bg-dark:    $athena-gray-800 !default;
+$body-tertiary-bg-dark:     #141515 !default;
+$headings-color-dark:       $athena-white !default;
+$link-color-dark:           $athena-link-on-dark !default;
+$link-hover-color-dark:     #80b1d0 !default;
+$primary-text-emphasis-dark: $athena-gold !default;
+$border-color-dark:         $athena-gray-700 !default;
+
 
 //
 // Links
 //
 
 $link-color:            $athena-link !default;
+$link-hover-color:      #24485f !default;
 $link-decoration:       underline !default;
 $link-hover-decoration: underline !default;
 $link-transition:       color .2s ease-in-out, background-color .2s ease-in-out, box-shadow .2s ease-in-out !default; // athena
@@ -158,10 +171,14 @@ $border-radius-xxl:  $athena-radius-lg !default;
 $component-active-color: $athena-black !default;
 $component-active-bg:    $athena-gold !default;
 
+// Athena draws keyboard focus as a solid outline (black on light surfaces,
+// Bold Gold on dark ones) instead of Bootstrap's translucent box-shadow ring.
 $focus-ring-width:   3px !default;
-$focus-ring-opacity: .7 !default;
-$focus-ring-color:   rgba($athena-complementary, $focus-ring-opacity) !default;
-$focus-outline:      $focus-ring-width solid $focus-ring-color !default; // athena
+$focus-ring-opacity: 1 !default;
+$focus-ring-color:   $athena-focus !default;
+$focus-ring-box-shadow: none !default;
+$focus-outline:      $focus-ring-width solid var(--athena-focus-color) !default; // athena
+$focus-outline-offset: 2px !default; // athena
 
 $transition-scale:   transform .35s ease-in-out !default; // athena
 $transition-filter:  filter .35s ease-in-out !default; // athena
@@ -318,7 +335,11 @@ $input-border-color:      rgba($athena-black, .15) !default;
 $input-border-radius:     $athena-radius-control !default;
 $input-border-radius-sm:  $athena-radius-control !default;
 $input-border-radius-lg:  $athena-radius-control !default;
-$input-focus-border-color: lighten($athena-complementary, 25%) !default;
+$input-focus-border-color: $athena-black !default;
+$input-focus-box-shadow:  none !default;
+$form-select-focus-box-shadow: none !default;
+$form-check-input-focus-box-shadow: none !default;
+$btn-focus-box-shadow:    none !default;
 $input-placeholder-color: $athena-gray-600 !default;
 $input-disabled-bg:       $athena-gray-200 !default;
 
@@ -327,6 +348,7 @@ $form-check-input-checked-color: $athena-black !default;
 $form-check-input-checked-bg-color: $athena-gold !default;
 $form-check-input-checked-border-color: $athena-gold !default;
 
+$form-range-track-border-radius: $athena-radius-control !default;
 $form-select-border-radius:    $athena-radius-control !default;
 $form-select-border-radius-sm: $athena-radius-control !default;
 $form-select-border-radius-lg: $athena-radius-control !default;
@@ -596,17 +618,12 @@ $filter-blur:       blur(5px) !default; // athena
 // Scale factor for .hover-scale-* utilities
 $zoom: 1.25 !default; // athena
 
-// Extended background colors (.bg-primary-darkest, .bg-metallic, etc.)
+// Extended background colors (.bg-primary-lightest, .bg-primary-darkest, etc.)
 $athena-extended-colors: (
   'primary-lightest': $athena-gold-lightest,
   'primary-lighter': $athena-gold-lighter,
   'primary-darker': $athena-gold-darker,
-  'primary-darkest': $athena-gold-darkest,
-  'metallic-lightest': $athena-metallic-gold-lightest,
-  'metallic-lighter': $athena-metallic-gold-lighter,
-  'metallic': $athena-metallic-gold,
-  'metallic-darker': $athena-metallic-gold-darker,
-  'metallic-darkest': $athena-metallic-gold-darkest
+  'primary-darkest': $athena-gold-darkest
 ) !default; // athena
 
 // Opacity variants for transparent background utilities (.bg-*-t-*)
