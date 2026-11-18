@@ -41,5 +41,9 @@
     background-color: $color !important;
   }
 
+  .text-#{$name} {
+    color: $color !important;
+  }
+
   @include athena-bg-variant($name, $color);
 }

@@ -1,9 +1,9 @@
 // Athena Framework
 //
-// Bootstrap 5 is consumed from node_modules, not vendored. This file is the
-// only place that imports Bootstrap. Athena's own partials must not import
-// Bootstrap files directly; that keeps the move to `@use` in Athena v3 (on
-// Bootstrap 6) a change to this file alone.
+// Bootstrap 5 is consumed from node_modules, not vendored. This file and
+// _config.scss are the only places that import Bootstrap. Athena's own
+// partials must not import Bootstrap files directly; that keeps the move to
+// `@use` in Athena v3 (on Bootstrap 6) a change to these two files alone.
 //
 // Import order follows Bootstrap's documented customization order:
 // tokens → functions → Athena overrides → Bootstrap variables → Athena maps →
@@ -11,23 +11,10 @@
 
 
 //
-// Configuration
+// Configuration (variables, maps, functions and mixins; emits no CSS)
 //
 
-@import 'athena-tokens';
-@import 'bootstrap/scss/functions';
-
-@import 'variables';
-@import 'bootstrap/scss/variables';
-@import 'bootstrap/scss/variables-dark';
-
-@import 'maps';
-@import 'bootstrap/scss/maps';
-@import 'bootstrap/scss/mixins';
-@import 'bootstrap/scss/utilities';
-@import 'utilities';
-
-@import 'mixins';
+@import 'config';
 
 
 //

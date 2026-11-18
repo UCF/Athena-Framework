@@ -261,8 +261,13 @@ gulp.task('scss-build', () => {
   return buildCSS(`${config.src.scssPath}/framework.scss`, 'framework.min.css', config.dist.cssPath, true);
 });
 
+// Compile the opt-in v1 compatibility stylesheet
+gulp.task('scss-build-compat', () => {
+  return buildCSS(`${config.src.scssPath}/framework-v1-compat.scss`, 'framework-v1-compat.min.css', config.dist.cssPath, true);
+});
+
 // All css-related tasks
-gulp.task('css', gulp.series('scss-lint', 'scss-build'));
+gulp.task('css', gulp.series('scss-lint', gulp.parallel('scss-build', 'scss-build-compat')));
 
 
 //
@@ -302,8 +307,21 @@ gulp.task('js-build', () => {
   });
 });
 
+// Bundle the opt-in v1 compatibility shim
+gulp.task('js-build-compat', () => {
+  return esbuild.build({
+    entryPoints: [`${config.src.jsPath}/framework-v1-compat.js`],
+    outfile: `${config.dist.jsPath}/framework-v1-compat.min.js`,
+    bundle: true,
+    format: 'iife',
+    minify: true,
+    legalComments: 'inline',
+    target: 'es2019'
+  });
+});
+
 // All js-related tasks
-gulp.task('js', gulp.series('es-lint', 'js-build'));
+gulp.task('js', gulp.series('es-lint', gulp.parallel('js-build', 'js-build-compat')));
 
 
 //
