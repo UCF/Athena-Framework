@@ -17,20 +17,20 @@
     
 
     <link href="/Athena-Framework/favicon.ico" rel="shortcut icon" type="image/x-icon">
-    <link rel="stylesheet" href="/Athena-Framework/static/css/docs.min.css?v=1.3.2">
+    <link rel="stylesheet" href="/Athena-Framework/static/css/docs.min.css?v=2.0.0-rc.1">
     <link rel="canonical" href="https://ucf.github.io/Athena-Framework/getting-started/download-install/">
   </head>
 
   <body class="docs">
-    <nav class="navbar navbar-toggleable-md navbar-inverse bg-inverse">
+    <nav class="navbar navbar-expand-lg bg-secondary" data-bs-theme="dark">
       <div class="container">
         <a class="navbar-brand" href="/Athena-Framework/">Athena Framework</a>
-        <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
+        <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-text">Menu</span>
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="main-nav">
-          <nav class="navbar-nav ml-auto mb-2 mb-lg-0">
+          <nav class="navbar-nav ms-auto mb-2 mb-lg-0">
             <a class="nav-link active" href="/Athena-Framework/getting-started/quick-start">
               Documentation
             </a>
@@ -41,22 +41,22 @@
               Migration
             </a>
           </nav>
-          <form class="afd-search form-inline ml-lg-4">
-            <label for="afd-search-input" class="sr-only">Search the Athena Framework documentation</label>
-            <input type="search" class="form-control form-control-search" id="afd-search-input" placeholder="Search..." autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-owns="afd-search-results">
-            <div class="dropdown-menu" id="afd-search-results"></div>
+          <form class="afd-search d-flex ms-lg-4" role="search">
+            <label for="afd-search-input" class="visually-hidden">Search the Athena Framework documentation</label>
+            <input type="search" class="form-control form-control-search" id="afd-search-input" placeholder="Search..." autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="afd-search-results" aria-expanded="false">
+            <div class="dropdown-menu" id="afd-search-results" role="listbox" aria-label="Search results"></div>
           </form>
         </div>
       </div>
     </nav>
 
 
-<header class="header bg-inverse">
+<header class="header" data-bs-theme="dark">
   <div class="container">
     <h1 class="display-4 heading-underline mb-4">Download & install</h1>
     <div class="row">
       <div class="col-xl-10">
-        <span class="lead font-slab-serif">
+        <span class="lead">
           
             Download Athena's compiled CSS and JavaScript, source code, or include it with your favorite package manager.
           
@@ -67,17 +67,17 @@
 </header>
 
 <main>
-  <div class="navbar-light bg-primary hidden-md-up">
+  <div class="navbar bg-primary d-md-none">
     <div class="container d-flex flex-column align-items-end">
-      <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#afd-toc" aria-controls="afd-toc" aria-expanded="false" aria-label="Toggle documentation navigation">
-        <span class="navbar-toggler-text">Documentation<span class="sr-only"> Menu</span></span>
+      <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#afd-toc" aria-controls="afd-toc" aria-expanded="false" aria-label="Toggle documentation navigation">
+        <span class="navbar-toggler-text">Documentation<span class="visually-hidden"> Menu</span></span>
         <span class="navbar-toggler-icon"></span>
       </button>
     </div>
   </div>
   <article class="container">
     <div class="row">
-      <div class="col-md-4 push-md-8 pt-3 pt-md-5 pl-lg-5">
+      <div class="col-md-4 order-md-last pt-3 pt-md-5 ps-lg-5">
         <div id="afd-toc" class="collapse d-md-block mb-4">
   <nav class="afd-links">
     
@@ -93,16 +93,16 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link active" href="#sidenav-getting-started" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-getting-started">
+            <a class="afd-toc-link active" href="#sidenav-getting-started" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-getting-started">
                 Getting Started
-                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
             </a>
 
             
                 
             
 
-            <div class="ml-4 collapse afd-sidenav show" id="sidenav-getting-started">
+            <div class="ms-4 collapse afd-sidenav show" id="sidenav-getting-started">
                 <ul class="nav d-flex flex-column">
                     
                         
@@ -200,14 +200,14 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link " href="#sidenav-layout" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-layout">
+            <a class="afd-toc-link " href="#sidenav-layout" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-layout">
                 Layout
-                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
             </a>
 
             
 
-            <div class="ml-4 collapse afd-sidenav " id="sidenav-layout">
+            <div class="ms-4 collapse afd-sidenav " id="sidenav-layout">
                 <ul class="nav d-flex flex-column">
                     
                         
@@ -270,14 +270,14 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link " href="#sidenav-content" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-content">
+            <a class="afd-toc-link " href="#sidenav-content" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-content">
                 Content
-                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
             </a>
 
             
 
-            <div class="ml-4 collapse afd-sidenav " id="sidenav-content">
+            <div class="ms-4 collapse afd-sidenav " id="sidenav-content">
                 <ul class="nav d-flex flex-column">
                     
                         
@@ -373,19 +373,30 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link " href="#sidenav-components" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-components">
+            <a class="afd-toc-link " href="#sidenav-components" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-components">
                 Components
-                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
             </a>
 
             
 
-            <div class="ml-4 collapse afd-sidenav " id="sidenav-components">
+            <div class="ms-4 collapse afd-sidenav " id="sidenav-components">
                 <ul class="nav d-flex flex-column">
                     
                         
                     
 
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/components/accordion/">
+                                Accordion
+                            </a>
+                        </li>
                     
                         
                         
@@ -548,7 +559,18 @@
 
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/components/navs/">
-                                Navs
+                                Navs and tabs
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/components/offcanvas/">
+                                Offcanvas
                             </a>
                         </li>
                     
@@ -560,6 +582,17 @@
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/components/pagination/">
                                 Pagination
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/components/placeholders/">
+                                Placeholders
                             </a>
                         </li>
                     
@@ -602,6 +635,28 @@
                         
 
                         <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/components/spinners/">
+                                Spinners
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/components/toasts/">
+                                Toasts
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/components/tooltips/">
                                 Tooltips
                             </a>
@@ -619,14 +674,14 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link " href="#sidenav-utilities" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-utilities">
+            <a class="afd-toc-link " href="#sidenav-utilities" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-utilities">
                 Utilities
-                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
             </a>
 
             
 
-            <div class="ml-4 collapse afd-sidenav " id="sidenav-utilities">
+            <div class="ms-4 collapse afd-sidenav " id="sidenav-utilities">
                 <ul class="nav d-flex flex-column">
                     
                         
@@ -662,7 +717,7 @@
 
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/close-icon/">
-                                Close icon
+                                Close button
                             </a>
                         </li>
                     
@@ -685,17 +740,6 @@
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/display-property/">
                                 Display property
-                            </a>
-                        </li>
-                    
-                        
-                        
-
-                        
-
-                        <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/utilities/embeds/">
-                                Embeds
                             </a>
                         </li>
                     
@@ -749,6 +793,17 @@
                         
 
                         <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/utilities/link-utilities/">
+                                Link utilities
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/media-backgrounds/">
                                 Media Backgrounds
                             </a>
@@ -760,8 +815,19 @@
                         
 
                         <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/utilities/opacity/">
+                                Opacity
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/pointer-events/">
-                                Pointer Events
+                                Pointer events
                             </a>
                         </li>
                     
@@ -782,8 +848,8 @@
                         
 
                         <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/utilities/screenreaders/">
-                                Screenreaders
+                            <a class="nav-link " href="/Athena-Framework/utilities/embeds/">
+                                Ratios
                             </a>
                         </li>
                     
@@ -806,6 +872,17 @@
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/spacing/">
                                 Spacing
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/utilities/stacks/">
+                                Stacks
                             </a>
                         </li>
                     
@@ -864,6 +941,28 @@
                             </a>
                         </li>
                     
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/utilities/screenreaders/">
+                                Visually hidden content
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/utilities/z-index/">
+                                Z-index
+                            </a>
+                        </li>
+                    
                 </ul>
             </div>
         </div>
@@ -874,91 +973,86 @@
 </div>
 
       </div>
-      <div class="col-md-8 pull-md-4 pt-3 pt-md-5 afd-content">
-        <p>For <a href="/Athena-Framework/getting-started/quick-start">quick usage</a>, the Athena Framework is hosted on UCF's CDN.  For those that want to utilize Athena's Sass variables and mixins directly, Athena can also be downloaded from <a href="https://github.com/UCF/Athena-Framework">Github</a>, or included in your project using npm.</p>
+      <div class="col-md-8 pt-3 pt-md-5 afd-content">
+        <p>For <a href="/Athena-Framework/getting-started/quick-start">quick usage</a>, the Athena Framework is hosted on UCF's CDN. To use Athena's Sass variables and mixins directly, download Athena from <a href="https://github.com/UCF/Athena-Framework">GitHub</a> or install it with npm.</p>
 <h2 id="contents" tabindex="-1">Contents <a class="header-anchor" href="#contents"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
-<nav class="table-of-contents"><ul><li><a href="#contents">Contents </a></li><li><a href="#download-options">Download Options </a><ul><li><a href="#direct-download-zip">Direct Download (.zip) </a></li><li><a href="#cdn">CDN </a></li><li><a href="#github">Github </a></li><li><a href="#npm">npm </a></li></ul></li><li><a href="#whats-included">What&#39;s Included </a><ul><li><a href="#minified-pre-compiled-assets">Minified, pre-compiled assets </a></li><li><a href="#source-files">Source files </a></li></ul></li><li><a href="#installation">Installation </a><ul><li><a href="#installing-minified-files">Installing Minified Files </a></li><li><a href="#adding-to-existing-project-using-bootstrap">Adding to Existing Project Using Bootstrap </a></li></ul></li><li><a href="#webfont-configuration">Webfont Configuration </a><ul><li><a href="#included-fonts">Included Fonts </a></li><li><a href="#cloud-typography-premium-font-configuration">Cloud.typography Premium Font Configuration </a></li></ul></li></ul></nav><h2 id="download-options" tabindex="-1">Download Options <a class="header-anchor" href="#download-options"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
-<h3 id="direct-download-zip" tabindex="-1">Direct Download (.zip) <a class="header-anchor" href="#direct-download-zip"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
-<a class="btn btn-outline-primary" href="https://github.com/UCF/Athena-Framework/archive/v1.3.2.zip">
-    <span class="fa fa-file-archive-o"></span> Download Athena Framework <span class="small muted">v1.3.2</span>
+<nav class="table-of-contents"><ul><li><a href="#contents">Contents </a></li><li><a href="#download-options">Download options </a><ul><li><a href="#direct-download-zip">Direct download (.zip) </a></li><li><a href="#cdn">CDN </a></li><li><a href="#github">GitHub </a></li><li><a href="#npm">npm </a></li></ul></li><li><a href="#whats-included">What&#39;s included </a><ul><li><a href="#minified-pre-compiled-assets">Minified, pre-compiled assets </a></li><li><a href="#source-files">Source files </a></li></ul></li><li><a href="#installation">Installation </a><ul><li><a href="#installing-minified-files">Installing minified files </a></li><li><a href="#adding-to-an-existing-project-using-bootstrap">Adding to an existing project using Bootstrap </a></li></ul></li><li><a href="#fonts">Fonts </a></li></ul></nav><h2 id="download-options" tabindex="-1">Download options <a class="header-anchor" href="#download-options"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<h3 id="direct-download-zip" tabindex="-1">Direct download (.zip) <a class="header-anchor" href="#direct-download-zip"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<a class="btn btn-outline-primary" href="https://github.com/UCF/Athena-Framework/archive/v2.0.0-rc.1.zip">
+    <span class="fa fa-file-archive-o" aria-hidden="true"></span> Download Athena Framework <span class="small">v2.0.0-rc.1</span>
 </a>
 <h3 id="cdn" tabindex="-1">CDN <a class="header-anchor" href="#cdn"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
 <p>Skip the download and use CDN-hosted files to deliver Athena's compiled CSS and JS to your project.</p>
-<div class="highlight"><pre><code class="nohighlight">
-<span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://cdn.ucf.edu/athena-framework/v1.3.2/css/framework.min.css&quot;</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;https://cdn.ucf.edu/athena-framework/v1.3.2/js/framework.min.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://cdn.ucf.edu/athena-framework/v2.0.0-rc.1/css/framework.min.css&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;https://cdn.ucf.edu/athena-framework/v2.0.0-rc.1/js/framework.min.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
 </code></pre></div>
-<h3 id="github" tabindex="-1">Github <a class="header-anchor" href="#github"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
-<p>You can also clone a copy of the git project to your computer locally:</p>
+<h3 id="github" tabindex="-1">GitHub <a class="header-anchor" href="#github"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<p>Clone a copy of the project locally:</p>
 <pre><code>git clone <a href="https://github.com/UCF/Athena-Framework/">git@github.com:UCF/Athena-Framework.git</a></code></pre>
 <h3 id="npm" tabindex="-1">npm <a class="header-anchor" href="#npm"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
 <p><code>npm install --save ucf-athena-framework</code></p>
-<h2 id="whats-included" tabindex="-1">What's Included <a class="header-anchor" href="#whats-included"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
-<p>The project folder will contain minified files (<code>/dist/</code>) as well as source code (<code>/src/</code>):</p>
+<h2 id="whats-included" tabindex="-1">What's included <a class="header-anchor" href="#whats-included"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<p>The download contains minified files (<code>/dist/</code>) and source code (<code>/src/</code>).</p>
 <h3 id="minified-pre-compiled-assets" tabindex="-1">Minified, pre-compiled assets <a class="header-anchor" href="#minified-pre-compiled-assets"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
-<p>The framework download includes ready-to-use CSS, JavaScript, and webfont files in the <code>/dist/</code> folder. Projects that just need to include Athena without modifications can use the already-minified files in this folder; see the <a href="#installing-minified-files">Installing Minified Files section</a> for more information.</p>
+<p>The <code>/dist/</code> folder contains ready-to-use CSS, JavaScript and font files. Projects that use Athena without modifications can use these files directly; see <a href="#installing-minified-files">Installing minified files</a>.</p>
 <pre><code class="nohighlight">├── dist/
    ├── css/
-   │   └── framework.min.css
+   │   ├── framework.min.css
+   │   └── framework-v1-compat.min.css   (optional; see the migration guide)
    ├── fonts/
-   │   ├── tulia/…
-   │   ├── ucf-condensed-alt/…
-   │   └── ucf-sans-serif-alt/…
+   │   ├── montserrat/…
+   │   ├── oswald/…
+   │   └── roboto-mono/…
    └── js/
-       └── framework.min.js
+       ├── framework.min.js
+       └── framework-v1-compat.min.js    (optional; see the migration guide)
 </code></pre>
 <h3 id="source-files" tabindex="-1">Source files <a class="header-anchor" href="#source-files"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
-<p>Source Sass files and other full, non-minified, files can be found in the <code>/src/</code> folder. Projects that need to extend Athena and/or reference Athena's Sass variables should utilize the source code files in this folder. For more information on working with these files directly, see our <a href="/Athena-Framework/getting-started/build-tools">build tools notes</a>.</p>
+<p>The <code>/src/</code> folder contains Athena's Sass, JavaScript modules and font files. Projects that extend Athena or reference its Sass variables should use these files. See the <a href="/Athena-Framework/getting-started/build-tools">build tools notes</a> and <a href="/Athena-Framework/getting-started/options">customization options</a>.</p>
 <pre><code class="nohighlight">├── src/
    ├── fonts/…
-   ├── js/…
+   ├── js/
+   │   ├── athena/…
+   │   └── framework.js
    └── scss/
-   │   ├── …
-   │   ├── _alert.scss
-   │   ├── _badge.scss
-   │   ├── _breadcrumb.scss
-   │   ├── _buttons.scss
-   │   ├── _card.scss
-   │   ├── …
-   │   └── framework.scss
+       ├── _athena-tokens.scss   (brand colors, fonts and shape)
+       ├── _variables.scss       (Bootstrap overrides and Athena variables)
+       ├── _config.scss
+       ├── …
+       └── framework.scss
 </code></pre>
+<p>Athena's Sass imports Bootstrap 5.3.9 from <code>node_modules</code>, so install Athena's npm dependencies before compiling from source.</p>
 <h2 id="installation" tabindex="-1">Installation <a class="header-anchor" href="#installation"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
-<h3 id="installing-minified-files" tabindex="-1">Installing Minified Files <a class="header-anchor" href="#installing-minified-files"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
-<p>After downloading and extracting the Athena-Framework, add the CSS, JS and font files from the <code>/dist/</code> directory to somewhere within your project. <strong>You'll need to maintain the directory structure of the <code>/dist/</code> folder's contents</strong>, since fallback font includes are imported using a relative, fixed path. See the <a href="#included-fallback-fonts">Included Fonts</a> section for more information.</p>
-<p>For more information on embedding Athena's styles and scripts into your project's templates, or for instructions on installing CDN assets, see the <a href="/Athena-Framework/getting-started/quick-start">Quick Start</a> instructions.</p>
+<h3 id="installing-minified-files" tabindex="-1">Installing minified files <a class="header-anchor" href="#installing-minified-files"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<p>Add the CSS, JS and font files from <code>/dist/</code> to your project. <strong>Keep the directory structure of <code>/dist/</code> intact</strong>, because the stylesheet loads fonts from a relative path.</p>
+<p>For embedding Athena's styles and scripts in your templates, or using CDN assets, see the <a href="/Athena-Framework/getting-started/quick-start">Quick start</a>.</p>
 <div class="afd-callout afd-callout-warning"><h4 id="relative-font-paths-in-dist" tabindex="-1">Relative font paths in <code>/dist/</code> <a class="header-anchor" href="#relative-font-paths-in-dist"><span class="fa fa-link" aria-label="Anchor"></span></a></h4>
-<p>Keep in mind that Athena's minified CSS references font files relative to the folder structure in <code>/dist/</code>--meaning that, in projects using these files, this existing folder structure <em>must</em> be maintained for fonts to load properly.</p>
-<p>If you cannot store Athena's fallback fonts in a folder called <code>/fonts/</code> that exists one directory up from the minified framework CSS, you must <a href="#source-files">use Athena's source Sass files</a>, modify the <code>$athena-font-path</code> Sass variable, and minify the framework manually.</p>
+<p>Athena's minified CSS loads fonts from a <code>fonts</code> folder one directory up from the stylesheet. If you can't keep that structure, compile Athena from <a href="#source-files">source</a> with a different <code>$athena-font-path</code>.</p>
 </div>
-<h3 id="adding-to-existing-project-using-bootstrap" tabindex="-1">Adding to Existing Project Using Bootstrap <a class="header-anchor" href="#adding-to-existing-project-using-bootstrap"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
-<p>Athena is a complete replacement for Bootstrap. If you are already using Bootstrap on an existing project and want to use Athena instead, you should remove Bootstrap's CSS and JavaScript completely. Athena is designed to run as a completely standalone framework.</p>
-<p>If you're upgrading from Bootstrap 3, be sure to check out the <a href="../../migration">Migration Guide</a> for the full list of differences between Bootstrap and Athena.</p>
-<pre><code><strike>&lt;link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css"&gt;</strike>
-<span class="highlight-code">&lt;link rel="stylesheet" href="https://cdn.ucf.edu/athena-framework/v1.3.2/css/framework.min.css"&gt;</span>
+<h3 id="adding-to-an-existing-project-using-bootstrap" tabindex="-1">Adding to an existing project using Bootstrap <a class="header-anchor" href="#adding-to-an-existing-project-using-bootstrap"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<p>Athena is a complete replacement for Bootstrap. Remove Bootstrap's CSS and JavaScript entirely before adding Athena's.</p>
+<pre><code><strike>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"&gt;</strike>
+<span class="highlight-code">&lt;link rel="stylesheet" href="https://cdn.ucf.edu/athena-framework/v2.0.0-rc.1/css/framework.min.css"&gt;</span>
 
 &hellip;
 
-&lt;script src=&#34;https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js&#34; integrity=&#34;sha384-vtXRMe3mGCbOeY7l30aIg8H9p3GdeSe4IFlP6G8JMa7o7lXvnz3GFKzPxzJdPfGK&#34; crossorigin=&#34;anonymous&#34;&gt;&lt;/script&gt;
-&lt;script src=&#34;https://cdnjs.cloudflare.com/ajax/libs/tether/1.4.7/js/tether.min.js&#34; integrity=&#34;sha384-CPFFlrdhp9pDDCqRqdTKNZ5oAHsnfnvHGt0CsRIeL5Gc7V/OkP1Y4w8zTxlV3mat&#34; crossorigin=&#34;anonymous&#34;&gt;&lt;/script&gt;
-<strike>&lt;script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"&gt;</strike>
-<span class="highlight-code">&lt;script type="text/javascript" src="https://cdn.ucf.edu/athena-framework/v1.3.2/js/framework.min.js"&gt;&lt;/script&gt;</span>
+<strike>&lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;</strike>
+<span class="highlight-code">&lt;script src="https://cdn.ucf.edu/athena-framework/v2.0.0-rc.1/js/framework.min.js"&gt;&lt;/script&gt;</span>
 </code></pre>
-<h2 id="webfont-configuration" tabindex="-1">Webfont Configuration <a class="header-anchor" href="#webfont-configuration"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
-<h3 id="included-fonts" tabindex="-1">Included Fonts <a class="header-anchor" href="#included-fonts"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
-<p>If you're loading Athena from UCF's CDN, fallback fonts will be used without any additional steps.</p>
-<p>To utilize fallback webfonts in a manual installation, copy the <code>/fonts/</code> directory (from the <code>/dist/fonts/</code> in the framework's files) to the same folder in your project that you added the framework's CSS and JS files to. The framework's CSS is built to include webfonts from that directory.</p>
-<pre><code class="nohighlight"> ├── css/
-<strong> ├── fonts/
- │   ├── tulia/
- │   ├── ucf-condensed-alt/
- │   └── ucf-sans-serif-alt/</strong>
- └── js/
-</code></pre>
-<p>Alternatively, you can pick a custom location for the fallback fonts directory within your project, as long as you modify the <code>$athena-font-path</code> Sass variable and recompile.</p>
-<h3 id="cloud-typography-premium-font-configuration" tabindex="-1">Cloud.typography Premium Font Configuration <a class="header-anchor" href="#cloud-typography-premium-font-configuration"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
-<div class="afd-callout afd-callout-danger"><p>As of v1.3.0, Athena is no longer supporting the use of fonts from the <a href="http://www.typography.com/cloud/welcome/">Cloud.typography service</a>. Instead, the project will use the &quot;fallback&quot; fonts contained within the project as the primary fonts.</p>
-<p><strong>Do not attempt to self-host Gotham font files</strong> that are not provided by Cloud.typography for production font projects.</p>
+<p>Upgrading from Athena v1? See the <a href="/Athena-Framework/migration">migration guide</a>.</p>
+<h2 id="fonts" tabindex="-1">Fonts <a class="header-anchor" href="#fonts"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<p>Athena ships the UCF brand's three web typefaces, self-hosted from the <code>fonts</code> folder:</p>
+<ul>
+<li><strong>Oswald</strong> for headlines and display type</li>
+<li><strong>Montserrat</strong> for body and interface text</li>
+<li><strong>Roboto Mono</strong> for specifications, data, figure notes and very short captions</li>
+</ul>
+<p>All three are licensed under the SIL Open Font License, which permits self-hosting; each font folder includes its license. Each is a variable font split into Latin and Latin Extended subsets, and browsers only download a subset when a page uses characters from it.</p>
+<div class="afd-callout afd-callout-danger"><h4 id="print-typefaces-are-not-for-self-hosting" tabindex="-1">Print typefaces are not for self-hosting <a class="header-anchor" href="#print-typefaces-are-not-for-self-hosting"><span class="fa fa-link" aria-label="Anchor"></span></a></h4>
+<p>Gotham and URW DIN Condensed are the brand's print typefaces. They are licensed through Adobe Fonts and must not be self-hosted. Athena does not include them, and doesn't need them: Montserrat and Oswald are the brand's approved web equivalents.</p>
 </div>
+<p>Athena v1's fonts (UCF Sans Serif Alt, UCF Condensed Alt and UCF Slab Serif Alt) were removed in v2, and Athena no longer supports Cloud.typography.</p>
 
       </div>
     </div>
@@ -966,35 +1060,35 @@
 </main>
 
 
-    <footer class="py-5 mt-5 bg-inverse">
+    <footer class="py-5 mt-5 bg-secondary" data-bs-theme="dark">
       <div class="container">
         <div class="row d-flex justify-content-lg-between">
           <div class="col-lg-7 col-xl-8">
             <strong class="h6 heading-underline mb-4">Athena Framework</strong>
             <ul class="nav flex-column align-items-start mb-5">
               <li class="nav-item">
-                <a class="nav-link bg-inverse-link" href="https://github.com/UCF/" target="_blank">
-                  <span class="fa fa-github-alt fa-fw mr-2 text-primary" aria-hidden="true"></span>UCF GitHub
+                <a class="nav-link" href="https://github.com/UCF/" target="_blank">
+                  <span class="fa fa-github-alt fa-fw me-2 text-primary" aria-hidden="true"></span>UCF GitHub
                 </a>
               </li>
               <li class="nav-item">
-                <a class="nav-link bg-inverse-link" href="https://teams.microsoft.com/l/channel/19%3a5eb5b17431324e00a04df904aca60eb9%40thread.skype/Athena%2520Framework?groupId=186c959e-ff92-42fe-85ad-e6a90f911fdd&tenantId=bb932f15-ef38-42ba-91fc-f3c59d5dd1f1" target="_blank">
-                  <span class="fa fa-users fa-fw mr-2 text-primary" aria-hidden="true"></span>Athena Framework Teams Channel
+                <a class="nav-link" href="https://teams.microsoft.com/l/channel/19%3a5eb5b17431324e00a04df904aca60eb9%40thread.skype/Athena%2520Framework?groupId=186c959e-ff92-42fe-85ad-e6a90f911fdd&tenantId=bb932f15-ef38-42ba-91fc-f3c59d5dd1f1" target="_blank">
+                  <span class="fa fa-users fa-fw me-2 text-primary" aria-hidden="true"></span>Athena Framework Teams Channel
                 </a>
               </li>
             </ul>
             <p>
-              Current version: <strong>v1.3.2</strong>.
+              Current version: <strong>v2.0.0-rc.1</strong>.
             </p>
             <p class="mb-0">
-              Code licensed <a class="bg-inverse-link" href="https://github.com/UCF/Athena-Framework/blob/master/LICENSE">MIT</a>, docs <a class="bg-inverse-link" href="https://github.com/UCF/Athena-Framework/blob/master/docs/LICENSE">CC BY 3.0</a>.
+              Code licensed <a href="https://github.com/UCF/Athena-Framework/blob/master/LICENSE">MIT</a>, docs <a href="https://github.com/UCF/Athena-Framework/blob/master/docs/LICENSE">CC BY 3.0</a>.
             </p>
           </div>
           <div class="col-lg-5 col-xl-4 mt-5 mt-lg-0">
-            <div class="card card-outline-inverse card-github">
-  <div class="card-block">
+            <div class="card card-outline-i-primary card-github">
+  <div class="card-body">
     <h2 class="card-title h4">Want to contribute?</h2>
-    <p class="card-text">If you're interested in contributing to the Athena Framework, please read our <a class="bg-inverse-link" href="https://github.com/UCF/Athena-Framework/blob/master/CONTRIBUTING.md">contributing guidelines</a>, then submit a new issue or pull request.</p>
+    <p class="card-text">If you're interested in contributing to the Athena Framework, please read our <a href="https://github.com/UCF/Athena-Framework/blob/master/CONTRIBUTING.md">contributing guidelines</a>, then submit a new issue or pull request.</p>
     <a href="https://github.com/UCF/Athena-Framework" class="btn btn-primary btn-sm" target="_blank">GitHub Page</a>
   </div>
 </div>
@@ -1004,16 +1098,14 @@
       </div>
     </footer>
 
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js" integrity="sha384-vtXRMe3mGCbOeY7l30aIg8H9p3GdeSe4IFlP6G8JMa7o7lXvnz3GFKzPxzJdPfGK" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tether/1.4.7/js/tether.min.js" integrity="sha384-CPFFlrdhp9pDDCqRqdTKNZ5oAHsnfnvHGt0CsRIeL5Gc7V/OkP1Y4w8zTxlV3mat" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/corejs-typeahead/1.2.1/typeahead.bundle.min.js" integrity="sha256-VCsWOz+0GuHdS/sIICtQNTFJdbaDI80rxvoB7BXabrU=" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.1/highlight.min.js" integrity="sha256-eOgo0OtLL4cdq7RdwRUiGKLX9XsIJ7nGhWEKbohmVAQ=" crossorigin="anonymous"></script>
 
     <script>
       var SEARCH_INDEX_URL = '/Athena-Framework/search-index.json';
       var SEARCH_DATA_URL = '/Athena-Framework/search-data.json';
     </script>
-    <script src="/Athena-Framework/static/js/docs.min.js?v=1.3.2"></script>
+    <script src="/Athena-Framework/static/js/framework.min.js?v=2.0.0-rc.1"></script>
+    <script src="/Athena-Framework/static/js/docs.min.js?v=2.0.0-rc.1"></script>
 
   </body>
 </html>

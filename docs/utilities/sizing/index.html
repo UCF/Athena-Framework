@@ -17,20 +17,20 @@
     
 
     <link href="/Athena-Framework/favicon.ico" rel="shortcut icon" type="image/x-icon">
-    <link rel="stylesheet" href="/Athena-Framework/static/css/docs.min.css?v=1.3.2">
+    <link rel="stylesheet" href="/Athena-Framework/static/css/docs.min.css?v=2.0.0-rc.1">
     <link rel="canonical" href="https://ucf.github.io/Athena-Framework/utilities/sizing/">
   </head>
 
   <body class="docs">
-    <nav class="navbar navbar-toggleable-md navbar-inverse bg-inverse">
+    <nav class="navbar navbar-expand-lg bg-secondary" data-bs-theme="dark">
       <div class="container">
         <a class="navbar-brand" href="/Athena-Framework/">Athena Framework</a>
-        <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
+        <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-text">Menu</span>
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="main-nav">
-          <nav class="navbar-nav ml-auto mb-2 mb-lg-0">
+          <nav class="navbar-nav ms-auto mb-2 mb-lg-0">
             <a class="nav-link active" href="/Athena-Framework/getting-started/quick-start">
               Documentation
             </a>
@@ -41,22 +41,24 @@
               Migration
             </a>
           </nav>
-          <form class="afd-search form-inline ml-lg-4">
-            <label for="afd-search-input" class="sr-only">Search the Athena Framework documentation</label>
-            <input type="search" class="form-control form-control-search" id="afd-search-input" placeholder="Search..." autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-owns="afd-search-results">
-            <div class="dropdown-menu" id="afd-search-results"></div>
+          <form class="afd-search d-flex ms-lg-4" role="search">
+            <label for="afd-search-input" class="visually-hidden">Search the Athena Framework documentation</label>
+            <input type="search" class="form-control form-control-search" id="afd-search-input" placeholder="Search..." autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="afd-search-results" aria-expanded="false">
+            <div class="dropdown-menu" id="afd-search-results" role="listbox" aria-label="Search results"></div>
           </form>
         </div>
       </div>
     </nav>
 
 
-<header class="header bg-inverse">
+<header class="header" data-bs-theme="dark">
   <div class="container">
     <h1 class="display-4 heading-underline mb-4">Sizing</h1>
     <div class="row">
       <div class="col-xl-10">
-        <span class="lead font-slab-serif">
+        <span class="lead">
+          
+            Responsive width, height, max-width, and max-height utilities, plus viewport sizing.
           
         </span>
       </div>
@@ -65,17 +67,17 @@
 </header>
 
 <main>
-  <div class="navbar-light bg-primary hidden-md-up">
+  <div class="navbar bg-primary d-md-none">
     <div class="container d-flex flex-column align-items-end">
-      <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#afd-toc" aria-controls="afd-toc" aria-expanded="false" aria-label="Toggle documentation navigation">
-        <span class="navbar-toggler-text">Documentation<span class="sr-only"> Menu</span></span>
+      <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#afd-toc" aria-controls="afd-toc" aria-expanded="false" aria-label="Toggle documentation navigation">
+        <span class="navbar-toggler-text">Documentation<span class="visually-hidden"> Menu</span></span>
         <span class="navbar-toggler-icon"></span>
       </button>
     </div>
   </div>
   <article class="container">
     <div class="row">
-      <div class="col-md-4 push-md-8 pt-3 pt-md-5 pl-lg-5">
+      <div class="col-md-4 order-md-last pt-3 pt-md-5 ps-lg-5">
         <div id="afd-toc" class="collapse d-md-block mb-4">
   <nav class="afd-links">
     
@@ -88,14 +90,14 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link " href="#sidenav-getting-started" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-getting-started">
+            <a class="afd-toc-link " href="#sidenav-getting-started" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-getting-started">
                 Getting Started
-                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
             </a>
 
             
 
-            <div class="ml-4 collapse afd-sidenav " id="sidenav-getting-started">
+            <div class="ms-4 collapse afd-sidenav " id="sidenav-getting-started">
                 <ul class="nav d-flex flex-column">
                     
                         
@@ -191,14 +193,14 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link " href="#sidenav-layout" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-layout">
+            <a class="afd-toc-link " href="#sidenav-layout" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-layout">
                 Layout
-                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
             </a>
 
             
 
-            <div class="ml-4 collapse afd-sidenav " id="sidenav-layout">
+            <div class="ms-4 collapse afd-sidenav " id="sidenav-layout">
                 <ul class="nav d-flex flex-column">
                     
                         
@@ -261,14 +263,14 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link " href="#sidenav-content" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-content">
+            <a class="afd-toc-link " href="#sidenav-content" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-content">
                 Content
-                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
             </a>
 
             
 
-            <div class="ml-4 collapse afd-sidenav " id="sidenav-content">
+            <div class="ms-4 collapse afd-sidenav " id="sidenav-content">
                 <ul class="nav d-flex flex-column">
                     
                         
@@ -364,19 +366,30 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link " href="#sidenav-components" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-components">
+            <a class="afd-toc-link " href="#sidenav-components" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-components">
                 Components
-                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
             </a>
 
             
 
-            <div class="ml-4 collapse afd-sidenav " id="sidenav-components">
+            <div class="ms-4 collapse afd-sidenav " id="sidenav-components">
                 <ul class="nav d-flex flex-column">
                     
                         
                     
 
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/components/accordion/">
+                                Accordion
+                            </a>
+                        </li>
                     
                         
                         
@@ -539,7 +552,18 @@
 
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/components/navs/">
-                                Navs
+                                Navs and tabs
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/components/offcanvas/">
+                                Offcanvas
                             </a>
                         </li>
                     
@@ -551,6 +575,17 @@
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/components/pagination/">
                                 Pagination
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/components/placeholders/">
+                                Placeholders
                             </a>
                         </li>
                     
@@ -593,6 +628,28 @@
                         
 
                         <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/components/spinners/">
+                                Spinners
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/components/toasts/">
+                                Toasts
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/components/tooltips/">
                                 Tooltips
                             </a>
@@ -613,16 +670,16 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link active" href="#sidenav-utilities" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-utilities">
+            <a class="afd-toc-link active" href="#sidenav-utilities" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-utilities">
                 Utilities
-                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
             </a>
 
             
                 
             
 
-            <div class="ml-4 collapse afd-sidenav show" id="sidenav-utilities">
+            <div class="ms-4 collapse afd-sidenav show" id="sidenav-utilities">
                 <ul class="nav d-flex flex-column">
                     
                         
@@ -658,7 +715,7 @@
 
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/close-icon/">
-                                Close icon
+                                Close button
                             </a>
                         </li>
                     
@@ -681,17 +738,6 @@
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/display-property/">
                                 Display property
-                            </a>
-                        </li>
-                    
-                        
-                        
-
-                        
-
-                        <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/utilities/embeds/">
-                                Embeds
                             </a>
                         </li>
                     
@@ -745,6 +791,17 @@
                         
 
                         <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/utilities/link-utilities/">
+                                Link utilities
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/media-backgrounds/">
                                 Media Backgrounds
                             </a>
@@ -756,8 +813,19 @@
                         
 
                         <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/utilities/opacity/">
+                                Opacity
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/pointer-events/">
-                                Pointer Events
+                                Pointer events
                             </a>
                         </li>
                     
@@ -778,8 +846,8 @@
                         
 
                         <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/utilities/screenreaders/">
-                                Screenreaders
+                            <a class="nav-link " href="/Athena-Framework/utilities/embeds/">
+                                Ratios
                             </a>
                         </li>
                     
@@ -804,6 +872,17 @@
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/spacing/">
                                 Spacing
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/utilities/stacks/">
+                                Stacks
                             </a>
                         </li>
                     
@@ -862,6 +941,28 @@
                             </a>
                         </li>
                     
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/utilities/screenreaders/">
+                                Visually hidden content
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/utilities/z-index/">
+                                Z-index
+                            </a>
+                        </li>
+                    
                 </ul>
             </div>
         </div>
@@ -872,145 +973,112 @@
 </div>
 
       </div>
-      <div class="col-md-8 pull-md-4 pt-3 pt-md-5 afd-content">
-        <p>Easily make an element as wide or as tall (relative to its parent) with our width and height utilities. Includes support for <code>25%</code>, <code>50%</code>, <code>75%</code>, <code>100%</code>, and <code>auto</code> by default.</p>
-<p>Max-width and max-height utilities are also available; <code>100%</code> and <code>none</code> max-values are supported out-of-the-box.</p>
-<p>Width and height utilities are generated from the <code>$sizes</code> Sass map in <code>_variables.scss</code>. Modify those values as you need to generate different utilities here.</p>
+      <div class="col-md-8 pt-3 pt-md-5 afd-content">
+        <p>Make an element as wide or as tall as its parent, or a fraction of it, with width and height utilities. <code>25%</code>, <code>50%</code>, <code>75%</code>, <code>100%</code>, and <code>auto</code> are included by default. Max-width and max-height utilities support <code>100%</code> and <code>none</code>.</p>
+<p><strong>Athena makes all of these responsive.</strong> Bootstrap 5's sizing classes apply at every screen size only. Athena adds a breakpoint form, <code>.w-{breakpoint}-{size}</code>, so you can set <code>.w-100 .w-md-50</code> for a full-width element that becomes half width on medium screens and up.</p>
+<p>Width and height utilities come from the <code>$sizes</code> Sass map. Change it to generate different sizes.</p>
 <h2 id="contents" tabindex="-1">Contents <a class="header-anchor" href="#contents"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
-<nav class="table-of-contents"><ul><li><a href="#contents">Contents </a></li><li><a href="#width">Width </a></li><li><a href="#height">Height </a></li><li><a href="#max-width">Max-width </a></li><li><a href="#max-height">Max-height </a></li></ul></nav><h2 id="width" tabindex="-1">Width <a class="header-anchor" href="#width"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<nav class="table-of-contents"><ul><li><a href="#contents">Contents </a></li><li><a href="#width">Width </a></li><li><a href="#height">Height </a></li><li><a href="#max-width">Max-width </a></li><li><a href="#max-height">Max-height </a></li><li><a href="#relative-to-the-viewport">Relative to the viewport </a></li></ul></nav><h2 id="width" tabindex="-1">Width <a class="header-anchor" href="#width"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
 <div class="afd-example">
-<div class="w-25 p-3" style="background-color: #eee;">Width 25%</div>
-<div class="w-50 p-3" style="background-color: #eee;">Width 50%</div>
-<div class="w-75 p-3" style="background-color: #eee;">Width 75%</div>
-<div class="w-100 p-3" style="background-color: #eee;">Width 100%</div>
-<div class="w-auto p-3" style="background-color: #eee;">Width auto</div>
-</div><div class="highlight"><pre><code class="nohighlight">
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;w-25 p-3&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;background-color: #eee;&quot;</span>&gt;</span>Width 25%<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;w-50 p-3&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;background-color: #eee;&quot;</span>&gt;</span>Width 50%<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;w-75 p-3&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;background-color: #eee;&quot;</span>&gt;</span>Width 75%<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;w-100 p-3&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;background-color: #eee;&quot;</span>&gt;</span>Width 100%<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;w-auto p-3&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;background-color: #eee;&quot;</span>&gt;</span>Width auto<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<div class="w-25 p-3 bg-body-tertiary">Width 25%</div>
+<div class="w-50 p-3 bg-body-tertiary">Width 50%</div>
+<div class="w-75 p-3 bg-body-tertiary">Width 75%</div>
+<div class="w-100 p-3 bg-body-tertiary">Width 100%</div>
+<div class="w-auto p-3 bg-body-tertiary">Width auto</div>
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;w-25 p-3 bg-body-tertiary&quot;</span>&gt;</span>Width 25%<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;w-50 p-3 bg-body-tertiary&quot;</span>&gt;</span>Width 50%<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;w-75 p-3 bg-body-tertiary&quot;</span>&gt;</span>Width 75%<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;w-100 p-3 bg-body-tertiary&quot;</span>&gt;</span>Width 100%<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;w-auto p-3 bg-body-tertiary&quot;</span>&gt;</span>Width auto<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 </code></pre></div>
-<p>Responsive variants also exist for width modifiers:</p>
+<div class="afd-example">
+<div class="w-100 w-md-50 p-3 bg-body-tertiary">Full width, then 50% from md up</div>
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;w-100 w-md-50 p-3 bg-body-tertiary&quot;</span>&gt;</span>Full width, then 50% from md up<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+</code></pre></div>
+<p>Responsive width classes:</p>
 <ul>
-<li><code>.w-25</code></li>
-<li><code>.w-sm-25</code></li>
-<li><code>.w-md-25</code></li>
-<li><code>.w-lg-25</code></li>
-<li><code>.w-xl-25</code></li>
-<li><code>.w-50</code></li>
-<li><code>.w-sm-50</code></li>
-<li><code>.w-md-50</code></li>
-<li><code>.w-lg-50</code></li>
-<li><code>.w-xl-50</code></li>
-<li><code>.w-75</code></li>
-<li><code>.w-sm-75</code></li>
-<li><code>.w-md-75</code></li>
-<li><code>.w-lg-75</code></li>
-<li><code>.w-xl-75</code></li>
-<li><code>.w-100</code></li>
-<li><code>.w-sm-100</code></li>
-<li><code>.w-md-100</code></li>
-<li><code>.w-lg-100</code></li>
-<li><code>.w-xl-100</code></li>
-<li><code>.w-auto</code></li>
-<li><code>.w-sm-auto</code></li>
-<li><code>.w-md-auto</code></li>
-<li><code>.w-lg-auto</code></li>
-<li><code>.w-xl-auto</code></li>
+<li><code>.w-25</code>, <code>.w-50</code>, <code>.w-75</code>, <code>.w-100</code>, <code>.w-auto</code></li>
+<li><code>.w-sm-25</code>, <code>.w-sm-50</code>, <code>.w-sm-75</code>, <code>.w-sm-100</code>, <code>.w-sm-auto</code></li>
+<li><code>.w-md-25</code>, <code>.w-md-50</code>, <code>.w-md-75</code>, <code>.w-md-100</code>, <code>.w-md-auto</code></li>
+<li><code>.w-lg-25</code>, <code>.w-lg-50</code>, <code>.w-lg-75</code>, <code>.w-lg-100</code>, <code>.w-lg-auto</code></li>
+<li><code>.w-xl-25</code>, <code>.w-xl-50</code>, <code>.w-xl-75</code>, <code>.w-xl-100</code>, <code>.w-xl-auto</code></li>
 </ul>
 <h2 id="height" tabindex="-1">Height <a class="header-anchor" href="#height"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
 <div class="afd-example">
-<div style="height: 100px; background-color: rgba(255,0,0,0.1);">
-  <div class="h-25 d-inline-block" style="width: 120px; background-color: rgba(0,0,255,.1)">Height 25%</div>
-  <div class="h-50 d-inline-block" style="width: 120px; background-color: rgba(0,0,255,.1)">Height 50%</div>
-  <div class="h-75 d-inline-block" style="width: 120px; background-color: rgba(0,0,255,.1)">Height 75%</div>
-  <div class="h-100 d-inline-block" style="width: 120px; background-color: rgba(0,0,255,.1)">Height 100%</div>
-  <div class="h-auto d-inline-block" style="width: 120px; background-color: rgba(0,0,255,.1)">Height auto</div>
+<div class="bg-body-tertiary" style="height: 100px;">
+  <div class="h-25 d-inline-block bg-primary" style="width: 120px;">Height 25%</div>
+  <div class="h-50 d-inline-block bg-primary" style="width: 120px;">Height 50%</div>
+  <div class="h-75 d-inline-block bg-primary" style="width: 120px;">Height 75%</div>
+  <div class="h-100 d-inline-block bg-primary" style="width: 120px;">Height 100%</div>
+  <div class="h-auto d-inline-block bg-primary" style="width: 120px;">Height auto</div>
 </div>
-</div><div class="highlight"><pre><code class="nohighlight">
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;height: 100px; background-color: rgba(255,0,0,0.1);&quot;</span>&gt;</span>
-  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;h-25 d-inline-block&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;width: 120px; background-color: rgba(0,0,255,.1)&quot;</span>&gt;</span>Height 25%<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;h-50 d-inline-block&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;width: 120px; background-color: rgba(0,0,255,.1)&quot;</span>&gt;</span>Height 50%<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;h-75 d-inline-block&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;width: 120px; background-color: rgba(0,0,255,.1)&quot;</span>&gt;</span>Height 75%<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;h-100 d-inline-block&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;width: 120px; background-color: rgba(0,0,255,.1)&quot;</span>&gt;</span>Height 100%<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;h-auto d-inline-block&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;width: 120px; background-color: rgba(0,0,255,.1)&quot;</span>&gt;</span>Height auto<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-body-tertiary&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;height: 100px;&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;h-25 d-inline-block bg-primary&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;width: 120px;&quot;</span>&gt;</span>Height 25%<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;h-50 d-inline-block bg-primary&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;width: 120px;&quot;</span>&gt;</span>Height 50%<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;h-75 d-inline-block bg-primary&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;width: 120px;&quot;</span>&gt;</span>Height 75%<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;h-100 d-inline-block bg-primary&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;width: 120px;&quot;</span>&gt;</span>Height 100%<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;h-auto d-inline-block bg-primary&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;width: 120px;&quot;</span>&gt;</span>Height auto<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 </code></pre></div>
-<p>Responsive variants also exist for height modifiers:</p>
+<p>Responsive height classes:</p>
 <ul>
-<li><code>.h-25</code></li>
-<li><code>.h-sm-25</code></li>
-<li><code>.h-md-25</code></li>
-<li><code>.h-lg-25</code></li>
-<li><code>.h-xl-25</code></li>
-<li><code>.h-50</code></li>
-<li><code>.h-sm-50</code></li>
-<li><code>.h-md-50</code></li>
-<li><code>.h-lg-50</code></li>
-<li><code>.h-xl-50</code></li>
-<li><code>.h-75</code></li>
-<li><code>.h-sm-75</code></li>
-<li><code>.h-md-75</code></li>
-<li><code>.h-lg-75</code></li>
-<li><code>.h-xl-75</code></li>
-<li><code>.h-100</code></li>
-<li><code>.h-sm-100</code></li>
-<li><code>.h-md-100</code></li>
-<li><code>.h-lg-100</code></li>
-<li><code>.h-xl-100</code></li>
-<li><code>.h-auto</code></li>
-<li><code>.h-sm-auto</code></li>
-<li><code>.h-md-auto</code></li>
-<li><code>.h-lg-auto</code></li>
-<li><code>.h-xl-auto</code></li>
+<li><code>.h-25</code>, <code>.h-50</code>, <code>.h-75</code>, <code>.h-100</code>, <code>.h-auto</code></li>
+<li><code>.h-sm-25</code>, <code>.h-sm-50</code>, <code>.h-sm-75</code>, <code>.h-sm-100</code>, <code>.h-sm-auto</code></li>
+<li><code>.h-md-25</code>, <code>.h-md-50</code>, <code>.h-md-75</code>, <code>.h-md-100</code>, <code>.h-md-auto</code></li>
+<li><code>.h-lg-25</code>, <code>.h-lg-50</code>, <code>.h-lg-75</code>, <code>.h-lg-100</code>, <code>.h-lg-auto</code></li>
+<li><code>.h-xl-25</code>, <code>.h-xl-50</code>, <code>.h-xl-75</code>, <code>.h-xl-100</code>, <code>.h-xl-auto</code></li>
 </ul>
 <h2 id="max-width" tabindex="-1">Max-width <a class="header-anchor" href="#max-width"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
 <div class="afd-example">
-<img class="mw-100" src="//via.placeholder.com/1000x100?text=Max-width:+100%" alt="Max-width 100%">
-<img class="ml-0 mw-none" src="//via.placeholder.com/1000x100?text=Max-width:+none" alt="Max-width none">
-</div><div class="highlight"><pre><code class="nohighlight">
-<span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;mw-100&quot;</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;//via.placeholder.com/1000x100?text=Max-width:+100%&quot;</span> <span class="hljs-attr">alt</span>=<span class="hljs-string">&quot;Max-width 100%&quot;</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;ml-0 mw-none&quot;</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;//via.placeholder.com/1000x100?text=Max-width:+none&quot;</span> <span class="hljs-attr">alt</span>=<span class="hljs-string">&quot;Max-width none&quot;</span>&gt;</span>
-</code></pre></div>
-<p>Responsive variants also exist for max-width:</p>
-<ul>
-<li><code>.mw-100</code></li>
-<li><code>.mw-sm-100</code></li>
-<li><code>.mw-md-100</code></li>
-<li><code>.mw-lg-100</code></li>
-<li><code>.mw-xl-100</code></li>
-<li><code>.mw-none</code></li>
-<li><code>.mw-sm-none</code></li>
-<li><code>.mw-md-none</code></li>
-<li><code>.mw-lg-none</code></li>
-<li><code>.mw-xl-none</code></li>
-</ul>
-<h2 id="max-height" tabindex="-1">Max-height <a class="header-anchor" href="#max-height"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
-<div class="afd-example">
-<div style="height: 100px; background-color: rgba(255,0,0,0.1);">
-  <div class="d-inline-block mh-100" style="width: 100px; height: 130px; background-color: rgba(0,0,255,0.1);">Max-height 100%</div>
-  <div class="d-inline-block mh-none" style="width: 100px; height: 130px; background-color: rgba(0,0,255,0.1);">Max-height none</div>
+<div class="bg-body-tertiary p-2">
+  <div class="mw-100 bg-primary p-2" style="width: 2000px;">Max-width 100%</div>
 </div>
-</div><div class="highlight"><pre><code class="nohighlight">
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;height: 100px; background-color: rgba(255,0,0,0.1);&quot;</span>&gt;</span>
-  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;d-inline-block mh-100&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;width: 100px; height: 130px; background-color: rgba(0,0,255,0.1);&quot;</span>&gt;</span>Max-height 100%<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;d-inline-block mh-none&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;width: 100px; height: 130px; background-color: rgba(0,0,255,0.1);&quot;</span>&gt;</span>Max-height none<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-body-tertiary p-2&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;mw-100 bg-primary p-2&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;width: 2000px;&quot;</span>&gt;</span>Max-width 100%<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 </code></pre></div>
-<p>Responsive variants also exist for max-height:</p>
+<p>Responsive max-width classes:</p>
 <ul>
-<li><code>.mh-100</code></li>
-<li><code>.mh-sm-100</code></li>
-<li><code>.mh-md-100</code></li>
-<li><code>.mh-lg-100</code></li>
-<li><code>.mh-xl-100</code></li>
-<li><code>.mh-none</code></li>
-<li><code>.mh-sm-none</code></li>
-<li><code>.mh-md-none</code></li>
-<li><code>.mh-lg-none</code></li>
-<li><code>.mh-xl-none</code></li>
+<li><code>.mw-100</code>, <code>.mw-none</code></li>
+<li><code>.mw-sm-100</code>, <code>.mw-sm-none</code></li>
+<li><code>.mw-md-100</code>, <code>.mw-md-none</code></li>
+<li><code>.mw-lg-100</code>, <code>.mw-lg-none</code></li>
+<li><code>.mw-xl-100</code>, <code>.mw-xl-none</code></li>
 </ul>
+<p><code>.mw-none</code> is an Athena addition. Use it to undo a <code>max-width</code> at a breakpoint, for example <code>.mw-100 .mw-lg-none</code>.</p>
+<h2 id="max-height" tabindex="-1">Max-height <a class="header-anchor" href="#max-height"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<div class="afd-example">
+<div class="bg-body-tertiary" style="height: 100px;">
+  <div class="d-inline-block mh-100 bg-primary" style="width: 100px; height: 130px;">Max-height 100%</div>
+  <div class="d-inline-block mh-none bg-primary" style="width: 100px; height: 130px;">Max-height none</div>
+</div>
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-body-tertiary&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;height: 100px;&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;d-inline-block mh-100 bg-primary&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;width: 100px; height: 130px;&quot;</span>&gt;</span>Max-height 100%<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;d-inline-block mh-none bg-primary&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;width: 100px; height: 130px;&quot;</span>&gt;</span>Max-height none<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+</code></pre></div>
+<p>Responsive max-height classes:</p>
+<ul>
+<li><code>.mh-100</code>, <code>.mh-none</code></li>
+<li><code>.mh-sm-100</code>, <code>.mh-sm-none</code></li>
+<li><code>.mh-md-100</code>, <code>.mh-md-none</code></li>
+<li><code>.mh-lg-100</code>, <code>.mh-lg-none</code></li>
+<li><code>.mh-xl-100</code>, <code>.mh-xl-none</code></li>
+</ul>
+<h2 id="relative-to-the-viewport" tabindex="-1">Relative to the viewport <a class="header-anchor" href="#relative-to-the-viewport"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<p>Bootstrap 5 also sizes elements relative to the viewport. These classes aren't responsive.</p>
+<div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;min-vw-100&quot;</span>&gt;</span>Min-width 100vw<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;min-vh-100&quot;</span>&gt;</span>Min-height 100vh<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;vw-100&quot;</span>&gt;</span>Width 100vw<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;vh-100&quot;</span>&gt;</span>Height 100vh<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+</code></pre></div>
+<p><code>100vw</code> includes the width of the vertical scrollbar on most desktop browsers, so <code>.vw-100</code> can cause horizontal scrolling. Prefer <code>.w-100</code> where you can.</p>
 
       </div>
     </div>
@@ -1018,35 +1086,35 @@
 </main>
 
 
-    <footer class="py-5 mt-5 bg-inverse">
+    <footer class="py-5 mt-5 bg-secondary" data-bs-theme="dark">
       <div class="container">
         <div class="row d-flex justify-content-lg-between">
           <div class="col-lg-7 col-xl-8">
             <strong class="h6 heading-underline mb-4">Athena Framework</strong>
             <ul class="nav flex-column align-items-start mb-5">
               <li class="nav-item">
-                <a class="nav-link bg-inverse-link" href="https://github.com/UCF/" target="_blank">
-                  <span class="fa fa-github-alt fa-fw mr-2 text-primary" aria-hidden="true"></span>UCF GitHub
+                <a class="nav-link" href="https://github.com/UCF/" target="_blank">
+                  <span class="fa fa-github-alt fa-fw me-2 text-primary" aria-hidden="true"></span>UCF GitHub
                 </a>
               </li>
               <li class="nav-item">
-                <a class="nav-link bg-inverse-link" href="https://teams.microsoft.com/l/channel/19%3a5eb5b17431324e00a04df904aca60eb9%40thread.skype/Athena%2520Framework?groupId=186c959e-ff92-42fe-85ad-e6a90f911fdd&tenantId=bb932f15-ef38-42ba-91fc-f3c59d5dd1f1" target="_blank">
-                  <span class="fa fa-users fa-fw mr-2 text-primary" aria-hidden="true"></span>Athena Framework Teams Channel
+                <a class="nav-link" href="https://teams.microsoft.com/l/channel/19%3a5eb5b17431324e00a04df904aca60eb9%40thread.skype/Athena%2520Framework?groupId=186c959e-ff92-42fe-85ad-e6a90f911fdd&tenantId=bb932f15-ef38-42ba-91fc-f3c59d5dd1f1" target="_blank">
+                  <span class="fa fa-users fa-fw me-2 text-primary" aria-hidden="true"></span>Athena Framework Teams Channel
                 </a>
               </li>
             </ul>
             <p>
-              Current version: <strong>v1.3.2</strong>.
+              Current version: <strong>v2.0.0-rc.1</strong>.
             </p>
             <p class="mb-0">
-              Code licensed <a class="bg-inverse-link" href="https://github.com/UCF/Athena-Framework/blob/master/LICENSE">MIT</a>, docs <a class="bg-inverse-link" href="https://github.com/UCF/Athena-Framework/blob/master/docs/LICENSE">CC BY 3.0</a>.
+              Code licensed <a href="https://github.com/UCF/Athena-Framework/blob/master/LICENSE">MIT</a>, docs <a href="https://github.com/UCF/Athena-Framework/blob/master/docs/LICENSE">CC BY 3.0</a>.
             </p>
           </div>
           <div class="col-lg-5 col-xl-4 mt-5 mt-lg-0">
-            <div class="card card-outline-inverse card-github">
-  <div class="card-block">
+            <div class="card card-outline-i-primary card-github">
+  <div class="card-body">
     <h2 class="card-title h4">Want to contribute?</h2>
-    <p class="card-text">If you're interested in contributing to the Athena Framework, please read our <a class="bg-inverse-link" href="https://github.com/UCF/Athena-Framework/blob/master/CONTRIBUTING.md">contributing guidelines</a>, then submit a new issue or pull request.</p>
+    <p class="card-text">If you're interested in contributing to the Athena Framework, please read our <a href="https://github.com/UCF/Athena-Framework/blob/master/CONTRIBUTING.md">contributing guidelines</a>, then submit a new issue or pull request.</p>
     <a href="https://github.com/UCF/Athena-Framework" class="btn btn-primary btn-sm" target="_blank">GitHub Page</a>
   </div>
 </div>
@@ -1056,16 +1124,14 @@
       </div>
     </footer>
 
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js" integrity="sha384-vtXRMe3mGCbOeY7l30aIg8H9p3GdeSe4IFlP6G8JMa7o7lXvnz3GFKzPxzJdPfGK" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tether/1.4.7/js/tether.min.js" integrity="sha384-CPFFlrdhp9pDDCqRqdTKNZ5oAHsnfnvHGt0CsRIeL5Gc7V/OkP1Y4w8zTxlV3mat" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/corejs-typeahead/1.2.1/typeahead.bundle.min.js" integrity="sha256-VCsWOz+0GuHdS/sIICtQNTFJdbaDI80rxvoB7BXabrU=" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.1/highlight.min.js" integrity="sha256-eOgo0OtLL4cdq7RdwRUiGKLX9XsIJ7nGhWEKbohmVAQ=" crossorigin="anonymous"></script>
 
     <script>
       var SEARCH_INDEX_URL = '/Athena-Framework/search-index.json';
       var SEARCH_DATA_URL = '/Athena-Framework/search-data.json';
     </script>
-    <script src="/Athena-Framework/static/js/docs.min.js?v=1.3.2"></script>
+    <script src="/Athena-Framework/static/js/framework.min.js?v=2.0.0-rc.1"></script>
+    <script src="/Athena-Framework/static/js/docs.min.js?v=2.0.0-rc.1"></script>
 
   </body>
 </html>
