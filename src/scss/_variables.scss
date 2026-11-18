@@ -57,9 +57,11 @@ $light:         $athena-gray-100 !default;
 $dark:          $athena-black !default; // the brand's dark surface is black
 $default:       $athena-gray-500 !default; // athena
 
-// Athena's state colors are light, so text on them is black. Lower the
-// contrast threshold Bootstrap uses to pick black or white text accordingly.
-$min-contrast-ratio: 3 !default;
+// Bootstrap picks black or white text for each background with
+// color-contrast(), using its default 4.5:1 threshold. Athena's light state
+// colors therefore get black text. Don't lower this: color-contrast() takes
+// the first color that clears it, so a lower value lets white text through on
+// colors where it fails AA.
 
 // Text colors that meet 4.5:1 on white, used for `.text-*-emphasis`.
 // Bold Gold itself fails on white (1.83:1); never use .text-primary on a
