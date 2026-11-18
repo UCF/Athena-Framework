@@ -1,0 +1,15 @@
+//
+// Offcanvas
+//
+// Bootstrap 6 renames this component "Drawer". Athena v2 uses Bootstrap 5's
+// name; the migration is covered in the v3 plan.
+//
+
+.offcanvas-header {
+  border-bottom: $border-width solid var(--#{$prefix}border-color);
+}
+
+.offcanvas-title {
+  font-family: $headings-font-family;
+  font-weight: $headings-font-weight;
+}
