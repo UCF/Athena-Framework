@@ -57,7 +57,8 @@ let config = {
   examplesBaseURL: '/examples',
   docSync: false,
   docSyncOptions: {},
-  docBaseURL: '/docs-local'
+  docBaseURL: '/docs-local',
+  docNoIndex: false
 };
 
 if (fs.existsSync('./gulp-config.json')) {
@@ -397,7 +398,11 @@ gulp.task('gh-pages-build', gulp.series(
     exec(
       'ELEVENTY_ENV=production npx @11ty/eleventy',
       {
-        cwd: `${__dirname}/_docs`
+        cwd: `${__dirname}/_docs`,
+        env: {
+          ...process.env,
+          DOCS_NOINDEX: config.docNoIndex ? 'true' : ''
+        }
       },
       (error, stdout, stderr) => {
         console.log(stdout);
