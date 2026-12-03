@@ -11,7 +11,7 @@
   "private": false,
   "repository": {
     "type": "git",
-    "url": "UCF/Athena-Framework"
+    "url": "git+https://github.com/UCF/Athena-Framework.git"
   },
   "license": "MIT",
   "files": [

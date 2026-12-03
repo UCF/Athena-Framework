@@ -6,7 +6,7 @@ tags: getting-started
 date: 2020-01-02 # for ordering purposes only
 ---
 
-For [quick usage]({{ '/getting-started/quick-start' | url }}), the Athena Framework is hosted on UCF's CDN. To use Athena's Sass variables and mixins directly, download Athena from [GitHub](https://github.com/{{ package.repository.url }}) or install it with npm.
+For [quick usage]({{ '/getting-started/quick-start' | url }}), the Athena Framework is hosted on UCF's CDN. To use Athena's Sass variables and mixins directly, download Athena from [GitHub](https://github.com/{{ site.repo }}) or install it with npm.
 
 
 ## Contents
@@ -17,7 +17,7 @@ For [quick usage]({{ '/getting-started/quick-start' | url }}), the Athena Framew
 ## Download options
 
 ### Direct download (.zip)
-<a class="btn btn-outline-primary" href="https://github.com/{{ package.repository.url }}/archive/v{{ package.version }}.zip">
+<a class="btn btn-outline-primary" href="https://github.com/{{ site.repo }}/archive/v{{ package.version }}.zip">
     <span class="fa fa-file-archive-o" aria-hidden="true"></span> Download Athena Framework <span class="small">v{{ package.version }}</span>
 </a>
 
@@ -32,7 +32,7 @@ Skip the download and use CDN-hosted files to deliver Athena's compiled CSS and 
 ### GitHub
 Clone a copy of the project locally:
 
-<pre><code>git clone <a href="https://github.com/{{ package.repository.url }}/">git@github.com:{{ package.repository.url }}.git</a></code></pre>
+<pre><code>git clone <a href="https://github.com/{{ site.repo }}/">git@github.com:{{ site.repo }}.git</a></code></pre>
 
 ### npm
 `npm install --save ucf-athena-framework`
