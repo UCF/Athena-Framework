@@ -1,0 +1,130 @@
+# Publishes the package to npm when a GitHub release is published.
+#
+# Prereleases (2.0.0-alpha.1, 2.0.0-rc.1) go to the `next` dist-tag. Stable
+# releases go to `latest`, unless they're older than the current `latest`
+# (a v1 patch after v2 ships), in which case they go to `latest-v<major>`.
+# See .github/scripts/npm-dist-tag.mjs for the rules.
+#
+# The release's tag must match package.json's version (v2.0.0-alpha.1 for
+# 2.0.0-alpha.1), and the release must be marked as a prerelease exactly when
+# the version is one.
+#
+# Publishes the dist/ and src/ files committed at the release's tag; it doesn't
+# rebuild them. Run `npm version` (which builds) before tagging.
+#
+# Authenticates with npm trusted publishing (OIDC), so no npm token is stored
+# in this repository. The package's settings on npmjs.com must list this
+# repository, this workflow file and the `npm` environment as a trusted
+# publisher.
+#
+# To check a release without publishing it, run this workflow manually with
+# the release's tag and leave "Dry run" checked.
+
+name: Publish to npm
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish (for example, v2.0.0-alpha.1)
+        required: true
+        type: string
+      dry-run:
+        description: Dry run (check and pack, but don't publish)
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing and provenance
+    env:
+      RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry-run }}
+    steps:
+      - name: Check out the release tag
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ env.RELEASE_TAG }}
+          persist-credentials: false
+
+      # The dist-tag rules come from this workflow's own commit, so manual dry
+      # runs against older tags use the current rules. For a published
+      # release, this is the same commit as the tag.
+      - name: Check out the publishing scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          path: .publish-tools
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      # Trusted publishing needs npm 11.5.1 or later
+      - name: Update npm
+        run: npm install --global npm@^11.5.1
+
+      - name: Look up the release
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          prerelease=$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json isPrerelease --jq .isPrerelease)
+          echo "prerelease=$prerelease" >> "$GITHUB_OUTPUT"
+
+      - name: Check this version hasn't been published
+        run: |
+          name=$(node -p "require('./package.json').name")
+          version=$(node -p "require('./package.json').version")
+          if npm view "$name@$version" version > /dev/null 2>&1; then
+            echo "::error::$name@$version is already on npm. npm doesn't allow a version to be published twice."
+            exit 1
+          fi
+
+      - name: Choose the dist-tag
+        id: dist-tag
+        env:
+          RELEASE_PRERELEASE: ${{ steps.release.outputs.prerelease }}
+        run: |
+          NPM_LATEST=$(npm view "$(node -p "require('./package.json').name")" dist-tags.latest 2>/dev/null || true)
+          export NPM_LATEST
+          node .publish-tools/.github/scripts/npm-dist-tag.mjs
+
+      - name: Publish
+        env:
+          DIST_TAG: ${{ steps.dist-tag.outputs.dist-tag }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            npm publish --tag "$DIST_TAG" --dry-run
+          else
+            npm publish --tag "$DIST_TAG"
+          fi
+
+      - name: Summary
+        env:
+          DIST_TAG: ${{ steps.dist-tag.outputs.dist-tag }}
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "$DRY_RUN" = "true" ]; then
+            echo "Dry run: would publish ucf-athena-framework@$version under the \`$DIST_TAG\` dist-tag." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Published ucf-athena-framework@$version under the \`$DIST_TAG\` dist-tag." >> "$GITHUB_STEP_SUMMARY"
+          fi
