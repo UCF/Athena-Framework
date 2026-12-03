@@ -79,7 +79,7 @@ Each commit covers one major change, so you can review them one at a time. From 
 10. **v1 compatibility stylesheet**, with its coverage checked against the class inventory from the UCF themes.
 11. **Documentation:** update every component and utility page, add pages for the new components, write a v1 → v2 migration guide to replace the Bootstrap 3 guide, and update Getting Started, README, and CONTRIBUTING.
 12. **Examples:** update the `_examples` pages.
-13. **Release candidate build:** bump to `2.0.0-rc.1` and rebuild `dist/` and `docs/`.
+13. **Release candidate build:** bump to `2.0.0-alpha.1` and rebuild `dist/` and `docs/`.
 
 Nothing gets pushed. When the branch is ready, I'll hand it back to you for the test environment.
 
