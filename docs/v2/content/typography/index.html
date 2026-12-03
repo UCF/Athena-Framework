@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>
+      
+        Typography &middot; Athena Framework
+      
+    </title>
+
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
+
+    
+    
+
+    <link href="/Athena-Framework/v2/favicon.ico" rel="shortcut icon" type="image/x-icon">
+    <link rel="stylesheet" href="/Athena-Framework/v2/static/css/docs.min.css?v=2.0.0-alpha.1">
+    <link rel="canonical" href="https://ucf.github.io/Athena-Framework/v2/content/typography/">
+  </head>
+
+  <body class="docs">
+    <nav class="navbar navbar-expand-lg bg-secondary" data-bs-theme="dark">
+      <div class="container">
+        <a class="navbar-brand" href="/Athena-Framework/v2/">Athena Framework</a>
+        <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-text">Menu</span>
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="main-nav">
+          <nav class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <a class="nav-link active" href="/Athena-Framework/v2/getting-started/quick-start">
+              Documentation
+            </a>
+            <a class="nav-link " href="/Athena-Framework/v2/about">
+              About
+            </a>
+            <a class="nav-link " href="/Athena-Framework/v2/migration">
+              Migration
+            </a>
+            <a class="nav-link" href="/Athena-Framework/v2/examples/">
+              Examples
+            </a>
+            <div class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <span class="visually-hidden">Documentation version: </span>v2.0.0-alpha.1
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                  <a class="dropdown-item active" href="/Athena-Framework/v2/" aria-current="true">
+                    v2.0.0-alpha.1 <span class="small">(prerelease)</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/Athena-Framework/">
+                    v1.3.2 <span class="small">(current release)</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </nav>
+          <form class="afd-search d-flex ms-lg-4" role="search">
+            <label for="afd-search-input" class="visually-hidden">Search the Athena Framework documentation</label>
+            <input type="search" class="form-control form-control-search" id="afd-search-input" placeholder="Search..." autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="afd-search-results" aria-expanded="false">
+            <div class="dropdown-menu" id="afd-search-results" role="listbox" aria-label="Search results"></div>
+          </form>
+        </div>
+      </div>
+    </nav>
+    <div class="bg-primary py-2" role="region" aria-label="Documentation version">
+      <div class="container">
+        <p class="mb-0">
+          You're viewing the documentation for Athena v2.0.0-alpha.1, a prerelease that isn't ready for production sites.
+          <a class="text-reset" href="/Athena-Framework/">View the documentation for the current release, v1.3.2</a>.
+        </p>
+      </div>
+    </div>
+
+
+<header class="header" data-bs-theme="dark">
+  <div class="container">
+    <h1 class="display-4 heading-underline mb-4">Typography</h1>
+    <div class="row">
+      <div class="col-xl-10">
+        <span class="lead">
+          
+            Documentation and examples for Athena typography, including the UCF brand typefaces, global settings, headings, body text, lists, and more.
+          
+        </span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="navbar bg-primary d-md-none">
+    <div class="container d-flex flex-column align-items-end">
+      <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#afd-toc" aria-controls="afd-toc" aria-expanded="false" aria-label="Toggle documentation navigation">
+        <span class="navbar-toggler-text">Documentation<span class="visually-hidden"> Menu</span></span>
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+  </div>
+  <article class="container">
+    <div class="row">
+      <div class="col-md-4 order-md-last pt-3 pt-md-5 ps-lg-5">
+        <div id="afd-toc" class="collapse d-md-block mb-4">
+  <nav class="afd-links">
+    
+
+    
+        
+        
+        
+
+        
+
+        <div class="afd-toc-item">
+            <a class="afd-toc-link " href="#sidenav-getting-started" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-getting-started">
+                Getting Started
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
+            </a>
+
+            
+
+            <div class="ms-4 collapse afd-sidenav " id="sidenav-getting-started">
+                <ul class="nav d-flex flex-column">
+                    
+                        
+                    
+
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/getting-started/quick-start/">
+                                Quick start
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/getting-started/download-install/">
+                                Download & install
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/getting-started/build-tools/">
+                                Build tools
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/getting-started/options/">
+                                Customization options
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/getting-started/javascript/">
+                                JavaScript
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/getting-started/browsers-devices/">
+                                Browsers and devices
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/getting-started/accessibility/">
+                                Accessibility
+                            </a>
+                        </li>
+                    
+                </ul>
+            </div>
+        </div>
+
+    
+        
+        
+        
+
+        
+
+        <div class="afd-toc-item">
+            <a class="afd-toc-link " href="#sidenav-layout" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-layout">
+                Layout
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
+            </a>
+
+            
+
+            <div class="ms-4 collapse afd-sidenav " id="sidenav-layout">
+                <ul class="nav d-flex flex-column">
+                    
+                        
+                    
+
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/layout/grid/">
+                                Grid system
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/layout/media-object/">
+                                Media object
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/layout/overview/">
+                                Overview
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/layout/utilities-for-layout/">
+                                Utilities for layout
+                            </a>
+                        </li>
+                    
+                </ul>
+            </div>
+        </div>
+
+    
+        
+        
+        
+
+        
+            
+            
+        
+
+        <div class="afd-toc-item">
+            <a class="afd-toc-link active" href="#sidenav-content" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-content">
+                Content
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
+            </a>
+
+            
+                
+            
+
+            <div class="ms-4 collapse afd-sidenav show" id="sidenav-content">
+                <ul class="nav d-flex flex-column">
+                    
+                        
+                    
+
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/content/code/">
+                                Code
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/content/dividers/">
+                                Dividers
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/content/figures/">
+                                Figures
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/content/images/">
+                                Images
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/content/resets/">
+                                Resets
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/content/tables/">
+                                Tables
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+                            
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link active afd-sidenav-active" href="/Athena-Framework/v2/content/typography/">
+                                Typography
+                            </a>
+                        </li>
+                    
+                </ul>
+            </div>
+        </div>
+
+    
+        
+        
+        
+
+        
+
+        <div class="afd-toc-item">
+            <a class="afd-toc-link " href="#sidenav-components" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-components">
+                Components
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
+            </a>
+
+            
+
+            <div class="ms-4 collapse afd-sidenav " id="sidenav-components">
+                <ul class="nav d-flex flex-column">
+                    
+                        
+                    
+
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/accordion/">
+                                Accordion
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/alerts/">
+                                Alerts
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/badge/">
+                                Badges
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/breadcrumb/">
+                                Breadcrumb
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/button-group/">
+                                Button group
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/buttons/">
+                                Buttons
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/card/">
+                                Cards
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/collapse/">
+                                Collapse
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/dropdowns/">
+                                Dropdowns
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/forms/">
+                                Forms
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/input-group/">
+                                Input group
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/jumbotron/">
+                                Jumbotron
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/list-group/">
+                                List group
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/modal/">
+                                Modal
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/navbar/">
+                                Navbar
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/navs/">
+                                Navs and tabs
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/offcanvas/">
+                                Offcanvas
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/pagination/">
+                                Pagination
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/placeholders/">
+                                Placeholders
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/popovers/">
+                                Popovers
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/progress/">
+                                Progress
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/scrollspy/">
+                                Scrollspy
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/spinners/">
+                                Spinners
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/toasts/">
+                                Toasts
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/tooltips/">
+                                Tooltips
+                            </a>
+                        </li>
+                    
+                </ul>
+            </div>
+        </div>
+
+    
+        
+        
+        
+
+        
+
+        <div class="afd-toc-item">
+            <a class="afd-toc-link " href="#sidenav-utilities" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-utilities">
+                Utilities
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
+            </a>
+
+            
+
+            <div class="ms-4 collapse afd-sidenav " id="sidenav-utilities">
+                <ul class="nav d-flex flex-column">
+                    
+                        
+                    
+
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/borders/">
+                                Borders
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/clearfix/">
+                                Clearfix
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/close-icon/">
+                                Close button
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/colors/">
+                                Colors
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/display-property/">
+                                Display property
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/filters/">
+                                Filters
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/flexbox/">
+                                Flexbox
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/float/">
+                                Float
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/image-replacement/">
+                                Image replacement
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/link-utilities/">
+                                Link utilities
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/media-backgrounds/">
+                                Media Backgrounds
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/opacity/">
+                                Opacity
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/pointer-events/">
+                                Pointer events
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/position/">
+                                Position
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/embeds/">
+                                Ratios
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/sizing/">
+                                Sizing
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/spacing/">
+                                Spacing
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/stacks/">
+                                Stacks
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/states/">
+                                States
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/stretched-links/">
+                                Stretched Links
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/typography/">
+                                Typography
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/vertical-align/">
+                                Vertical alignment
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/visibility-property/">
+                                Visibility property
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/screenreaders/">
+                                Visually hidden content
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/z-index/">
+                                Z-index
+                            </a>
+                        </li>
+                    
+                </ul>
+            </div>
+        </div>
+
+    
+
+  </nav>
+</div>
+
+      </div>
+      <div class="col-md-8 pt-3 pt-md-5 afd-content">
+        <p>Athena includes typography for headings, body text, lists, and more, set in the 2026 UCF brand typefaces. When more control is needed, see the <a href="/Athena-Framework/v2/utilities/typography">text utilities</a>.</p>
+<h2 id="contents" tabindex="-1">Contents <a class="header-anchor" href="#contents"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<nav class="table-of-contents"><ul><li><a href="#contents">Contents </a></li><li><a href="#typefaces">Typefaces </a></li><li><a href="#global-settings">Global settings </a></li><li><a href="#headings">Headings </a><ul><li><a href="#customizing-headings">Customizing headings </a></li><li><a href="#montserrat-headings">Montserrat headings </a></li><li><a href="#display-headings">Display headings </a></li><li><a href="#underline-headings">Underline headings </a></li></ul></li><li><a href="#lead">Lead </a></li><li><a href="#inline-text-elements">Inline text elements </a></li><li><a href="#text-utilities">Text utilities </a></li><li><a href="#abbreviations">Abbreviations </a></li><li><a href="#blockquotes">Blockquotes </a><ul><li><a href="#naming-a-source">Naming a source </a></li><li><a href="#alignment">Alignment </a></li><li><a href="#stylized-quotation-blockquotes">Stylized quotation blockquotes </a></li></ul></li><li><a href="#lists">Lists </a><ul><li><a href="#unstyled">Unstyled </a></li><li><a href="#inline">Inline </a></li><li><a href="#description-list-alignment">Description list alignment </a></li></ul></li><li><a href="#responsive-font-sizes">Responsive font sizes </a></li></ul></nav><h2 id="typefaces" tabindex="-1">Typefaces <a class="header-anchor" href="#typefaces"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<p>Athena uses the three web typefaces from the 2026 UCF brand:</p>
+<ul>
+<li><strong>Oswald</strong> is the heading and display face. Every heading, <code>.h1</code>–<code>.h6</code> class, and <code>.display-*</code> class uses it by default. Apply it elsewhere with <code>.font-condensed</code>.</li>
+<li><strong>Montserrat</strong> is the body and interface face. It's set on <code>&lt;body&gt;</code> and inherited everywhere else. Apply it explicitly with <code>.font-sans-serif</code>.</li>
+<li><strong>Roboto Mono</strong> is for code, data, specifications, and figure captions. <code>&lt;code&gt;</code>, <code>&lt;pre&gt;</code>, <code>&lt;kbd&gt;</code>, <code>&lt;samp&gt;</code>, and every <code>&lt;figcaption&gt;</code> use it. Apply it elsewhere with <code>.font-monospace</code>.</li>
+</ul>
+<p>All three are licensed under the SIL Open Font License, which permits self-hosting. Athena ships them as WOFF2 files in <code>dist/fonts</code>, so pages don't call a third-party font service. Each is a variable font split into Latin and Latin Extended subsets; browsers download a subset only when the page uses characters from it.</p>
+<p>The brand's print typefaces, Gotham and URW DIN Condensed, are licensed through Adobe Fonts and must not be self-hosted. Athena does not ship them.</p>
+<p>v1's serif and slab-serif faces, and the <code>.font-serif</code> and <code>.font-slab-serif</code> classes, are retired. See the <a href="/Athena-Framework/v2/migration">migration guide</a>.</p>
+<div class="afd-example">
+<p class="h3">Oswald for headings</p>
+<p>Montserrat for body text and interface elements.</p>
+<p class="font-monospace">Roboto Mono for data: 4000 Central Florida Blvd.</p>
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;h3&quot;</span>&gt;</span>Oswald for headings<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Montserrat for body text and interface elements.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;font-monospace&quot;</span>&gt;</span>Roboto Mono for data: 4000 Central Florida Blvd.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+</code></pre></div>
+<h2 id="global-settings" tabindex="-1">Global settings <a class="header-anchor" href="#global-settings"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<p>Athena sets basic global display, typography, and link styles. Specifically, it:</p>
+<ul>
+<li><strong>Uses Montserrat as the body font.</strong> See <a href="/Athena-Framework/v2/content/resets#font-stack">Resets</a> for the full font stack.</li>
+<li><strong>Assumes the browser default root <code>font-size</code></strong> (typically 16px), so visitors can change it in their browser settings.</li>
+<li><strong>Sets body text to <code>.875rem</code> below the <code>md</code> breakpoint and <code>1rem</code> from <code>md</code> up</strong>, through Bootstrap's <code>--bs-body-font-size</code> custom property, with a <code>line-height</code> of 1.5.</li>
+<li><strong>Underlines links at all times.</strong> v1 underlined links only on hover. Links use a darker Horizon Blue (<code>#376D91</code>) on light surfaces and Horizon Blue (<code>#4A8FBA</code>) on dark ones.</li>
+<li><strong>Sets a white <code>background-color</code> on <code>&lt;body&gt;</code></strong>, which switches to black inside a <code>data-bs-theme=&quot;dark&quot;</code> section.</li>
+</ul>
+<p>These styles are in Bootstrap's <code>_reboot.scss</code> and Athena's <code>_type.scss</code> and <code>_root.scss</code>.</p>
+<h2 id="headings" tabindex="-1">Headings <a class="header-anchor" href="#headings"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<p>All HTML headings, <code>&lt;h1&gt;</code> through <code>&lt;h6&gt;</code>, are available. Headings are Oswald at weight 600 with a tight <code>line-height</code> of 1.1. Athena sizes them up at the <code>md</code> breakpoint instead of using Bootstrap 5's fluid heading sizes.</p>
+<div class="afd-example afd-example-type">
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">Heading</th>
+        <th scope="col">Below md</th>
+        <th scope="col">md and up</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><h1>h1. Athena heading</h1></td>
+        <td class="type-info">2rem (32px)</td>
+        <td class="type-info">2.5rem (40px)</td>
+      </tr>
+      <tr>
+        <td><h2>h2. Athena heading</h2></td>
+        <td class="type-info">1.7rem (27.2px)</td>
+        <td class="type-info">2rem (32px)</td>
+      </tr>
+      <tr>
+        <td><h3>h3. Athena heading</h3></td>
+        <td class="type-info">1.45rem (23.2px)</td>
+        <td class="type-info">1.75rem (28px)</td>
+      </tr>
+      <tr>
+        <td><h4>h4. Athena heading</h4></td>
+        <td class="type-info">1.2rem (19.2px)</td>
+        <td class="type-info">1.5rem (24px)</td>
+      </tr>
+      <tr>
+        <td><h5>h5. Athena heading</h5></td>
+        <td class="type-info">1rem (16px)</td>
+        <td class="type-info">1.25rem (20px)</td>
+      </tr>
+      <tr>
+        <td><h6>h6. Athena heading</h6></td>
+        <td class="type-info">.75rem (12px)</td>
+        <td class="type-info">1rem (16px)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>h1. Athena heading<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>h2. Athena heading<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">h3</span>&gt;</span>h3. Athena heading<span class="hljs-tag">&lt;/<span class="hljs-name">h3</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">h4</span>&gt;</span>h4. Athena heading<span class="hljs-tag">&lt;/<span class="hljs-name">h4</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">h5</span>&gt;</span>h5. Athena heading<span class="hljs-tag">&lt;/<span class="hljs-name">h5</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">h6</span>&gt;</span>h6. Athena heading<span class="hljs-tag">&lt;/<span class="hljs-name">h6</span>&gt;</span>
+</code></pre></div>
+<p><code>.h1</code> through <code>.h6</code> classes are also available, for when you want the styling of a heading but can't use the associated HTML element.</p>
+<div class="afd-example">
+<p class="h1">h1. Athena heading</p>
+<p class="h2">h2. Athena heading</p>
+<p class="h3">h3. Athena heading</p>
+<p class="h4">h4. Athena heading</p>
+<p class="h5">h5. Athena heading</p>
+<p class="h6">h6. Athena heading</p>
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;h1&quot;</span>&gt;</span>h1. Athena heading<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;h2&quot;</span>&gt;</span>h2. Athena heading<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;h3&quot;</span>&gt;</span>h3. Athena heading<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;h4&quot;</span>&gt;</span>h4. Athena heading<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;h5&quot;</span>&gt;</span>h5. Athena heading<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;h6&quot;</span>&gt;</span>h6. Athena heading<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+</code></pre></div>
+<h3 id="customizing-headings" tabindex="-1">Customizing headings <a class="header-anchor" href="#customizing-headings"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<p>Use the utility classes to add smaller secondary text to a heading.</p>
+<div class="afd-example">
+<h3>
+  Fancy display heading
+  <small class="text-body-secondary">With faded secondary text</small>
+</h3>
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">h3</span>&gt;</span>
+  Fancy display heading
+  <span class="hljs-tag">&lt;<span class="hljs-name">small</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-body-secondary&quot;</span>&gt;</span>With faded secondary text<span class="hljs-tag">&lt;/<span class="hljs-name">small</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">h3</span>&gt;</span>
+</code></pre></div>
+<h3 id="montserrat-headings" tabindex="-1">Montserrat headings <a class="header-anchor" href="#montserrat-headings"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<p>For the occasional heading that needs to be set in the body face, add <code>.font-sans-serif</code>. Montserrat sets larger than Oswald at the same size, so Athena scales these headings to 90% to keep the hierarchy balanced.</p>
+<div class="afd-example">
+<h2 class="font-sans-serif">Heading 2</h2>
+<h3 class="font-sans-serif">Heading 3</h3>
+<h4 class="font-sans-serif">Heading 4</h4>
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">h2</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;font-sans-serif&quot;</span>&gt;</span>Heading 2<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">h3</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;font-sans-serif&quot;</span>&gt;</span>Heading 3<span class="hljs-tag">&lt;/<span class="hljs-name">h3</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">h4</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;font-sans-serif&quot;</span>&gt;</span>Heading 4<span class="hljs-tag">&lt;/<span class="hljs-name">h4</span>&gt;</span>
+</code></pre></div>
+<h3 id="display-headings" tabindex="-1">Display headings <a class="header-anchor" href="#display-headings"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<p>When a heading needs to stand out more than a standard heading, use a <strong>display heading</strong>. Display headings are Oswald at weight 600.</p>
+<p><code>.display-1</code> through <code>.display-4</code> use fluid sizes (<code>vw</code> units) below the <code>sm</code> breakpoint so they fit narrow screens while staying as large as possible, then fixed sizes at <code>sm</code> and <code>md</code>. <code>.display-5</code> and <code>.display-6</code> use fixed sizes at every breakpoint.</p>
+<div class="afd-example afd-example-type">
+  <table class="table">
+    <tbody>
+      <tr>
+        <td><span class="display-1">Display 1</span></td>
+      </tr>
+      <tr>
+        <td><span class="display-2">Display 2</span></td>
+      </tr>
+      <tr>
+        <td><span class="display-3">Display 3</span></td>
+      </tr>
+      <tr>
+        <td><span class="display-4">Display 4</span></td>
+      </tr>
+      <tr>
+        <td><span class="display-5">Display 5</span></td>
+      </tr>
+      <tr>
+        <td><span class="display-6">Display 6</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">h1</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;display-1&quot;</span>&gt;</span>Display 1<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">h1</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;display-2&quot;</span>&gt;</span>Display 2<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">h1</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;display-3&quot;</span>&gt;</span>Display 3<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">h1</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;display-4&quot;</span>&gt;</span>Display 4<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">h1</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;display-5&quot;</span>&gt;</span>Display 5<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">h1</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;display-6&quot;</span>&gt;</span>Display 6<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Below sm</th>
+<th>sm</th>
+<th>md and up</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.display-1</code></td>
+<td>14vw</td>
+<td>5rem</td>
+<td>6rem</td>
+</tr>
+<tr>
+<td><code>.display-2</code></td>
+<td>12vw</td>
+<td>4.5rem</td>
+<td>5.5rem</td>
+</tr>
+<tr>
+<td><code>.display-3</code></td>
+<td>9.5vw</td>
+<td>3.5rem</td>
+<td>4.5rem</td>
+</tr>
+<tr>
+<td><code>.display-4</code></td>
+<td>7vw</td>
+<td>2.5rem</td>
+<td>3.5rem</td>
+</tr>
+<tr>
+<td><code>.display-5</code></td>
+<td>6vw</td>
+<td>2.25rem</td>
+<td>3rem</td>
+</tr>
+<tr>
+<td><code>.display-6</code></td>
+<td>5vw</td>
+<td>2rem</td>
+<td>2.5rem</td>
+</tr>
+</tbody>
+</table>
+<div class="afd-callout afd-callout-info"><h4 id="carried-forward-past-bootstrap-6" tabindex="-1">Carried forward past Bootstrap 6 <a class="header-anchor" href="#carried-forward-past-bootstrap-6"><span class="fa fa-link" aria-label="Anchor"></span></a></h4>
+<p>Bootstrap 6 removes <code>.display-*</code> and <code>.lead</code>. Athena defines its own sizes for both rather than relying on Bootstrap's, so these classes will keep working when Athena moves to Bootstrap 6.</p>
+</div>
+<h3 id="underline-headings" tabindex="-1">Underline headings <a class="header-anchor" href="#underline-headings"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<p><code>.heading-underline</code> adds a short gold rule beneath a heading. <code>.heading-underline-inverse</code> uses a white rule, for use on gold backgrounds.</p>
+<p>These classes are opinionated: they set the heading face, uppercase text, and block-level display. They're Athena's own and not part of Bootstrap.</p>
+<div class="afd-example">
+<h2 class="heading-underline">Heading 2</h2>
+<div class="bg-primary mt-4 p-3">
+  <h2 class="heading-underline-inverse mb-0">Heading 2</h2>
+</div>
+<div class="bg-body mt-4 p-3" data-bs-theme="dark">
+  <h2 class="heading-underline mb-0">Heading 2</h2>
+</div>
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">h2</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;heading-underline&quot;</span>&gt;</span>Heading 2<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-primary mt-4 p-3&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">h2</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;heading-underline-inverse mb-0&quot;</span>&gt;</span>Heading 2<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-body mt-4 p-3&quot;</span> <span class="hljs-attr">data-bs-theme</span>=<span class="hljs-string">&quot;dark&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">h2</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;heading-underline mb-0&quot;</span>&gt;</span>Heading 2<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+</code></pre></div>
+<h2 id="lead" tabindex="-1">Lead <a class="header-anchor" href="#lead"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<p>Make a paragraph stand out by adding <code>.lead</code>. Lead text is <code>1rem</code> below the <code>md</code> breakpoint and <code>1.4rem</code> from <code>md</code> up.</p>
+<div class="afd-example">
+<p class="lead">
+  Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Duis mollis, est non commodo luctus.
+</p>
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;lead&quot;</span>&gt;</span>
+  Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Duis mollis, est non commodo luctus.
+<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+</code></pre></div>
+<p>Keep <code>.lead</code> in Montserrat. Oswald is a display face and isn't suited to paragraph-length text, so don't combine <code>.lead</code> with <code>.font-condensed</code>.</p>
+<h2 id="inline-text-elements" tabindex="-1">Inline text elements <a class="header-anchor" href="#inline-text-elements"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<p>Styling for common inline HTML elements.</p>
+<div class="afd-example">
+<p>You can use the mark tag to <mark>highlight</mark> text.</p>
+<p><del>This line of text is meant to be treated as deleted text.</del></p>
+<p><s>This line of text is meant to be treated as no longer accurate.</s></p>
+<p><ins>This line of text is meant to be treated as an addition to the document.</ins></p>
+<p><small>This line of text is meant to be treated as fine print.</small></p>
+<p><strong>This line rendered as bold text.</strong></p>
+<p><em>This line rendered as italicized text.</em></p>
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>You can use the mark tag to <span class="hljs-tag">&lt;<span class="hljs-name">mark</span>&gt;</span>highlight<span class="hljs-tag">&lt;/<span class="hljs-name">mark</span>&gt;</span> text.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">del</span>&gt;</span>This line of text is meant to be treated as deleted text.<span class="hljs-tag">&lt;/<span class="hljs-name">del</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">s</span>&gt;</span>This line of text is meant to be treated as no longer accurate.<span class="hljs-tag">&lt;/<span class="hljs-name">s</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">ins</span>&gt;</span>This line of text is meant to be treated as an addition to the document.<span class="hljs-tag">&lt;/<span class="hljs-name">ins</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">small</span>&gt;</span>This line of text is meant to be treated as fine print.<span class="hljs-tag">&lt;/<span class="hljs-name">small</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>This line rendered as bold text.<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">em</span>&gt;</span>This line rendered as italicized text.<span class="hljs-tag">&lt;/<span class="hljs-name">em</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+</code></pre></div>
+<p><code>.mark</code> and <code>.small</code> apply the same styles as <code>&lt;mark&gt;</code> and <code>&lt;small&gt;</code> without the semantic meaning of the tags.</p>
+<h2 id="text-utilities" tabindex="-1">Text utilities <a class="header-anchor" href="#text-utilities"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<p>Change text alignment, transform, style, weight, line height, letter spacing, and color with the <a href="/Athena-Framework/v2/utilities/typography#text-alignment">text utilities</a>.</p>
+<h2 id="abbreviations" tabindex="-1">Abbreviations <a class="header-anchor" href="#abbreviations"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<p>The <code>&lt;abbr&gt;</code> element shows the expanded form of an abbreviation or acronym on hover. Abbreviations with a <code>title</code> have a dotted underline and a help cursor.</p>
+<p>Add <code>.initialism</code> to an abbreviation for a slightly smaller, uppercase font size.</p>
+<div class="afd-example">
+<p><abbr title="attribute">attr</abbr></p>
+<p><abbr title="HyperText Markup Language" class="initialism">HTML</abbr></p>
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">abbr</span> <span class="hljs-attr">title</span>=<span class="hljs-string">&quot;attribute&quot;</span>&gt;</span>attr<span class="hljs-tag">&lt;/<span class="hljs-name">abbr</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">abbr</span> <span class="hljs-attr">title</span>=<span class="hljs-string">&quot;HyperText Markup Language&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;initialism&quot;</span>&gt;</span>HTML<span class="hljs-tag">&lt;/<span class="hljs-name">abbr</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+</code></pre></div>
+<h2 id="blockquotes" tabindex="-1">Blockquotes <a class="header-anchor" href="#blockquotes"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<p>For quoting blocks of content from another source within your document, wrap <code>&lt;blockquote class=&quot;blockquote&quot;&gt;</code> around the quote. Blockquote text follows the <code>.lead</code> sizes: <code>1rem</code> below <code>md</code> and <code>1.4rem</code> from <code>md</code> up.</p>
+<div class="afd-example">
+<blockquote class="blockquote">
+  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante.</p>
+</blockquote>
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">blockquote</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;blockquote&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">blockquote</span>&gt;</span>
+</code></pre></div>
+<h3 id="naming-a-source" tabindex="-1">Naming a source <a class="header-anchor" href="#naming-a-source"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<p>Add a <code>&lt;footer class=&quot;blockquote-footer&quot;&gt;</code> inside the blockquote to identify the source, and wrap the name of the source work in <code>&lt;cite&gt;</code>. Athena sets <code>&lt;cite&gt;</code> upright rather than italic and drops Bootstrap's leading em dash.</p>
+<p>Bootstrap 5's documentation puts the attribution in a <code>&lt;figcaption&gt;</code> outside the blockquote instead. Athena's footer sizing and the <code>.blockquote-quotation-inverse</code> footer color are written for the footer-inside pattern shown here.</p>
+<div class="afd-example">
+<blockquote class="blockquote">
+  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante.</p>
+  <footer class="blockquote-footer">Someone famous in <cite title="Source Title">Source Title</cite></footer>
+</blockquote>
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">blockquote</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;blockquote&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">footer</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;blockquote-footer&quot;</span>&gt;</span>Someone famous in <span class="hljs-tag">&lt;<span class="hljs-name">cite</span> <span class="hljs-attr">title</span>=<span class="hljs-string">&quot;Source Title&quot;</span>&gt;</span>Source Title<span class="hljs-tag">&lt;/<span class="hljs-name">cite</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">footer</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">blockquote</span>&gt;</span>
+</code></pre></div>
+<h3 id="alignment" tabindex="-1">Alignment <a class="header-anchor" href="#alignment"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<p>Use <a href="/Athena-Framework/v2/utilities/typography#text-alignment">text alignment utilities</a> to change the alignment of a blockquote. <code>.text-center</code> and <code>.text-end</code> replace v1's <code>.blockquote-reverse</code>.</p>
+<div class="afd-example">
+<blockquote class="blockquote text-center">
+  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante.</p>
+  <footer class="blockquote-footer">Someone famous in <cite title="Source Title">Source Title</cite></footer>
+</blockquote>
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">blockquote</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;blockquote text-center&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">footer</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;blockquote-footer&quot;</span>&gt;</span>Someone famous in <span class="hljs-tag">&lt;<span class="hljs-name">cite</span> <span class="hljs-attr">title</span>=<span class="hljs-string">&quot;Source Title&quot;</span>&gt;</span>Source Title<span class="hljs-tag">&lt;/<span class="hljs-name">cite</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">footer</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">blockquote</span>&gt;</span>
+</code></pre></div>
+<div class="afd-example">
+<blockquote class="blockquote text-end">
+  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante.</p>
+  <footer class="blockquote-footer">Someone famous in <cite title="Source Title">Source Title</cite></footer>
+</blockquote>
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">blockquote</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;blockquote text-end&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">footer</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;blockquote-footer&quot;</span>&gt;</span>Someone famous in <span class="hljs-tag">&lt;<span class="hljs-name">cite</span> <span class="hljs-attr">title</span>=<span class="hljs-string">&quot;Source Title&quot;</span>&gt;</span>Source Title<span class="hljs-tag">&lt;/<span class="hljs-name">cite</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">footer</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">blockquote</span>&gt;</span>
+</code></pre></div>
+<h3 id="stylized-quotation-blockquotes" tabindex="-1">Stylized quotation blockquotes <a class="header-anchor" href="#stylized-quotation-blockquotes"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<p><code>.blockquote-quotation</code> adds a large gold quotation mark, set in Oswald, to the left of a blockquote. <code>.blockquote-quotation-inverse</code> uses a white mark and a darker footer, for use on gold backgrounds. Both are Athena's own classes.</p>
+<div class="afd-example">
+<blockquote class="blockquote blockquote-quotation">
+  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante.</p>
+  <footer class="blockquote-footer">Someone famous in <cite title="Source Title">Source Title</cite></footer>
+</blockquote>
+<div class="bg-primary mt-4 p-3">
+  <blockquote class="blockquote blockquote-quotation-inverse">
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante.</p>
+    <footer class="blockquote-footer">Someone famous in <cite title="Source Title">Source Title</cite></footer>
+  </blockquote>
+</div>
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">blockquote</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;blockquote blockquote-quotation&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">footer</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;blockquote-footer&quot;</span>&gt;</span>Someone famous in <span class="hljs-tag">&lt;<span class="hljs-name">cite</span> <span class="hljs-attr">title</span>=<span class="hljs-string">&quot;Source Title&quot;</span>&gt;</span>Source Title<span class="hljs-tag">&lt;/<span class="hljs-name">cite</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">footer</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">blockquote</span>&gt;</span>
+<span class="hljs-symbol"></span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-primary mt-4 p-3&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">blockquote</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;blockquote blockquote-quotation-inverse&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">footer</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;blockquote-footer&quot;</span>&gt;</span>Someone famous in <span class="hljs-tag">&lt;<span class="hljs-name">cite</span> <span class="hljs-attr">title</span>=<span class="hljs-string">&quot;Source Title&quot;</span>&gt;</span>Source Title<span class="hljs-tag">&lt;/<span class="hljs-name">cite</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">footer</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">blockquote</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+</code></pre></div>
+<h2 id="lists" tabindex="-1">Lists <a class="header-anchor" href="#lists"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<h3 id="unstyled" tabindex="-1">Unstyled <a class="header-anchor" href="#unstyled"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<p>Remove the default <code>list-style</code> and left margin on list items. <strong>This only applies to immediate children list items</strong>, so add the class to any nested lists as well.</p>
+<div class="afd-example">
+<ul class="list-unstyled">
+  <li>Lorem ipsum dolor sit amet</li>
+  <li>Consectetur adipiscing elit</li>
+  <li>Integer molestie lorem at massa</li>
+  <li>Facilisis in pretium nisl aliquet</li>
+  <li>Nulla volutpat aliquam velit
+    <ul>
+      <li>Phasellus iaculis neque</li>
+      <li>Purus sodales ultricies</li>
+      <li>Vestibulum laoreet porttitor sem</li>
+      <li>Ac tristique libero volutpat at</li>
+    </ul>
+  </li>
+  <li>Faucibus porta lacus fringilla vel</li>
+  <li>Aenean sit amet erat nunc</li>
+  <li>Eget porttitor lorem</li>
+</ul>
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">ul</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;list-unstyled&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Lorem ipsum dolor sit amet<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Consectetur adipiscing elit<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Integer molestie lorem at massa<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Facilisis in pretium nisl aliquet<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Nulla volutpat aliquam velit
+    <span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Phasellus iaculis neque<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Purus sodales ultricies<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Vestibulum laoreet porttitor sem<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Ac tristique libero volutpat at<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Faucibus porta lacus fringilla vel<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Aenean sit amet erat nunc<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Eget porttitor lorem<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+</code></pre></div>
+<p>Some browsers stop announcing a list as a list to screen readers once its bullets are removed. If the list semantics matter, add <code>role=&quot;list&quot;</code> to the <code>&lt;ul&gt;</code> or <code>&lt;ol&gt;</code>.</p>
+<h3 id="inline" tabindex="-1">Inline <a class="header-anchor" href="#inline"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<p>Remove a list's bullets and apply some light <code>margin</code> with <code>.list-inline</code> and <code>.list-inline-item</code>.</p>
+<div class="afd-example">
+<ul class="list-inline">
+  <li class="list-inline-item">Lorem ipsum</li>
+  <li class="list-inline-item">Phasellus iaculis</li>
+  <li class="list-inline-item">Nulla volutpat</li>
+</ul>
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">ul</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;list-inline&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;list-inline-item&quot;</span>&gt;</span>Lorem ipsum<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;list-inline-item&quot;</span>&gt;</span>Phasellus iaculis<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;list-inline-item&quot;</span>&gt;</span>Nulla volutpat<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+</code></pre></div>
+<h3 id="description-list-alignment" tabindex="-1">Description list alignment <a class="header-anchor" href="#description-list-alignment"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<p>Align terms and descriptions horizontally with the grid's predefined classes (or semantic mixins). For longer terms, add <code>.text-truncate</code> to truncate the text with an ellipsis.</p>
+<div class="afd-example">
+<dl class="row">
+  <dt class="col-sm-3">Description lists</dt>
+  <dd class="col-sm-9">A description list is perfect for defining terms.</dd>
+  <dt class="col-sm-3">Euismod</dt>
+  <dd class="col-sm-9">
+    <p>Vestibulum id ligula porta felis euismod semper eget lacinia odio sem nec elit.</p>
+    <p>Donec id elit non mi porta gravida at eget metus.</p>
+  </dd>
+  <dt class="col-sm-3">Malesuada porta</dt>
+  <dd class="col-sm-9">Etiam porta sem malesuada magna mollis euismod.</dd>
+  <dt class="col-sm-3 text-truncate">Truncated term is truncated</dt>
+  <dd class="col-sm-9">Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus.</dd>
+  <dt class="col-sm-3">Nesting</dt>
+  <dd class="col-sm-9">
+    <dl class="row">
+      <dt class="col-sm-4">Nested definition list</dt>
+      <dd class="col-sm-8">Aenean posuere, tortor sed cursus feugiat, nunc augue blandit nunc.</dd>
+    </dl>
+  </dd>
+</dl>
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">dl</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;row&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">dt</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col-sm-3&quot;</span>&gt;</span>Description lists<span class="hljs-tag">&lt;/<span class="hljs-name">dt</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">dd</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col-sm-9&quot;</span>&gt;</span>A description list is perfect for defining terms.<span class="hljs-tag">&lt;/<span class="hljs-name">dd</span>&gt;</span>
+<span class="hljs-symbol"></span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">dt</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col-sm-3&quot;</span>&gt;</span>Euismod<span class="hljs-tag">&lt;/<span class="hljs-name">dt</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">dd</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col-sm-9&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Vestibulum id ligula porta felis euismod semper eget lacinia odio sem nec elit.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Donec id elit non mi porta gravida at eget metus.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">dd</span>&gt;</span>
+<span class="hljs-symbol"></span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">dt</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col-sm-3&quot;</span>&gt;</span>Malesuada porta<span class="hljs-tag">&lt;/<span class="hljs-name">dt</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">dd</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col-sm-9&quot;</span>&gt;</span>Etiam porta sem malesuada magna mollis euismod.<span class="hljs-tag">&lt;/<span class="hljs-name">dd</span>&gt;</span>
+<span class="hljs-symbol"></span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">dt</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col-sm-3 text-truncate&quot;</span>&gt;</span>Truncated term is truncated<span class="hljs-tag">&lt;/<span class="hljs-name">dt</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">dd</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col-sm-9&quot;</span>&gt;</span>Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus.<span class="hljs-tag">&lt;/<span class="hljs-name">dd</span>&gt;</span>
+<span class="hljs-symbol"></span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">dt</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col-sm-3&quot;</span>&gt;</span>Nesting<span class="hljs-tag">&lt;/<span class="hljs-name">dt</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">dd</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col-sm-9&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">dl</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;row&quot;</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">dt</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col-sm-4&quot;</span>&gt;</span>Nested definition list<span class="hljs-tag">&lt;/<span class="hljs-name">dt</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">dd</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;col-sm-8&quot;</span>&gt;</span>Aenean posuere, tortor sed cursus feugiat, nunc augue blandit nunc.<span class="hljs-tag">&lt;/<span class="hljs-name">dd</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">dl</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">dd</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">dl</span>&gt;</span>
+</code></pre></div>
+<h2 id="responsive-font-sizes" tabindex="-1">Responsive font sizes <a class="header-anchor" href="#responsive-font-sizes"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<p>Bootstrap 5 can scale font sizes with the viewport through its responsive font sizing (RFS) engine. Athena doesn't use RFS for type. Heading, display, lead, blockquote, and body sizes are set per element in <code>rem</code>s at specific breakpoints, which keeps sizes predictable and respects visitors' browser font size settings.</p>
+
+      </div>
+    </div>
+  </article>
+</main>
+
+
+    <footer class="py-5 mt-5 bg-secondary" data-bs-theme="dark">
+      <div class="container">
+        <div class="row d-flex justify-content-lg-between">
+          <div class="col-lg-7 col-xl-8">
+            <strong class="h6 heading-underline mb-4">Athena Framework</strong>
+            <ul class="nav flex-column align-items-start mb-5">
+              <li class="nav-item">
+                <a class="nav-link" href="https://github.com/UCF/" target="_blank">
+                  <span class="fa fa-github-alt fa-fw me-2 text-primary" aria-hidden="true"></span>UCF GitHub
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://teams.microsoft.com/l/channel/19%3a5eb5b17431324e00a04df904aca60eb9%40thread.skype/Athena%2520Framework?groupId=186c959e-ff92-42fe-85ad-e6a90f911fdd&tenantId=bb932f15-ef38-42ba-91fc-f3c59d5dd1f1" target="_blank">
+                  <span class="fa fa-users fa-fw me-2 text-primary" aria-hidden="true"></span>Athena Framework Teams Channel
+                </a>
+              </li>
+            </ul>
+            <p>
+              Current version: <strong>v2.0.0-alpha.1</strong>.
+            </p>
+            <p class="mb-0">
+              Code licensed <a href="https://github.com/UCF/Athena-Framework/blob/master/LICENSE">MIT</a>, docs <a href="https://github.com/UCF/Athena-Framework/blob/master/docs/LICENSE">CC BY 3.0</a>.
+            </p>
+          </div>
+          <div class="col-lg-5 col-xl-4 mt-5 mt-lg-0">
+            <div class="card card-outline-i-primary card-github">
+  <div class="card-body">
+    <h2 class="card-title h4">Want to contribute?</h2>
+    <p class="card-text">If you're interested in contributing to the Athena Framework, please read our <a href="https://github.com/UCF/Athena-Framework/blob/master/CONTRIBUTING.md">contributing guidelines</a>, then submit a new issue or pull request.</p>
+    <a href="https://github.com/UCF/Athena-Framework" class="btn btn-primary btn-sm" target="_blank">GitHub Page</a>
+  </div>
+</div>
+
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.1/highlight.min.js" integrity="sha256-eOgo0OtLL4cdq7RdwRUiGKLX9XsIJ7nGhWEKbohmVAQ=" crossorigin="anonymous"></script>
+
+    <script>
+      var SEARCH_INDEX_URL = '/Athena-Framework/v2/search-index.json';
+      var SEARCH_DATA_URL = '/Athena-Framework/v2/search-data.json';
+    </script>
+    <script src="/Athena-Framework/v2/static/js/framework.min.js?v=2.0.0-alpha.1"></script>
+    <script src="/Athena-Framework/v2/static/js/docs.min.js?v=2.0.0-alpha.1"></script>
+
+  </body>
+</html>
+

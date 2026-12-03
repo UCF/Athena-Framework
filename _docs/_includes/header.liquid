@@ -47,6 +47,27 @@
             <a class="nav-link {% if page.url == '/migration/' %}active{% endif %}" href="{{ '/migration' | url }}">
               Migration
             </a>
+            {%- if build.environment == 'production' %}
+            <a class="nav-link" href="{{ '/examples/' | url }}">
+              Examples
+            </a>
+            {%- endif %}
+            <div class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <span class="visually-hidden">Documentation version: </span>{{ docsVersions.current.label }}
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                {%- for version in docsVersions.versions %}
+                <li>
+                  <a class="dropdown-item{% if version.id == docsVersions.current.id %} active{% endif %}" href="{{ version.href }}"{% if version.id == docsVersions.current.id %} aria-current="true"{% endif %}>
+                    {{ version.label }}
+                    {%- if version.status == 'stable' %} <span class="small">(current release)</span>{% endif %}
+                    {%- if version.status == 'prerelease' %} <span class="small">(prerelease)</span>{% endif %}
+                  </a>
+                </li>
+                {%- endfor %}
+              </ul>
+            </div>
           </nav>
           <form class="afd-search d-flex ms-lg-4" role="search">
             <label for="afd-search-input" class="visually-hidden">Search the Athena Framework documentation</label>
@@ -56,3 +77,17 @@
         </div>
       </div>
     </nav>
+    {%- unless docsVersions.current.isRoot %}
+    <div class="bg-primary py-2" role="region" aria-label="Documentation version">
+      <div class="container">
+        <p class="mb-0">
+          {%- if docsVersions.current.status == 'prerelease' %}
+          You're viewing the documentation for Athena {{ docsVersions.current.label }}, a prerelease that isn't ready for production sites.
+          {%- else %}
+          You're viewing the documentation for Athena {{ docsVersions.current.label }}, a previous version.
+          {%- endif %}
+          <a class="text-reset" href="{{ docsVersions.root.href }}">View the documentation for the current release, {{ docsVersions.root.label }}</a>.
+        </p>
+      </div>
+    </div>
+    {%- endunless %}

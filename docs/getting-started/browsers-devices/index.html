@@ -17,20 +17,21 @@
     
 
     <link href="/Athena-Framework/favicon.ico" rel="shortcut icon" type="image/x-icon">
-    <link rel="stylesheet" href="/Athena-Framework/static/css/docs.min.css?v=2.0.0-alpha.1">
+    <link rel="stylesheet" href="/Athena-Framework/static/css/docs.min.css?v=1.3.2">
     <link rel="canonical" href="https://ucf.github.io/Athena-Framework/getting-started/browsers-devices/">
   </head>
 
   <body class="docs">
-    <nav class="navbar navbar-expand-lg bg-secondary" data-bs-theme="dark">
+<div class="bg-primary py-2" role="region" aria-label="Documentation version"><div class="container"><p class="mb-0">Athena v2.0.0-alpha.1 is available for testing. <a href="/Athena-Framework/v2/" style="color: inherit; text-decoration: underline;">Preview the v2.0.0-alpha.1 documentation</a>.</p></div></div>
+    <nav class="navbar navbar-toggleable-md navbar-inverse bg-inverse">
       <div class="container">
         <a class="navbar-brand" href="/Athena-Framework/">Athena Framework</a>
-        <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
+        <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-text">Menu</span>
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="main-nav">
-          <nav class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <nav class="navbar-nav ml-auto mb-2 mb-lg-0">
             <a class="nav-link active" href="/Athena-Framework/getting-started/quick-start">
               Documentation
             </a>
@@ -41,22 +42,22 @@
               Migration
             </a>
           </nav>
-          <form class="afd-search d-flex ms-lg-4" role="search">
-            <label for="afd-search-input" class="visually-hidden">Search the Athena Framework documentation</label>
-            <input type="search" class="form-control form-control-search" id="afd-search-input" placeholder="Search..." autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="afd-search-results" aria-expanded="false">
-            <div class="dropdown-menu" id="afd-search-results" role="listbox" aria-label="Search results"></div>
+          <form class="afd-search form-inline ml-lg-4">
+            <label for="afd-search-input" class="sr-only">Search the Athena Framework documentation</label>
+            <input type="search" class="form-control form-control-search" id="afd-search-input" placeholder="Search..." autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-owns="afd-search-results">
+            <div class="dropdown-menu" id="afd-search-results"></div>
           </form>
         </div>
       </div>
     </nav>
 
 
-<header class="header" data-bs-theme="dark">
+<header class="header bg-inverse">
   <div class="container">
     <h1 class="display-4 heading-underline mb-4">Browsers and devices</h1>
     <div class="row">
       <div class="col-xl-10">
-        <span class="lead">
+        <span class="lead font-slab-serif">
           
             Learn which browsers and devices are supported by Athena.
           
@@ -67,17 +68,17 @@
 </header>
 
 <main>
-  <div class="navbar bg-primary d-md-none">
+  <div class="navbar-light bg-primary hidden-md-up">
     <div class="container d-flex flex-column align-items-end">
-      <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#afd-toc" aria-controls="afd-toc" aria-expanded="false" aria-label="Toggle documentation navigation">
-        <span class="navbar-toggler-text">Documentation<span class="visually-hidden"> Menu</span></span>
+      <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#afd-toc" aria-controls="afd-toc" aria-expanded="false" aria-label="Toggle documentation navigation">
+        <span class="navbar-toggler-text">Documentation<span class="sr-only"> Menu</span></span>
         <span class="navbar-toggler-icon"></span>
       </button>
     </div>
   </div>
   <article class="container">
     <div class="row">
-      <div class="col-md-4 order-md-last pt-3 pt-md-5 ps-lg-5">
+      <div class="col-md-4 push-md-8 pt-3 pt-md-5 pl-lg-5">
         <div id="afd-toc" class="collapse d-md-block mb-4">
   <nav class="afd-links">
     
@@ -93,16 +94,16 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link active" href="#sidenav-getting-started" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-getting-started">
+            <a class="afd-toc-link active" href="#sidenav-getting-started" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-getting-started">
                 Getting Started
-                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
             </a>
 
             
                 
             
 
-            <div class="ms-4 collapse afd-sidenav show" id="sidenav-getting-started">
+            <div class="ml-4 collapse afd-sidenav show" id="sidenav-getting-started">
                 <ul class="nav d-flex flex-column">
                     
                         
@@ -200,14 +201,14 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link " href="#sidenav-layout" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-layout">
+            <a class="afd-toc-link " href="#sidenav-layout" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-layout">
                 Layout
-                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
             </a>
 
             
 
-            <div class="ms-4 collapse afd-sidenav " id="sidenav-layout">
+            <div class="ml-4 collapse afd-sidenav " id="sidenav-layout">
                 <ul class="nav d-flex flex-column">
                     
                         
@@ -270,14 +271,14 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link " href="#sidenav-content" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-content">
+            <a class="afd-toc-link " href="#sidenav-content" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-content">
                 Content
-                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
             </a>
 
             
 
-            <div class="ms-4 collapse afd-sidenav " id="sidenav-content">
+            <div class="ml-4 collapse afd-sidenav " id="sidenav-content">
                 <ul class="nav d-flex flex-column">
                     
                         
@@ -373,30 +374,19 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link " href="#sidenav-components" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-components">
+            <a class="afd-toc-link " href="#sidenav-components" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-components">
                 Components
-                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
             </a>
 
             
 
-            <div class="ms-4 collapse afd-sidenav " id="sidenav-components">
+            <div class="ml-4 collapse afd-sidenav " id="sidenav-components">
                 <ul class="nav d-flex flex-column">
                     
                         
                     
 
-                    
-                        
-                        
-
-                        
-
-                        <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/components/accordion/">
-                                Accordion
-                            </a>
-                        </li>
                     
                         
                         
@@ -559,18 +549,7 @@
 
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/components/navs/">
-                                Navs and tabs
-                            </a>
-                        </li>
-                    
-                        
-                        
-
-                        
-
-                        <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/components/offcanvas/">
-                                Offcanvas
+                                Navs
                             </a>
                         </li>
                     
@@ -582,17 +561,6 @@
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/components/pagination/">
                                 Pagination
-                            </a>
-                        </li>
-                    
-                        
-                        
-
-                        
-
-                        <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/components/placeholders/">
-                                Placeholders
                             </a>
                         </li>
                     
@@ -635,28 +603,6 @@
                         
 
                         <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/components/spinners/">
-                                Spinners
-                            </a>
-                        </li>
-                    
-                        
-                        
-
-                        
-
-                        <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/components/toasts/">
-                                Toasts
-                            </a>
-                        </li>
-                    
-                        
-                        
-
-                        
-
-                        <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/components/tooltips/">
                                 Tooltips
                             </a>
@@ -674,14 +620,14 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link " href="#sidenav-utilities" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-utilities">
+            <a class="afd-toc-link " href="#sidenav-utilities" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-utilities">
                 Utilities
-                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
             </a>
 
             
 
-            <div class="ms-4 collapse afd-sidenav " id="sidenav-utilities">
+            <div class="ml-4 collapse afd-sidenav " id="sidenav-utilities">
                 <ul class="nav d-flex flex-column">
                     
                         
@@ -717,7 +663,7 @@
 
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/close-icon/">
-                                Close button
+                                Close icon
                             </a>
                         </li>
                     
@@ -740,6 +686,17 @@
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/display-property/">
                                 Display property
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/utilities/embeds/">
+                                Embeds
                             </a>
                         </li>
                     
@@ -793,17 +750,6 @@
                         
 
                         <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/utilities/link-utilities/">
-                                Link utilities
-                            </a>
-                        </li>
-                    
-                        
-                        
-
-                        
-
-                        <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/media-backgrounds/">
                                 Media Backgrounds
                             </a>
@@ -815,19 +761,8 @@
                         
 
                         <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/utilities/opacity/">
-                                Opacity
-                            </a>
-                        </li>
-                    
-                        
-                        
-
-                        
-
-                        <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/pointer-events/">
-                                Pointer events
+                                Pointer Events
                             </a>
                         </li>
                     
@@ -848,8 +783,8 @@
                         
 
                         <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/utilities/embeds/">
-                                Ratios
+                            <a class="nav-link " href="/Athena-Framework/utilities/screenreaders/">
+                                Screenreaders
                             </a>
                         </li>
                     
@@ -872,17 +807,6 @@
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/spacing/">
                                 Spacing
-                            </a>
-                        </li>
-                    
-                        
-                        
-
-                        
-
-                        <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/utilities/stacks/">
-                                Stacks
                             </a>
                         </li>
                     
@@ -941,28 +865,6 @@
                             </a>
                         </li>
                     
-                        
-                        
-
-                        
-
-                        <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/utilities/screenreaders/">
-                                Visually hidden content
-                            </a>
-                        </li>
-                    
-                        
-                        
-
-                        
-
-                        <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/utilities/z-index/">
-                                Z-index
-                            </a>
-                        </li>
-                    
                 </ul>
             </div>
         </div>
@@ -973,42 +875,42 @@
 </div>
 
       </div>
-      <div class="col-md-8 pt-3 pt-md-5 afd-content">
-        <p>Athena v2 supports the same browsers as Bootstrap 5.3: the latest releases of all major browsers, plus some older versions.</p>
+      <div class="col-md-8 pull-md-4 pt-3 pt-md-5 afd-content">
+        <p>Athena supports a wide variety of modern browsers and devices, and some older ones. See which exact ones below, as well as detailed information on known quirks and bugs.</p>
 <h2 id="contents" tabindex="-1">Contents <a class="header-anchor" href="#contents"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
-<nav class="table-of-contents"><ul><li><a href="#contents">Contents </a></li><li><a href="#supported-browsers">Supported browsers </a><ul><li><a href="#mobile-browser-support">Mobile browser support </a></li><li><a href="#desktop-browser-support">Desktop browser support </a></li><li><a href="#internet-explorer">Internet Explorer </a></li><li><a href="#other-browsers">Other browsers </a></li></ul></li><li><a href="#looking-ahead-athena-v3">Looking ahead: Athena v3 </a></li><li><a href="#cross-browser-quirks">Cross-browser quirks </a></li></ul></nav><h2 id="supported-browsers" tabindex="-1">Supported browsers <a class="header-anchor" href="#supported-browsers"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
-<p>Athena's CSS and JavaScript are built for the browsers in this <a href="https://github.com/browserslist/browserslist">browserslist</a> configuration, taken from Bootstrap 5:</p>
-<div class="highlight"><pre tabindex="0"><code class="language-plaintext">
->= 0.5%
-last 2 major versions
-not dead
-Chrome >= 60
-Firefox >= 60
-Firefox ESR
-iOS >= 12
-Safari >= 12
-not Explorer <= 11
-not kaios <= 2.5
-</code></pre></div>
+<nav class="table-of-contents"><ul><li><a href="#contents">Contents </a></li><li><a href="#supported-browsers">Supported browsers </a><ul><li><a href="#mobile-browser-support">Mobile browser support </a></li><li><a href="#desktop-browser-support">Desktop browser support </a></li><li><a href="#internet-explorer">Internet Explorer </a></li><li><a href="#other-browsers">Other browsers </a></li></ul></li><li><a href="#cross-browser-quirks">Cross-browser quirks </a><ul><li><a href="#modals-and-dropdowns-on-mobile">Modals and dropdowns on mobile </a><ul><li><a href="#overflow-and-scrolling">Overflow and scrolling </a></li><li><a href="#ios-text-fields-and-scrolling">iOS text fields and scrolling </a></li><li><a href="#navbar-dropdowns">Navbar Dropdowns </a></li></ul></li><li><a href="#validators">Validators </a></li></ul></li></ul></nav><h2 id="supported-browsers" tabindex="-1">Supported browsers <a class="header-anchor" href="#supported-browsers"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<p>Athena supports the <strong>latest two stable releases</strong> of all major browsers and platforms, listed below, as well as <a href="#internet-explorer">Internet Explorer 11*</a>.</p>
 <h3 id="mobile-browser-support" tabindex="-1">Mobile browser support <a class="header-anchor" href="#mobile-browser-support"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
 <ul>
 <li>Chrome (Android)</li>
-<li>Safari and Chrome (iOS 12 and later)</li>
-<li>Firefox (Android and iOS)</li>
+<li>Safari (iOS)</li>
 </ul>
 <h3 id="desktop-browser-support" tabindex="-1">Desktop browser support <a class="header-anchor" href="#desktop-browser-support"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
 <ul>
-<li>Chrome, Edge and Firefox (Windows and macOS)</li>
-<li>Safari (macOS)</li>
+<li>Chrome (Windows, MacOS)</li>
+<li>Firefox (Windows, MacOS)</li>
+<li>Edge (Windows, MacOS)</li>
+<li>Safari (MacOS)</li>
 </ul>
 <h3 id="internet-explorer" tabindex="-1">Internet Explorer <a class="header-anchor" href="#internet-explorer"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
-<p><strong>Internet Explorer is not supported.</strong> Athena v1 supported Internet Explorer 11; v2 does not. Microsoft retired Internet Explorer in 2022.</p>
+<p>Internet Explorer 11 is supported; IE 10 and older are not. Please be aware that some CSS3 properties and HTML5 elements are not fully supported in IE 11, or require prefixed properties for full functionality. Visit <a href="http://caniuse.com/">Can I use...</a> for details on browser support of CSS3 and HTML5 features.</p>
 <h3 id="other-browsers" tabindex="-1">Other browsers <a class="header-anchor" href="#other-browsers"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
-<p>Alternative browsers built on current versions of WebKit, Blink or Gecko aren't explicitly supported, but Athena should display and function correctly in them. Proxy browsers (such as Opera Mini and UC Browser Mini) are not supported.</p>
-<h2 id="looking-ahead-athena-v3" tabindex="-1">Looking ahead: Athena v3 <a class="header-anchor" href="#looking-ahead-athena-v3"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
-<p>Bootstrap 6 requires Chrome and Edge 130, Firefox 132 and Safari 18 (iOS 18), with no fallbacks for older browsers. Athena v3 will be built on Bootstrap 6, so its browser floor will rise accordingly. We'll decide on v3's floor once Bootstrap 6 reaches beta, after checking UCF's own analytics.</p>
+<p>Alternative browsers which use the latest version of WebKit, Blink, or Gecko, whether directly or via the platform's web view API, are not explicitly supported. However, Athena should (in most cases) display and function correctly in these browsers as well.</p>
+<p>Unofficially, Athena should look and behave well enough in Chromium and Chrome for Linux and Firefox for Linux, though they are not officially supported.</p>
+<p>Note that proxy browsers (such as Opera Mini, Opera Mobile's Turbo mode, UC Browser Mini, Amazon Silk) are not supported.</p>
 <h2 id="cross-browser-quirks" tabindex="-1">Cross-browser quirks <a class="header-anchor" href="#cross-browser-quirks"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
-<p>For known browser bugs that affect Bootstrap-based components, including modals and dropdowns on iOS, see <a href="https://getbootstrap.com/docs/5.3/getting-started/browsers-devices/">Bootstrap's browser and device notes</a>.</p>
+<p>General notes regarding cross-browser oddities and lack of support are noted below, most of which are inherited directly from Bootstrap 4.  We recommend referencing <a href="https://getbootstrap.com/docs/4.0/browser-bugs/">Bootstrap's wall of browser bugs</a> for the most up-to-date list of browser quirks you may encounter when using Athena.</p>
+<h3 id="modals-and-dropdowns-on-mobile" tabindex="-1">Modals and dropdowns on mobile <a class="header-anchor" href="#modals-and-dropdowns-on-mobile"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<h4 id="overflow-and-scrolling" tabindex="-1">Overflow and scrolling <a class="header-anchor" href="#overflow-and-scrolling"><span class="fa fa-link" aria-label="Anchor"></span></a></h4>
+<p>Support for <code>overflow: hidden;</code> on the <code>&lt;body&gt;</code> element is quite limited in iOS and Android. To that end, when you scroll past the top or bottom of a modal in either of those devices' browsers, the <code>&lt;body&gt;</code> content will begin to scroll. See <a href="https://bugs.chromium.org/p/chromium/issues/detail?id=175502">Chrome bug #175502</a> (fixed in Chrome v40) and <a href="https://bugs.webkit.org/show_bug.cgi?id=153852">WebKit bug #153852</a>.</p>
+<h4 id="ios-text-fields-and-scrolling" tabindex="-1">iOS text fields and scrolling <a class="header-anchor" href="#ios-text-fields-and-scrolling"><span class="fa fa-link" aria-label="Anchor"></span></a></h4>
+<p>As of iOS 9.2, while a modal is open, if the initial touch of a scroll gesture is within the boundary of a textual <code>&lt;input&gt;</code> or a <code>&lt;textarea&gt;</code>, the <code>&lt;body&gt;</code> content underneath the modal will be scrolled instead of the modal itself. See <a href="https://bugs.webkit.org/show_bug.cgi?id=153856">WebKit bug #153856</a>.</p>
+<h4 id="navbar-dropdowns" tabindex="-1">Navbar Dropdowns <a class="header-anchor" href="#navbar-dropdowns"><span class="fa fa-link" aria-label="Anchor"></span></a></h4>
+<p>The <code>.dropdown-backdrop</code> element isn't used on iOS in the nav because of the complexity of z-indexing. Thus, to close dropdowns in navbars, you must directly click the dropdown element (or <a href="https://developer.mozilla.org/en-US/docs/Web/Events/click#Safari_Mobile">any other element which will fire a click event in iOS</a>).</p>
+<h3 id="validators" tabindex="-1">Validators <a class="header-anchor" href="#validators"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<p>In order to provide the best possible experience to old and buggy browsers, Athena uses <a href="http://browserhacks.com">CSS browser hacks</a> in several places to target special CSS to certain browser versions in order to work around bugs in the browsers themselves. These hacks understandably cause CSS validators to complain that they are invalid. In a couple places, we also use bleeding-edge CSS features that aren't yet fully standardized, but these are used purely for progressive enhancement.</p>
+<p>These validation warnings don't matter in practice since the non-hacky portion of our CSS does fully validate and the hacky portions don't interfere with the proper functioning of the non-hacky portion, hence why we deliberately ignore these particular warnings.</p>
+<p>Our HTML docs likewise have some trivial and inconsequential HTML validation warnings due to our inclusion of a workaround for <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=654072">a certain Firefox bug</a>.</p>
 
       </div>
     </div>
@@ -1016,35 +918,35 @@ not kaios <= 2.5
 </main>
 
 
-    <footer class="py-5 mt-5 bg-secondary" data-bs-theme="dark">
+    <footer class="py-5 mt-5 bg-inverse">
       <div class="container">
         <div class="row d-flex justify-content-lg-between">
           <div class="col-lg-7 col-xl-8">
             <strong class="h6 heading-underline mb-4">Athena Framework</strong>
             <ul class="nav flex-column align-items-start mb-5">
               <li class="nav-item">
-                <a class="nav-link" href="https://github.com/UCF/" target="_blank">
-                  <span class="fa fa-github-alt fa-fw me-2 text-primary" aria-hidden="true"></span>UCF GitHub
+                <a class="nav-link bg-inverse-link" href="https://github.com/UCF/" target="_blank">
+                  <span class="fa fa-github-alt fa-fw mr-2 text-primary" aria-hidden="true"></span>UCF GitHub
                 </a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" href="https://teams.microsoft.com/l/channel/19%3a5eb5b17431324e00a04df904aca60eb9%40thread.skype/Athena%2520Framework?groupId=186c959e-ff92-42fe-85ad-e6a90f911fdd&tenantId=bb932f15-ef38-42ba-91fc-f3c59d5dd1f1" target="_blank">
-                  <span class="fa fa-users fa-fw me-2 text-primary" aria-hidden="true"></span>Athena Framework Teams Channel
+                <a class="nav-link bg-inverse-link" href="https://teams.microsoft.com/l/channel/19%3a5eb5b17431324e00a04df904aca60eb9%40thread.skype/Athena%2520Framework?groupId=186c959e-ff92-42fe-85ad-e6a90f911fdd&tenantId=bb932f15-ef38-42ba-91fc-f3c59d5dd1f1" target="_blank">
+                  <span class="fa fa-users fa-fw mr-2 text-primary" aria-hidden="true"></span>Athena Framework Teams Channel
                 </a>
               </li>
             </ul>
             <p>
-              Current version: <strong>v2.0.0-alpha.1</strong>.
+              Current version: <strong>v1.3.2</strong>.
             </p>
             <p class="mb-0">
-              Code licensed <a href="https://github.com/UCF/Athena-Framework/blob/master/LICENSE">MIT</a>, docs <a href="https://github.com/UCF/Athena-Framework/blob/master/docs/LICENSE">CC BY 3.0</a>.
+              Code licensed <a class="bg-inverse-link" href="https://github.com/UCF/Athena-Framework/blob/master/LICENSE">MIT</a>, docs <a class="bg-inverse-link" href="https://github.com/UCF/Athena-Framework/blob/master/docs/LICENSE">CC BY 3.0</a>.
             </p>
           </div>
           <div class="col-lg-5 col-xl-4 mt-5 mt-lg-0">
-            <div class="card card-outline-i-primary card-github">
-  <div class="card-body">
+            <div class="card card-outline-inverse card-github">
+  <div class="card-block">
     <h2 class="card-title h4">Want to contribute?</h2>
-    <p class="card-text">If you're interested in contributing to the Athena Framework, please read our <a href="https://github.com/UCF/Athena-Framework/blob/master/CONTRIBUTING.md">contributing guidelines</a>, then submit a new issue or pull request.</p>
+    <p class="card-text">If you're interested in contributing to the Athena Framework, please read our <a class="bg-inverse-link" href="https://github.com/UCF/Athena-Framework/blob/master/CONTRIBUTING.md">contributing guidelines</a>, then submit a new issue or pull request.</p>
     <a href="https://github.com/UCF/Athena-Framework" class="btn btn-primary btn-sm" target="_blank">GitHub Page</a>
   </div>
 </div>
@@ -1054,14 +956,16 @@ not kaios <= 2.5
       </div>
     </footer>
 
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js" integrity="sha384-vtXRMe3mGCbOeY7l30aIg8H9p3GdeSe4IFlP6G8JMa7o7lXvnz3GFKzPxzJdPfGK" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tether/1.4.7/js/tether.min.js" integrity="sha384-CPFFlrdhp9pDDCqRqdTKNZ5oAHsnfnvHGt0CsRIeL5Gc7V/OkP1Y4w8zTxlV3mat" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/corejs-typeahead/1.2.1/typeahead.bundle.min.js" integrity="sha256-VCsWOz+0GuHdS/sIICtQNTFJdbaDI80rxvoB7BXabrU=" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.1/highlight.min.js" integrity="sha256-eOgo0OtLL4cdq7RdwRUiGKLX9XsIJ7nGhWEKbohmVAQ=" crossorigin="anonymous"></script>
 
     <script>
       var SEARCH_INDEX_URL = '/Athena-Framework/search-index.json';
       var SEARCH_DATA_URL = '/Athena-Framework/search-data.json';
     </script>
-    <script src="/Athena-Framework/static/js/framework.min.js?v=2.0.0-alpha.1"></script>
-    <script src="/Athena-Framework/static/js/docs.min.js?v=2.0.0-alpha.1"></script>
+    <script src="/Athena-Framework/static/js/docs.min.js?v=1.3.2"></script>
 
   </body>
 </html>

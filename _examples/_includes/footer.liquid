@@ -1,6 +1,7 @@
-    <script src="{% if page.url != '/' %}../{% endif %}../dist/js/framework.min.js"></script>
+{%- capture dist %}{% if build.production %}{{ '/dist' | url }}{% else %}{% if page.url != '/' %}../{% endif %}../dist{% endif %}{% endcapture %}
+    <script src="{{ dist }}/js/framework.min.js"></script>
     {% if page.url == '/v1-compat/' %}
-    <script src="../../dist/js/framework-v1-compat.min.js"></script>
+    <script src="{{ dist }}/js/framework-v1-compat.min.js"></script>
     {% endif %}
     <script>
       document.querySelectorAll('[data-bs-toggle="popover"], [data-toggle="popover"]').forEach(function (el) { new bootstrap.Popover(el); });

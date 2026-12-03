@@ -4,6 +4,7 @@ const markdownItTOC = require('markdown-it-toc-done-right');
 const entities = require('html-entities');
 const hljs = require('highlight.js');
 const xmlFiltersPlugin = require('eleventy-xml-plugin')
+const docsVersions = require('./_data/docsVersions.js');
 
 
 // Slug-generation function ported over from AnchorJS
@@ -153,11 +154,17 @@ module.exports = function (eleventyConfig) {
   //
   // Build options
   //
+  // Production builds go to this version's place on the docs site: the root
+  // if it's the stable version, otherwise a subdirectory. See
+  // _data/docsVersions.js.
+  const isProduction = process.env.ELEVENTY_ENV === 'production';
+  const versionPath = docsVersions.current.path;
+
   return {
-    pathPrefix: process.env.ELEVENTY_ENV === 'production' ? '/Athena-Framework' : '/Athena-Framework/docs-local',
+    pathPrefix: isProduction ? `${docsVersions.base}${versionPath}` : '/Athena-Framework/docs-local',
     dir: {
       input: './', // Equivalent to Jekyll's source property
-      output: process.env.ELEVENTY_ENV === 'production' ? '../docs' : '../docs-local', // Equivalent to Jekyll's destination property
+      output: isProduction ? `../docs${versionPath}` : '../docs-local', // Equivalent to Jekyll's destination property
       layouts: '_layouts'
     }
   };

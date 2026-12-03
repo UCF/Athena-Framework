@@ -1,0 +1,1867 @@
+
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <title>
+      
+        Utilities &middot; Athena Framework
+      
+    </title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <link rel="stylesheet" href="/Athena-Framework/v2/examples/dist/css/framework.min.css">
+    
+  </head>
+  <body class="pb-5">
+    <script type="text/javascript" id="ucfhb-script" src="https://universityheader.ucf.edu/bar/js/university-header.js?use-1200-breakpoint=1"></script>
+
+
+<nav class="navbar sticky-top navbar-expand-lg bg-primary">
+  <div class="container">
+    <a class="navbar-brand" href="/Athena-Framework/v2/examples/">Athena Framework</a>
+    <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-text">Menu</span>
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="main-nav">
+      <ul class="navbar-nav mb-2 mb-lg-0">
+        <li class="nav-item "><a class="nav-link" href="/Athena-Framework/v2/examples/layout">Layout</a></li>
+        <li class="nav-item "><a class="nav-link" href="/Athena-Framework/v2/examples/content">Content</a></li>
+        <li class="nav-item dropdown ">
+          <a class="nav-link dropdown-toggle" href="/Athena-Framework/v2/examples/components" id="nav-components-link" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Components</a>
+          <div class="dropdown-menu" aria-labelledby="nav-components-link">
+            <a class="dropdown-item " href="/Athena-Framework/v2/examples/components">Base Components</a>
+            <a class="dropdown-item " href="/Athena-Framework/v2/examples/v1-compat">v1 Markup + Compatibility Layer</a>
+            <a class="dropdown-item " href="/Athena-Framework/v2/examples/modals">Modals</a>
+          </div>
+        </li>
+        <li class="nav-item dropdown active">
+          <a class="nav-link dropdown-toggle" href="/Athena-Framework/v2/examples/utilities" id="nav-utilities-link" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Utilities</a>
+          <div class="dropdown-menu" aria-labelledby="nav-utilities-link">
+            <a class="dropdown-item active" href="/Athena-Framework/v2/examples/utilities">Base Utilities</a>
+            <a class="dropdown-item " href="/Athena-Framework/v2/examples/media-backgrounds">Media Backgrounds</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+
+<div class="container">
+  <!--
+  ================================================
+  BORDERS
+  ================================================
+  -->
+
+  <h2 class="mb-3 mt-4">Borders</h2>
+
+  <h3 class="mb-3">Border</h3>
+
+  <div class="row">
+    <div class="col-lg-2">
+      <div class="card border-secondary mb-3 p-4 text-center border-0">
+        ...
+      </div>
+    </div>
+    <div class="col-lg-2">
+      <div class="card border-secondary mb-3 p-4 text-center border-top-0">
+        ...
+      </div>
+    </div>
+    <div class="col-lg-2">
+      <div class="card border-secondary mb-3 p-4 text-center border-end-0">
+        ...
+      </div>
+    </div>
+    <div class="col-lg-2">
+      <div class="card border-secondary mb-3 p-4 text-center border-bottom-0">
+        ...
+      </div>
+    </div>
+    <div class="col-lg-2">
+      <div class="card border-secondary mb-3 p-4 text-center border-start-0">
+        ...
+      </div>
+    </div>
+  </div>
+
+  <h3 class="mt-4 mb-3">Border-radius</h3>
+
+  <img src="//via.placeholder.com/75x75" alt="..." class="rounded">
+  <img src="//via.placeholder.com/75x75" alt="..." class="rounded-top">
+  <img src="//via.placeholder.com/75x75" alt="...">
+  <img src="//via.placeholder.com/75x75" alt="..." class="rounded-bottom">
+  <img src="//via.placeholder.com/75x75" alt="...">
+  <img src="//via.placeholder.com/75x75" alt="...">
+  <img src="//via.placeholder.com/75x75" alt="..." class="rounded-0">
+
+
+  <hr class="mt-5 mb-5">
+
+
+  <!--
+  ================================================
+  CLEARFIX
+  ================================================
+  -->
+
+  <h2 class="mb-4">Clearfix</h2>
+
+  <div class="bg-info clearfix">
+    <button class="btn btn-secondary float-start">Example Button floated left</button>
+    <button class="btn btn-secondary float-end">Example Button floated right</button>
+  </div>
+
+
+  <hr class="mt-5 mb-5">
+
+
+  <!--
+  ================================================
+  CLOSE ICON
+  ================================================
+  -->
+
+  <h2 class="mb-4">Close Icon</h2>
+
+  <div class="row">
+    <div class="col-md-3">
+      <div class="card">
+        <div class="card-body">
+          <button type="button" class="btn-close" aria-label="Close"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="mt-4 mb-3">With Color Utility Class Overrides</h3>
+
+  <div class="row">
+    <div class="col-md-3">
+      <div class="card text-bg-dark">
+        <div class="card-body">
+          <button type="button" class="btn-close btn-close-white" aria-label="Close"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <hr class="mt-5 mb-5">
+
+
+  <!--
+  ================================================
+  COLORS
+  ================================================
+  -->
+
+  <h2>Colors</h2>
+
+  <div class="row">
+    <div class="col-lg-6">
+
+      <h3 class="mt-4 mb-3">Contextual Text Colors</h3>
+
+      <code>.text-default:</code>
+      <p class="text-default">
+        Nullam id dolor id nibh ultricies vehicula. <a href="#">Unstyled Link</a>
+      </p>
+      <p><a class="text-default" href="#">Default Link</a></p>
+
+      <code>.text-primary:</code>
+      <p class="text-primary">
+        Nullam id dolor id nibh ultricies vehicula. <a href="#">Unstyled Link</a>
+      </p>
+      <p><a class="text-primary" href="#">Primary Link</a></p>
+
+      <code>.text-secondary:</code>
+      <p class="text-secondary">
+        Maecenas sed diam eget risus varius blandit. <a href="#">Unstyled Link</a>
+      </p>
+      <p><a class="text-secondary" href="#">Secondary Link</a></p>
+
+      <code>.text-complementary:</code>
+      <p class="text-secondary">
+        Donec ullamcorper nulla non metus auctor. <a href="#">Unstyled Link</a>
+      </p>
+      <p><a class="text-secondary" href="#">Complementary Link</a></p>
+
+      <code>.text-success:</code>
+      <p class="text-success">
+        Duis mollis, est non commodo luctus, nisi. <a href="#">Unstyled Link</a>
+      </p>
+      <p><a class="text-success" href="#">Success Link</a></p>
+
+      <code>.text-info:</code>
+      <p class="text-info">
+        Maecenas sed diam eget risus varius blandit. <a href="#">Unstyled Link</a>
+      </p>
+      <p><a class="text-info" href="#">Info Link</a></p>
+
+      <code>.text-warning:</code>
+      <p class="text-warning">
+        Etiam porta sem malesuada magna mollis. <a href="#">Unstyled Link</a>
+      </p>
+      <p><a class="text-warning" href="#">Warning Link</a></p>
+
+      <code>.text-danger:</code>
+      <p class="text-danger">
+        Donec ullamcorper nulla non metus auctor. <a href="#">Unstyled Link</a>
+      </p>
+      <p><a class="text-danger" href="#">Danger Link</a></p>
+
+      <code>.text-inverse:</code>
+      <p class="text-white">
+        Maecenas sed diam eget risus varius blandit. <a href="#">Unstyled Link</a>
+      </p>
+      <p><a class="text-white" href="#">Inverse Link</a></p>
+
+    </div>
+    <div class="col-lg-6">
+
+      <h3 class="mt-4 mb-3">White BG Accessible Colors</h3>
+
+      <code>.text-default-aw:</code>
+      <p class="text-default-emphasis">
+        Nullam id dolor id nibh ultricies vehicula. <a href="#">Unstyled Link</a>
+      </p>
+      <p><a class="text-default-emphasis" href="#">Default Link</a></p>
+
+      <code>.text-primary-aw:</code>
+      <p class="text-primary-emphasis">
+        Nullam id dolor id nibh ultricies vehicula. <a href="#">Unstyled Link</a>
+      </p>
+      <p><a class="text-primary-emphasis" href="#">Primary Link</a></p>
+
+      <code>.text-secondary-aw:</code>
+      <p class="text-secondary-emphasis">
+        Maecenas sed diam eget risus varius blandit. <a href="#">Unstyled Link</a>
+      </p>
+      <p><a class="text-secondary-emphasis" href="#">Secondary Link</a></p>
+
+      <code>.text-complementary-aw:</code>
+      <p class="text-secondary-emphasis">
+        Donec ullamcorper nulla non metus auctor. <a href="#">Unstyled Link</a>
+      </p>
+      <p><a class="text-secondary-emphasis" href="#">Complementary Link</a></p>
+
+      <code>.text-success-aw:</code>
+      <p class="text-success-emphasis">
+        Duis mollis, est non commodo luctus, nisi. <a href="#">Unstyled Link</a>
+      </p>
+      <p><a class="text-success-emphasis" href="#">Success Link</a></p>
+
+      <code>.text-info-aw:</code>
+      <p class="text-info-emphasis">
+        Maecenas sed diam eget risus varius blandit. <a href="#">Unstyled Link</a>
+      </p>
+      <p><a class="text-info-emphasis" href="#">Info Link</a></p>
+
+      <code>.text-warning-aw:</code>
+      <p class="text-warning-emphasis">
+        Etiam porta sem malesuada magna mollis. <a href="#">Unstyled Link</a>
+      </p>
+      <p><a class="text-warning-emphasis" href="#">Warning Link</a></p>
+
+      <code>.text-danger-aw:</code>
+      <p class="text-danger-emphasis">
+        Donec ullamcorper nulla non metus auctor. <a href="#">Unstyled Link</a>
+      </p>
+      <p><a class="text-danger-emphasis" href="#">Danger Link</a></p>
+
+      <code>.text-inverse-aw:</code>
+      <p class="text-secondary-emphasis">
+        Maecenas sed diam eget risus varius blandit. <a href="#">Unstyled Link</a>
+      </p>
+      <p><a class="text-secondary-emphasis" href="#">Inverse Link</a></p>
+
+    </div>
+  </div>
+
+
+  <h3 class="mt-4 mb-3">Extended Brand Text Colors</h3>
+
+  <div class="row">
+    <div class="col-lg-6">
+
+      <code>.text-primary-darkest:</code>
+      <p class="text-primary-darkest">
+        Nullam id dolor id nibh ultricies vehicula. <a href="#">Unstyled Link</a>
+      </p>
+      <p><a class="text-primary-darkest" href="#">Primary Link</a></p>
+
+      <code>.text-primary-darker:</code>
+      <p class="text-primary-darker">
+        Nullam id dolor id nibh ultricies vehicula. <a href="#">Unstyled Link</a>
+      </p>
+      <p><a class="text-primary-darker" href="#">Primary Link</a></p>
+
+      <code>.text-primary-lighter:</code>
+      <p class="text-primary-lighter">
+        Nullam id dolor id nibh ultricies vehicula. <a href="#">Unstyled Link</a>
+      </p>
+      <p><a class="text-primary-lighter" href="#">Primary Link</a></p>
+
+      <code>.text-primary-lightest:</code>
+      <p class="text-primary-lightest">
+        Nullam id dolor id nibh ultricies vehicula. <a href="#">Unstyled Link</a>
+      </p>
+      <p><a class="text-primary-lightest" href="#">Primary Link</a></p>
+
+    </div>
+    <div class="col-lg-6">
+
+      <code>.text-metallic-darkest:</code>
+      <p class="text-primary-darkest">
+        Nullam id dolor id nibh ultricies vehicula. <a href="#">Unstyled Link</a>
+      </p>
+      <p><a class="text-primary-darkest" href="#">Brand Metallic Link</a></p>
+
+      <code>.text-metallic-darker:</code>
+      <p class="text-primary-darker">
+        Nullam id dolor id nibh ultricies vehicula. <a href="#">Unstyled Link</a>
+      </p>
+      <p><a class="text-primary-darker" href="#">Brand Metallic Link</a></p>
+
+      <code>.text-metallic:</code>
+      <p class="text-primary">
+        Nullam id dolor id nibh ultricies vehicula. <a href="#">Unstyled Link</a>
+      </p>
+      <p><a class="text-primary" href="#">Brand Metallic Link</a></p>
+
+      <code>.text-metallic-lighter:</code>
+      <p class="text-primary-lighter">
+        Nullam id dolor id nibh ultricies vehicula. <a href="#">Unstyled Link</a>
+      </p>
+      <p><a class="text-primary-lighter" href="#">Brand Metallic Link</a></p>
+
+      <code>.text-metallic-lightest:</code>
+      <p class="text-primary-lightest">
+        Nullam id dolor id nibh ultricies vehicula. <a href="#">Unstyled Link</a>
+      </p>
+      <p><a class="text-primary-lightest" href="#">Brand Metallic Link</a></p>
+
+    </div>
+  </div>
+
+
+  <h3 class="mt-4 mb-3">Extra Text Colors (Built in to Bootstrap)</h3>
+
+  <code>.text-muted:</code>
+  <p class="text-muted">
+    Fusce dapibus, tellus ac cursus commodo, tortor mauris nibh. <a href="#">Unstyled Link</a>
+  </p>
+  <p><a class="text-muted" href="#">Muted Link</a></p>
+
+  <code>.text-white:</code>
+  <p class="text-white">
+    Etiam porta sem malesuada ultricies vehicula. <a href="#">Unstyled Link</a>
+  </p>
+  <p><a class="text-white" href="#">White Link</a></p>
+
+
+  <h3 class="mt-4 mb-3">Contextual Background Colors</h3>
+
+  <div class="bg-default p-2">
+    <div class="row">
+      <div class="col-md-3">
+        <p class="m-0"><code>.bg-default:</code></p>
+      </div>
+      <div class="col-md-9">
+        <p>Nullam id dolor id nibh ultricies vehicula ut id elit.</p>
+        <p class="m-0">
+          <a href="#">Unstyled Link.</a>
+          <a class="bg-default-link" href="#">Styled Link.</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-primary p-2">
+    <div class="row">
+      <div class="col-md-3">
+        <p class="m-0"><code>.bg-primary:</code></p>
+      </div>
+      <div class="col-md-9">
+        <p>Nullam id dolor id nibh ultricies vehicula ut id elit.</p>
+        <p class="m-0">
+          <a href="#">Unstyled Link.</a>
+          <a class="bg-primary-link" href="#">Styled Link.</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-secondary p-2">
+    <div class="row">
+      <div class="col-md-3">
+        <p class="m-0"><code>.bg-secondary:</code></p>
+      </div>
+      <div class="col-md-9">
+        <p>Nullam id dolor id nibh ultricies vehicula ut id elit.</p>
+        <p class="m-0">
+          <a href="#">Unstyled Link.</a> <em>Custom styled links for .bg-secondary don't exist</em>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-secondary p-2">
+    <div class="row">
+      <div class="col-md-3">
+        <p class="m-0"><code>.bg-complementary:</code></p>
+      </div>
+      <div class="col-md-9">
+        <p>Nullam id dolor id nibh ultricies vehicula ut id elit.</p>
+        <p class="m-0">
+          <a href="#">Unstyled Link.</a>
+          <a class="bg-secondary-link" href="#">Styled Link</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-success p-2">
+    <div class="row">
+      <div class="col-md-3">
+        <p class="m-0"><code>.bg-success:</code></p>
+      </div>
+      <div class="col-md-9">
+        <p>Nullam id dolor id nibh ultricies vehicula ut id elit.</p>
+        <p class="m-0">
+          <a href="#">Unstyled Link.</a>
+          <a class="bg-success-link" href="#">Styled Link</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-info p-2">
+    <div class="row">
+      <div class="col-md-3">
+        <p class="m-0"><code>.bg-info:</code></p>
+      </div>
+      <div class="col-md-9">
+        <p>Nullam id dolor id nibh ultricies vehicula ut id elit.</p>
+        <p class="m-0">
+          <a href="#">Unstyled Link.</a>
+          <a class="bg-info-link" href="#">Styled Link</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-warning p-2">
+    <div class="row">
+      <div class="col-md-3">
+        <p class="m-0"><code>.bg-warning:</code></p>
+      </div>
+      <div class="col-md-9">
+        <p>Nullam id dolor id nibh ultricies vehicula ut id elit.</p>
+        <p class="m-0">
+          <a href="#">Unstyled Link.</a>
+          <a class="bg-warning-link" href="#">Styled Link</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-danger p-2">
+    <div class="row">
+      <div class="col-md-3">
+        <p class="m-0"><code>.bg-danger:</code></p>
+      </div>
+      <div class="col-md-9">
+        <p>Nullam id dolor id nibh ultricies vehicula ut id elit.</p>
+        <p class="m-0">
+          <a href="#">Unstyled Link.</a>
+          <a class="bg-danger-link" href="#">Styled Link</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-secondary p-2">
+    <div class="row">
+      <div class="col-md-3">
+        <p class="m-0"><code>.bg-inverse:</code></p>
+      </div>
+      <div class="col-md-9">
+        <p>Nullam id dolor id nibh ultricies vehicula ut id elit.</p>
+        <p class="m-0">
+          <a href="#">Unstyled Link.</a>
+          <a class="bg-secondary-link" href="#">Styled Link</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+
+  <h3 class="mt-4 mb-3">Extended Brand Background Colors</h3>
+
+  <div class="bg-primary-darkest p-2">
+    <div class="row">
+      <div class="col-md-3">
+        <p class="m-0"><code>.bg-primary-darkest:</code></p>
+      </div>
+      <div class="col-md-9">
+        <p>Nullam id dolor id nibh ultricies vehicula ut id elit.</p>
+        <p class="m-0">
+          <a href="#">Unstyled Link.</a>
+          <a class="bg-primary-darkest-link" href="#">Styled Link</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-primary-darker p-2">
+    <div class="row">
+      <div class="col-md-3">
+        <p class="m-0"><code>.bg-primary-darker:</code></p>
+      </div>
+      <div class="col-md-9">
+        <p>Nullam id dolor id nibh ultricies vehicula ut id elit.</p>
+        <p class="m-0">
+          <a href="#">Unstyled Link.</a>
+          <a class="bg-primary-darker-link" href="#">Styled Link</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-primary-lighter p-2">
+    <div class="row">
+      <div class="col-md-3">
+        <p class="m-0"><code>.bg-primary-lighter:</code></p>
+      </div>
+      <div class="col-md-9">
+        <p>Nullam id dolor id nibh ultricies vehicula ut id elit.</p>
+        <p class="m-0">
+          <a href="#">Unstyled Link.</a>
+          <a class="bg-primary-lighter-link" href="#">Styled Link</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-primary-lightest p-2 mb-2">
+    <div class="row">
+      <div class="col-md-3">
+        <p class="m-0"><code>.bg-primary-lightest:</code></p>
+      </div>
+      <div class="col-md-9">
+        <p>Nullam id dolor id nibh ultricies vehicula ut id elit.</p>
+        <p class="m-0">
+          <a href="#">Unstyled Link.</a>
+          <a class="bg-primary-lightest-link" href="#">Styled Link</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-primary-darkest p-2">
+    <div class="row">
+      <div class="col-md-3">
+        <p class="m-0"><code>.bg-metallic-darkest:</code></p>
+      </div>
+      <div class="col-md-9">
+        <p>Nullam id dolor id nibh ultricies vehicula ut id elit.</p>
+        <p class="m-0">
+          <a href="#">Unstyled Link.</a>
+          <a class="bg-primary-darkest-link" href="#">Styled Link</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-primary-darker p-2">
+    <div class="row">
+      <div class="col-md-3">
+        <p class="m-0"><code>.bg-metallic-darker:</code></p>
+      </div>
+      <div class="col-md-9">
+        <p>Nullam id dolor id nibh ultricies vehicula ut id elit.</p>
+        <p class="m-0">
+          <a href="#">Unstyled Link.</a>
+          <a class="bg-primary-darker-link" href="#">Styled Link</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-primary p-2">
+    <div class="row">
+      <div class="col-md-3">
+        <p class="m-0"><code>.bg-metallic:</code></p>
+      </div>
+      <div class="col-md-9">
+        <p>Nullam id dolor id nibh ultricies vehicula ut id elit.</p>
+        <p class="m-0">
+          <a href="#">Unstyled Link.</a>
+          <a class="bg-primary-link" href="#">Styled Link</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-primary-lighter p-2">
+    <div class="row">
+      <div class="col-md-3">
+        <p class="m-0"><code>.bg-metallic-lighter:</code></p>
+      </div>
+      <div class="col-md-9">
+        <p>Nullam id dolor id nibh ultricies vehicula ut id elit.</p>
+        <p class="m-0">
+          <a href="#">Unstyled Link.</a>
+          <a class="bg-primary-lighter-link" href="#">Styled Link</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-primary-lightest p-2">
+    <div class="row">
+      <div class="col-md-3">
+        <p class="m-0"><code>.bg-metallic-lightest:</code></p>
+      </div>
+      <div class="col-md-9">
+        <p>Nullam id dolor id nibh ultricies vehicula ut id elit.</p>
+        <p class="m-0">
+          <a href="#">Unstyled Link.</a>
+          <a class="bg-primary-lightest-link" href="#">Styled Link</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+
+  <h3 class="mt-4 mb-3">Extra Background Colors (Built in to Bootstrap)</h3>
+
+  <div class="bg-light p-2">
+    <p class="m-0"><code>.bg-faded:</code> Cras mattis consectetur purus sit amet fermentum.</p>
+  </div>
+
+  <p class="mt-1">Note: like .bg-secondary, .bg-faded does not have its own .bg-faded-link class.</p>
+
+
+  <h3 class="mt-4 mb-3">Transparent variants</h3>
+  <p>Note: <code>.bg-faded</code> does not have transparent variants.</p>
+
+  <div class="bg-secondary p-4">
+    <div class="bg-primary p-2 mb-3">
+      <div class="row">
+        <div class="col-md-3">
+          <p class="m-0"><code>.bg-primary:</code></p>
+        </div>
+        <div class="col-md-9">
+          <p>Nullam id dolor id nibh ultricies vehicula ut id elit.</p>
+          <p class="m-0">
+            <a href="#">Unstyled Link.</a>
+            <a class="bg-primary-link" href="#">Styled Link.</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-primary-t-1 p-2 mb-3">
+      <div class="row">
+        <div class="col-md-3">
+          <p class="m-0"><code>.bg-primary-t-1:</code></p>
+        </div>
+        <div class="col-md-9">
+          <p>Nullam id dolor id nibh ultricies vehicula ut id elit.</p>
+          <p class="m-0">
+            <a href="#">Unstyled Link.</a>
+            <a class="bg-primary-link" href="#">Styled Link.</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-primary-t-2 p-2 mb-3">
+      <div class="row">
+        <div class="col-md-3">
+          <p class="m-0"><code>.bg-primary-t-2:</code></p>
+        </div>
+        <div class="col-md-9">
+          <p>Nullam id dolor id nibh ultricies vehicula ut id elit.</p>
+          <p class="m-0">
+            <a href="#">Unstyled Link.</a>
+            <a class="bg-primary-link" href="#">Styled Link.</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-primary-t-3 p-2">
+      <div class="row">
+        <div class="col-md-3">
+          <p class="m-0"><code>.bg-primary-t-3:</code></p>
+        </div>
+        <div class="col-md-9">
+          <p>Nullam id dolor id nibh ultricies vehicula ut id elit.</p>
+          <p class="m-0">
+            <a href="#">Unstyled Link.</a>
+            <a class="bg-primary-link" href="#">Styled Link.</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <hr class="mt-5 mb-5">
+
+
+  <!--
+  ================================================
+  FLEXBOX
+  ================================================
+  -->
+
+  <h2 class="mb-3">Flexbox</h2>
+  <p>
+    Note: responsive variations for each flexbox utility class are not included here.  See the <a href="https://v4-alpha.getbootstrap.com/utilities/flexbox/">Bootstrap docs</a> for available responsive options.
+  </p>
+
+
+  <h3 class="mt-4 mb-3">Enable Flex Behaviors</h3>
+
+  <div class="d-flex p-2 bg-default mb-2">I'm a flexbox container!</div>
+
+  <div class="d-inline-flex p-2 bg-default mb-4">I'm an inline flexbox container!</div>
+
+
+  <h3 class="mb-3">Direction</h3>
+
+  <div class="d-flex flex-row mb-2 p-2 bg-secondary">
+    <div class="p-2 bg-default">Flex item 1</div>
+    <div class="p-2 bg-default">Flex item 2</div>
+    <div class="p-2 bg-default">Flex item 3</div>
+  </div>
+  <div class="d-flex flex-row-reverse mb-4 p-2 bg-secondary">
+    <div class="p-2 bg-default">Flex item 1</div>
+    <div class="p-2 bg-default">Flex item 2</div>
+    <div class="p-2 bg-default">Flex item 3</div>
+  </div>
+
+  <div class="d-flex flex-column mb-2 p-2 bg-secondary">
+    <div class="p-2 bg-default mb-2">Flex item 1</div>
+    <div class="p-2 bg-default mb-2">Flex item 2</div>
+    <div class="p-2 bg-default">Flex item 3</div>
+  </div>
+  <div class="d-flex flex-column-reverse p-2 bg-secondary">
+    <div class="p-2 bg-default">Flex item 1</div>
+    <div class="p-2 bg-default mb-2">Flex item 2</div>
+    <div class="p-2 bg-default mb-2">Flex item 3</div>
+  </div>
+
+
+  <h3 class="mt-4 mb-3">Justify Content</h3>
+
+  <div class="d-flex justify-content-start p-2 bg-secondary mb-2">
+    <div class="p-2 bg-default">Flex item 1</div>
+    <div class="p-2 bg-default">Flex item 2</div>
+    <div class="p-2 bg-default">Flex item 3</div>
+  </div>
+  <div class="d-flex justify-content-end p-2 bg-secondary mb-2">
+    <div class="p-2 bg-default">Flex item 1</div>
+    <div class="p-2 bg-default">Flex item 2</div>
+    <div class="p-2 bg-default">Flex item 3</div>
+  </div>
+  <div class="d-flex justify-content-center p-2 bg-secondary mb-2">
+    <div class="p-2 bg-default">Flex item 1</div>
+    <div class="p-2 bg-default">Flex item 2</div>
+    <div class="p-2 bg-default">Flex item 3</div>
+  </div>
+  <div class="d-flex justify-content-between p-2 bg-secondary mb-2">
+    <div class="p-2 bg-default">Flex item 1</div>
+    <div class="p-2 bg-default">Flex item 2</div>
+    <div class="p-2 bg-default">Flex item 3</div>
+  </div>
+  <div class="d-flex justify-content-around p-2 bg-secondary mb-2">
+    <div class="p-2 bg-default">Flex item 1</div>
+    <div class="p-2 bg-default">Flex item 2</div>
+    <div class="p-2 bg-default">Flex item 3</div>
+  </div>
+
+
+  <h3 class="mt-4 mb-3">Align Items</h3>
+
+  <div class="d-flex align-items-start p-2 bg-secondary mb-2" style="height: 100px;">
+    <div class="p-2 bg-default">Flex item 1</div>
+    <div class="p-2 bg-default">Flex item 2</div>
+    <div class="p-2 bg-default">Flex item 3</div>
+  </div>
+  <div class="d-flex align-items-end p-2 bg-secondary mb-2" style="height: 100px;">
+    <div class="p-2 bg-default">Flex item 1</div>
+    <div class="p-2 bg-default">Flex item 2</div>
+    <div class="p-2 bg-default">Flex item 3</div>
+  </div>
+  <div class="d-flex align-items-center p-2 bg-secondary mb-2" style="height: 100px;">
+    <div class="p-2 bg-default">Flex item 1</div>
+    <div class="p-2 bg-default">Flex item 2</div>
+    <div class="p-2 bg-default">Flex item 3</div>
+  </div>
+  <div class="d-flex align-items-baseline p-2 bg-secondary mb-2" style="height: 100px;">
+    <div class="p-2 bg-default">Flex item 1</div>
+    <div class="p-2 bg-default">Flex item 2</div>
+    <div class="p-2 bg-default">Flex item 3</div>
+  </div>
+  <div class="d-flex align-items-stretch p-2 bg-secondary mb-2" style="height: 100px;">
+    <div class="p-2 bg-default">Flex item 1</div>
+    <div class="p-2 bg-default">Flex item 2</div>
+    <div class="p-2 bg-default">Flex item 3</div>
+  </div>
+
+
+  <h3 class="mt-4 mb-3">Align Self</h3>
+
+  <div class="d-flex p-2 bg-secondary mb-2" style="height: 100px;">
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default align-self-start">Aligned flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+  </div>
+
+  <div class="d-flex p-2 bg-secondary mb-2" style="height: 100px;">
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default align-self-end">Aligned flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+  </div>
+
+  <div class="d-flex p-2 bg-secondary mb-2" style="height: 100px;">
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default align-self-center">Aligned flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+  </div>
+
+  <div class="d-flex p-2 bg-secondary mb-2" style="height: 100px;">
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default align-self-baseline">Aligned flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+  </div>
+
+  <div class="d-flex p-2 bg-secondary mb-2" style="height: 100px;">
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default align-self-stretch">Aligned flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+  </div>
+
+
+  <h3 class="mt-4 mb-3">Auto Margins</h3>
+
+  <h4 class="mb-3">With Justify-Content</h4>
+
+  <div class="d-flex justify-content-end p-2 bg-secondary mb-2">
+    <div class="me-auto p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+  </div>
+
+  <div class="d-flex justify-content-start p-2 bg-secondary">
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="ms-auto p-2 bg-default">Flex item</div>
+  </div>
+
+  <h4 class="mt-4 mb-3">With Align-Items</h4>
+
+  <div class="d-flex align-items-start flex-column p-2 bg-secondary mb-2" style="height: 200px;">
+    <div class="mb-auto p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+  </div>
+
+  <div class="d-flex align-items-end flex-column p-2 bg-secondary" style="height: 200px;">
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="mt-auto p-2 bg-default">Flex item</div>
+  </div>
+
+
+  <h3 class="mt-4 mb-3">Wrap</h3>
+
+  <div class="d-flex flex-nowrap p-2 bg-secondary mb-2">
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+  </div>
+
+  <div class="d-flex flex-wrap p-2 bg-secondary mb-2">
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+  </div>
+
+  <div class="d-flex flex-wrap-reverse p-2 bg-secondary mb-2">
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+  </div>
+
+
+  <h3 class="mt-4 mb-3">Order</h3>
+
+  <div class="d-flex flex-nowrap p-2 bg-secondary mb-2">
+    <div class="order-last p-2 bg-default">First flex item</div>
+    <div class="p-2 bg-default">Second flex item</div>
+    <div class="order-first p-2 bg-default">Third flex item</div>
+  </div>
+
+
+  <h3 class="mt-4 mb-3">Align Content</h3>
+
+  <div class="d-flex flex-wrap align-content-start p-2 bg-secondary mb-2" style="height: 200px;">
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+  </div>
+
+  <div class="d-flex flex-wrap align-content-end p-2 bg-secondary mb-2" style="height: 200px;">
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+  </div>
+
+  <div class="d-flex flex-wrap align-content-center p-2 bg-secondary mb-2" style="height: 200px;">
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+  </div>
+
+  <div class="d-flex flex-wrap align-content-between p-2 bg-secondary mb-2" style="height: 200px;">
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+  </div>
+
+  <div class="d-flex flex-wrap align-content-around p-2 bg-secondary mb-2" style="height: 200px;">
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+  </div>
+
+  <div class="d-flex flex-wrap align-content-stretch p-2 bg-secondary mb-2" style="height: 200px;">
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+    <div class="p-2 bg-default">Flex item</div>
+  </div>
+
+
+  <hr class="mt-5 mb-5">
+
+
+  <!--
+  ================================================
+  DISPLAY PROPERTY
+  ================================================
+  -->
+
+  <h2 class="mb-3">Display Property</h2>
+
+  <div class="d-inline bg-success">Inline</div>
+  <div class="d-inline bg-success">Inline</div>
+
+  <span class="d-block bg-primary my-3">Block</span>
+
+  <div class="d-inline-block bg-warning">
+    <h3>inline-block</h3>
+    Boot that strap!
+  </div>
+  <div class="d-inline-block bg-warning">
+    <h3>inline-block</h3>
+    Strap that boot!
+  </div>
+
+
+  <hr class="mt-5 mb-5">
+
+
+  <!--
+  ================================================
+  IMAGE REPLACEMENT
+  ================================================
+  -->
+
+  <h2 class="mb-3">Image Replacement (hide text)</h2>
+
+  <p>(View source--heading below this paragraph should be hidden.)</p>
+
+  <h1 class="visually-hidden">Custom heading</h1>
+
+
+  <hr class="mt-5 mb-5">
+
+
+  <!--
+  ================================================
+  INVISIBLE CONTENT
+  ================================================
+  -->
+
+  <h2 class="mb-3">Invisible Content</h2>
+
+  <div class="bg-light">
+    <p>(Inspect element below--it should consume space but not be visible.)</p>
+    <div class="invisible bg-secondary p-4">...</div>
+  </div>
+
+
+  <hr class="mt-5 mb-5">
+
+
+  <!--
+  ================================================
+  MEDIA BACKGROUNDS
+  ================================================
+  -->
+
+  <h2 class="mb-3">Media Backgrounds</h2>
+
+  <h3 class="mt-4 mb-3"><a href="../media-backgrounds/">View Examples</a></h3>
+
+
+  <hr class="mt-5 mb-5">
+
+
+  <!--
+  ================================================
+  POSITION
+  ================================================
+  -->
+
+  <h2 class="mb-3">Position</h2>
+
+  <h3 class="mt-4 mb-3">Static</h3>
+
+  <div class="position-static bg-default">Static</div>
+
+  <h3 class="mt-4 mb-3">Relative</h3>
+
+  <div class="position-relative bg-default">Relative</div>
+
+  <h3 class="mt-4 mb-3">Absolute</h3>
+
+  <div class="position-relative bg-default mb-3" style="height: 8rem;">
+    <div class="position-absolute-top bg-secondary-t-3">Absolute Top</div>
+  </div>
+
+  <div class="position-relative bg-default mb-3" style="height: 8rem;">
+    <div class="position-absolute-bottom bg-secondary-t-3">Absolute Bottom</div>
+  </div>
+
+  <h3 class="mt-4 mb-3">Responsive Examples</h3>
+
+  <div class="position-relative bg-default p-3 mb-3" style="height: 8rem;">
+    <div class="bg-secondary-t-3 position-static position-md-relative position-lg-absolute-top position-xl-absolute-bottom">
+      <span class="d-md-none">-xs-sm: <code>position-static</code></span>
+      <span class="d-none d-md-block d-lg-none">-md: <code>position-md-relative</code></span>
+      <span class="d-none d-lg-block d-xl-none">-lg: <code>position-lg-absolute-top</code></span>
+      <span class="d-none d-xl-block">-xl: <code>position-xl-absolute-bottom</code></span>
+    </div>
+    <div class="bg-secondary-t-3 position-absolute-top position-md-static position-lg-absolute-bottom position-xl-relative">
+      <span class="d-md-none">-xs-sm: <code>position-absolute-top</code></span>
+      <span class="d-none d-md-block d-lg-none">-md: <code>position-md-static</code></span>
+      <span class="d-none d-lg-block d-xl-none">-lg: <code>position-lg-absolute-bottom</code></span>
+      <span class="d-none d-xl-block">-xl: <code>position-xl-relative</code></span>
+    </div>
+  </div>
+
+  <h3 class="mt-4 mb-3"><a href="./../navbar-fixed-top/">Fixed Top</a></h3>
+
+  <h3 class="mt-4 mb-3"><a href="./../navbar-fixed-bottom/">Fixed Bottom</a></h3>
+
+  <h3 class="mt-4 mb-3"><a href="./../navbar-sticky-top/">Sticky Top</a></h3>
+
+
+  <hr class="mt-5 mb-5">
+
+
+  <!--
+  ================================================
+  RESPONSIVE HELPERS
+  ================================================
+  -->
+
+  <h2 class="mb-3">Responsive Helpers</h2>
+
+  <h3 class="mb-3">Responsive Embeds</h3>
+
+  <div class="row">
+    <div class="col-md-3">
+      <!-- 21:9 aspect ratio -->
+      <div class="ratio ratio-21x9">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/Q6fPluFl_Ts?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <!-- 16:9 aspect ratio -->
+      <div class="ratio ratio-16x9">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/Q6fPluFl_Ts?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <!-- 4:3 aspect ratio -->
+      <div class="ratio ratio-4x3">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/Q6fPluFl_Ts?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <!-- 1:1 aspect ratio -->
+      <div class="ratio ratio-1x1">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/Q6fPluFl_Ts?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="mb-3">Responsive Floats</h3>
+
+  <div class="float-start">Float left on all viewport sizes</div><br>
+  <div class="float-end">Float right on all viewport sizes</div><br>
+  <div class="float-none">Don't float on all viewport sizes</div><br>
+
+  <div class="float-sm-start">Float left on viewports sized SM (small) or wider</div><br>
+  <div class="float-md-start">Float left on viewports sized MD (medium) or wider</div><br>
+  <div class="float-lg-start">Float left on viewports sized LG (large) or wider</div><br>
+  <div class="float-xl-start">Float left on viewports sized XL (extra-large) or wider</div><br>
+
+
+  <hr class="mt-5 mb-5">
+
+
+  <!--
+  ================================================
+  SCREENREADERS
+  ================================================
+  -->
+
+  <h2 class="mb-3">Screenreaders</h2>
+
+  <p>(Try tabbing to the links below to test)</p>
+
+  <a class="visually-hidden" href="#">I'm only visible to screenreaders.</a>
+
+  <a class="visually-hidden visually-hidden-focusable" href="#">I'm visible to screenreaders but am also visible when focused.</a>
+
+
+  <hr class="mt-5 mb-5">
+
+
+  <!--
+  ================================================
+  SIZING
+  ================================================
+  -->
+
+  <h2 class="mb-3">Sizing</h2>
+
+  <div class="mb-3">
+    <div class="w-25 p-3 mb-2 bg-default">Width 25%</div>
+    <div class="w-50 p-3 mb-2 bg-default">Width 50%</div>
+    <div class="w-75 p-3 mb-2 bg-default">Width 75%</div>
+    <div class="w-100 p-3 mb-2 bg-default">Width 100%</div>
+    <div class="w-auto p-3 mb-2 bg-default">Width auto</div>
+  </div>
+
+  <div class="bg-default p-3 mb-3 w-100 w-sm-75 w-md-50 w-lg-25 w-xl-auto">
+    <div class="d-sm-none">-xs: Width 100%</div>
+    <div class="d-none d-sm-block d-md-none">-sm: Width 75%</div>
+    <div class="d-none d-md-block d-lg-none">-md: Width 50%</div>
+    <div class="d-none d-lg-block d-xl-none">-lg: Width 25%</div>
+    <div class="d-none d-xl-block">-xl: Width auto</div>
+  </div>
+
+  <div class="bg-light mb-3" style="height: 125px;">
+    <div class="h-25 d-inline-block align-top bg-default" style="width: 18%;">Height 25%</div>
+    <div class="h-50 d-inline-block align-top bg-default" style="width: 18%;">Height 50%</div>
+    <div class="h-75 d-inline-block align-top bg-default" style="width: 18%;">Height 75%</div>
+    <div class="h-100 d-inline-block align-top bg-default" style="width: 18%;">Height 100%</div>
+    <div class="h-auto d-inline-block align-top bg-default" style="width: 18%;">Height auto</div>
+  </div>
+
+  <div class="bg-light mb-3" style="height: 125px;">
+    <div class="bg-default h-100 h-sm-75 h-md-50 h-lg-25 h-xl-auto" style="width: 200px;">
+      <div class="d-sm-none">-xs: Height 100%</div>
+      <div class="d-none d-sm-block d-md-none">-sm: Height 75%</div>
+      <div class="d-none d-md-block d-lg-none">-md: Height 50%</div>
+      <div class="d-none d-lg-block d-xl-none">-lg: Height 25%</div>
+      <div class="d-none d-xl-block">-xl: Height auto</div>
+    </div>
+  </div>
+
+  <div class="bg-light p-3 mb-3">
+    <img class="mw-100" src="//via.placeholder.com/1150x100?text=Max-width:+100%" alt="Max-width 100%">
+    <img class="mw-none" src="//via.placeholder.com/1150x100?text=Max-width:+none" alt="Max-width none">
+  </div>
+
+  <div class="bg-light p-3 mb-3">
+    <img class="mw-none mw-sm-100 mw-md-none mw-lg-100 mw-xl-none" src="//placehold.it/1150x100/" alt="Max-width responsive variants test">
+  </div>
+
+  <div class="bg-light mb-3" style="height: 100px;">
+    <div class="mh-100 d-inline-block bg-default me-2" style="width: 100px; height: 130px;">Max-height 100%</div>
+    <div class="mh-none d-inline-block bg-default me-2" style="width: 100px; height: 130px;">Max-height none</div>
+  </div>
+
+  <div class="bg-light mb-3" style="height: 100px;">
+    <div class="bg-default mh-100 mh-sm-none mh-md-100 mh-lg-none mh-xl-100" style="width: 200px; height: 130px;">
+      <div class="d-sm-none">-xs: Max-height 100%</div>
+      <div class="d-none d-sm-block d-md-none">-sm: Max-height none</div>
+      <div class="d-none d-md-block d-lg-none">-md: Max-height 100%</div>
+      <div class="d-none d-lg-block d-xl-none">-lg: Max-height none</div>
+      <div class="d-none d-xl-block">-xl: Max-height 100%</div>
+    </div>
+  </div>
+
+
+  <hr class="mt-5 mb-5">
+
+
+  <!--
+  ================================================
+  SPACING
+  ================================================
+  -->
+
+  <h2 class="mb-3">Spacing</h2>
+
+  <p>(See Bootstrap docs for full explanation of margin/padding spacer classes)</p>
+
+  <div class="bg-default text-center mx-auto" style="width: 200px;">
+    Centered element
+  </div>
+
+
+  <hr class="mt-5 mb-5">
+
+
+  <!--
+  ================================================
+  STRETCHED LINKS
+  ================================================
+  -->
+
+  <h2 class="mb-3">Stretched Links</h2>
+
+  <div class="bg-default p-5 text-center position-relative">
+    <a class="stretched-link bg-default-link" href="#">Stretched Link</a>
+  </div>
+
+  <div class="card mt-4" style="width: 18rem;">
+    <img src="//via.placeholder.com/250x150/" class="card-img-top" alt="">
+    <div class="card-body">
+      <strong class="card-title">Card with stretched link</strong>
+      <p class="card-text">
+        Some quick example text to build on the card title and make up the bulk of the card's content.
+      </p>
+      <a href="#" class="btn btn-primary stretched-link">Go somewhere</a>
+    </div>
+  </div>
+
+  <div class="row mt-4 position-relative">
+    <div class="col-3">
+      <img src="//via.placeholder.com/250x150/" class="img-fluid" alt="">
+    </div>
+    <div class="col-9 position-static">
+      <strong class="d-block mb-3">
+        <a href="#" class="stretched-link">Columns with stretched link</a>
+      </strong>
+      <p>
+        Note that columns have relative positioning by default, so we must override their position to <code>static</code> manually for an inner stretched link to work as intended.
+      </p>
+    </div>
+  </div>
+
+
+  <hr class="mt-5 mb-5">
+
+
+  <!--
+  ================================================
+  TYPOGRAPHY
+  ================================================
+  -->
+
+  <h2 class="mb-3">Typography</h2>
+
+  <h3 class="mt-4 mb-3">Justified Text</h3>
+
+  <p>Ambitioni dedisse scripsisse iudicaretur. Cras mattis iudicium purus sit amet fermentum. Donec sed odio operae, eu vulputate felis rhoncus. Praeterea iter est quasdam res quas ex communi. At nos hinc posthac, sitientis piros Afros. Petierunt uti sibi concilium totius Galliae in diem certam indicere. Cras mattis iudicium purus sit amet fermentum.</p>
+
+  <h3 class="mt-4 mb-3">No-wrap Text</h3>
+
+  <div class="row">
+    <div class="col-md-3">
+      <div class="card mb-3">
+        <div class="card-body text-nowrap">
+          Curabitur blandit tempus ardua ridiculus sed magna.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="mt-4 mb-3">Text Alignment</h3>
+
+  <p class="text-start">Left aligned text on all viewport sizes.</p>
+  <p class="text-center">Center aligned text on all viewport sizes.</p>
+  <p class="text-end">Right aligned text on all viewport sizes.</p>
+
+  <br>
+
+  <p class="text-sm-start">Left aligned text on viewports sized SM (small) or wider.</p>
+  <p class="text-md-start">Left aligned text on viewports sized MD (medium) or wider.</p>
+  <p class="text-lg-start">Left aligned text on viewports sized LG (large) or wider.</p>
+  <p class="text-xl-start">Left aligned text on viewports sized XL (extra-large) or wider.</p>
+
+  <h3 class="mt-4 mb-3">Text Transform</h3>
+
+  <p class="text-lowercase">Lowercased text.</p>
+  <p class="text-uppercase">Uppercased text.</p>
+  <p class="text-capitalize">CapiTaliZed text.</p>
+  <p class="text-uppercase"><span class="text-transform-none">Reset transform text.</span></p>
+
+  <h3 class="mt-4 mb-3">Font Weight/Style</h3>
+
+  <p class="fw-light">Light weight text (only supported by default/sans-serif font, when the relevant font weight is loaded).</p>
+  <p class="fw-bold">Bold text.</p>
+  <p class="fw-black">Black weight text (only supported by default/sans-serif font, when the relevant font weight is loaded).</p>
+  <p class="fw-normal">Normal weight text.</p>
+  <p class="fst-italic">Italic text.</p>
+
+  <h3 class="mt-4 mb-3">Font Family</h3>
+
+  <p class="font-sans-serif"><strong>Sans serif:</strong> Ambitioni dedisse scripsisse iudicaretur. Cras mattis iudicium purus sit amet fermentum.</p>
+  <p><strong>Serif:</strong> Ambitioni dedisse scripsisse iudicaretur. Cras mattis iudicium purus sit amet fermentum.</p>
+  <p><strong>Slab serif:</strong> Ambitioni dedisse scripsisse iudicaretur. Cras mattis iudicium purus sit amet fermentum.</p>
+  <p class="font-condensed"><strong>Condensed:</strong> Ambitioni dedisse scripsisse iudicaretur. Cras mattis iudicium purus sit amet fermentum.</p>
+
+  <h3 class="mt-4 mb-3">Font size</h3>
+
+  <p class="font-size-sm">Small font size</p>
+  <p class="font-size-base">Base font size</p>
+  <p class="font-size-lg">Large font size</p>
+
+  <h3 class="mt-4 mb-3">Letter Spacing</h3>
+
+  <p class="text-uppercase letter-spacing-0">Ambitioni dedisse scripsisse iudicaretur</p>
+  <p class="text-uppercase letter-spacing-1">Ambitioni dedisse scripsisse iudicaretur</p>
+  <p class="text-uppercase letter-spacing-2">Ambitioni dedisse scripsisse iudicaretur</p>
+  <p class="text-uppercase letter-spacing-3">Ambitioni dedisse scripsisse iudicaretur</p>
+  <p class="text-uppercase letter-spacing-4">Ambitioni dedisse scripsisse iudicaretur</p>
+  <p class="text-uppercase letter-spacing-5">Ambitioni dedisse scripsisse iudicaretur</p>
+
+  <h3 class="mt-4 mb-3">Line Height</h3>
+
+  <p class="line-height-0">
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi porta ipsum vitae urna euismod commodo. Phasellus sed
+    nisl nec purus molestie volutpat ac eu ipsum. Pellentesque fringilla, dolor sodales cursus pulvinar, dolor leo imperdiet
+    odio, eget vehicula nulla nisl quis velit. In a tortor nunc. Cras tincidunt felis ut eros aliquam, sit amet ultricies
+    lorem posuere. Proin fringilla velit dui, eu laoreet lorem efficitur a. Nulla ullamcorper mi sed tellus scelerisque
+    cursus.
+  </p>
+  <p class="line-height-1">
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi porta ipsum vitae urna euismod commodo. Phasellus sed
+    nisl nec purus molestie volutpat ac eu ipsum. Pellentesque fringilla, dolor sodales cursus pulvinar, dolor leo imperdiet
+    odio, eget vehicula nulla nisl quis velit. In a tortor nunc. Cras tincidunt felis ut eros aliquam, sit amet ultricies
+    lorem posuere. Proin fringilla velit dui, eu laoreet lorem efficitur a. Nulla ullamcorper mi sed tellus scelerisque
+    cursus.
+  </p>
+  <p class="line-height-2">
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi porta ipsum vitae urna euismod commodo. Phasellus sed
+    nisl nec purus molestie volutpat ac eu ipsum. Pellentesque fringilla, dolor sodales cursus pulvinar, dolor leo imperdiet
+    odio, eget vehicula nulla nisl quis velit. In a tortor nunc. Cras tincidunt felis ut eros aliquam, sit amet ultricies
+    lorem posuere. Proin fringilla velit dui, eu laoreet lorem efficitur a. Nulla ullamcorper mi sed tellus scelerisque
+    cursus.
+  </p>
+  <p class="line-height-3">
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi porta ipsum vitae urna euismod commodo. Phasellus sed
+    nisl nec purus molestie volutpat ac eu ipsum. Pellentesque fringilla, dolor sodales cursus pulvinar, dolor leo imperdiet
+    odio, eget vehicula nulla nisl quis velit. In a tortor nunc. Cras tincidunt felis ut eros aliquam, sit amet ultricies
+    lorem posuere. Proin fringilla velit dui, eu laoreet lorem efficitur a. Nulla ullamcorper mi sed tellus scelerisque
+    cursus.
+  </p>
+  <p class="line-height-4">
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi porta ipsum vitae urna euismod commodo. Phasellus sed
+    nisl nec purus molestie volutpat ac eu ipsum. Pellentesque fringilla, dolor sodales cursus pulvinar, dolor leo imperdiet
+    odio, eget vehicula nulla nisl quis velit. In a tortor nunc. Cras tincidunt felis ut eros aliquam, sit amet ultricies
+    lorem posuere. Proin fringilla velit dui, eu laoreet lorem efficitur a. Nulla ullamcorper mi sed tellus scelerisque
+    cursus.
+  </p>
+  <p class="line-height-5">
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi porta ipsum vitae urna euismod commodo. Phasellus sed
+    nisl nec purus molestie volutpat ac eu ipsum. Pellentesque fringilla, dolor sodales cursus pulvinar, dolor leo imperdiet
+    odio, eget vehicula nulla nisl quis velit. In a tortor nunc. Cras tincidunt felis ut eros aliquam, sit amet ultricies
+    lorem posuere. Proin fringilla velit dui, eu laoreet lorem efficitur a. Nulla ullamcorper mi sed tellus scelerisque
+    cursus.
+  </p>
+  <p class="line-height-6">
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi porta ipsum vitae urna euismod commodo. Phasellus sed
+    nisl nec purus molestie volutpat ac eu ipsum. Pellentesque fringilla, dolor sodales cursus pulvinar, dolor leo imperdiet
+    odio, eget vehicula nulla nisl quis velit. In a tortor nunc. Cras tincidunt felis ut eros aliquam, sit amet ultricies
+    lorem posuere. Proin fringilla velit dui, eu laoreet lorem efficitur a. Nulla ullamcorper mi sed tellus scelerisque
+    cursus.
+  </p>
+
+  <h2 class="line-height-6">
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi porta ipsum vitae urna euismod commodo. Phasellus sed
+    nisl nec purus molestie volutpat ac eu ipsum. Pellentesque fringilla, dolor sodales cursus pulvinar, dolor leo
+    imperdiet
+    odio, eget vehicula nulla nisl quis velit. In a tortor nunc. Cras tincidunt felis ut eros aliquam, sit amet ultricies
+    lorem posuere. Proin fringilla velit dui, eu laoreet lorem efficitur a. Nulla ullamcorper mi sed tellus scelerisque
+    cursus.
+  </h2>
+  <h2 class="h6 line-height-6">
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi porta ipsum vitae urna euismod commodo. Phasellus sed
+    nisl nec purus molestie volutpat ac eu ipsum. Pellentesque fringilla, dolor sodales cursus pulvinar, dolor leo
+    imperdiet
+    odio, eget vehicula nulla nisl quis velit. In a tortor nunc. Cras tincidunt felis ut eros aliquam, sit amet ultricies
+    lorem posuere. Proin fringilla velit dui, eu laoreet lorem efficitur a. Nulla ullamcorper mi sed tellus scelerisque
+    cursus.
+  </h2>
+  <p class="lead line-height-1">
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi porta ipsum vitae urna euismod commodo. Phasellus sed
+    nisl nec purus molestie volutpat ac eu ipsum. Pellentesque fringilla, dolor sodales cursus pulvinar, dolor leo
+    imperdiet
+    odio, eget vehicula nulla nisl quis velit. In a tortor nunc. Cras tincidunt felis ut eros aliquam, sit amet ultricies
+    lorem posuere. Proin fringilla velit dui, eu laoreet lorem efficitur a. Nulla ullamcorper mi sed tellus scelerisque
+    cursus.
+  </p>
+  <p class="small line-height-2">
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi porta ipsum vitae urna euismod commodo. Phasellus sed
+    nisl nec purus molestie volutpat ac eu ipsum. Pellentesque fringilla, dolor sodales cursus pulvinar, dolor leo
+    imperdiet
+    odio, eget vehicula nulla nisl quis velit. In a tortor nunc. Cras tincidunt felis ut eros aliquam, sit amet ultricies
+    lorem posuere. Proin fringilla velit dui, eu laoreet lorem efficitur a. Nulla ullamcorper mi sed tellus scelerisque
+    cursus.
+  </p>
+
+
+  <hr class="mt-5 mb-5">
+
+
+  <!--
+  ================================================
+  VERTICAL ALIGN
+  ================================================
+  -->
+
+  <h2 class="mb-3">Vertical Align</h2>
+
+  <span class="align-baseline">baseline</span>
+  <span class="align-top">top</span>
+  <span class="align-middle">middle</span>
+  <span class="align-bottom">bottom</span>
+  <span class="align-text-top">text-top</span>
+  <span class="align-text-bottom">text-bottom</span>
+
+  <br>
+
+  <table class="mt-4" style="height: 100px;">
+    <tbody>
+      <tr>
+        <td class="align-baseline">baseline</td>
+        <td class="align-top">top</td>
+        <td class="align-middle">middle</td>
+        <td class="align-bottom">bottom</td>
+        <td class="align-text-top">text-top</td>
+        <td class="align-text-bottom">text-bottom</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <hr class="mt-5 mb-5">
+
+
+  <!--
+  ================================================
+  STATE UTILITIES
+  ================================================
+  -->
+
+  <h2 class="mb-3">Filters</h2>
+
+  <div class="row">
+    <div class="col-sm">
+      <code class="mb-2">.filter-sepia</code>
+      <img src="https://unsplash.it/255/255" class="img-fluid filter-sepia">
+    </div>
+    <div class="col-sm">
+      <code class="mb-2">.filter-grayscale</code>
+      <img src="https://unsplash.it/255/255" class="img-fluid filter-grayscale">
+    </div>
+    <div class="col-sm">
+      <code class="mb-2">.filter-brightness</code>
+      <img src="https://unsplash.it/255/255" class="img-fluid filter-brightness">
+    </div>
+    <div class="col-sm">
+      <code class="mb-2">.filter-blur</code>
+      <img src="https://unsplash.it/255/255" class="img-fluid filter-blur">
+    </div>
+  </div>
+
+  <h3 class="mt-4 mb-3">State Filters</h3>
+  <div class="row">
+    <div class="col-sm">
+      <code class="mb-2">.hover-filter-sepia</code>
+      <img src="https://unsplash.it/255/255" class="img-fluid hover-filter-sepia"><br>
+      <code class="mb-2">.hover-filter-none .filter-sepia</code>
+      <img src="https://unsplash.it/255/255" class="img-fluid hover-filter-none filter-sepia">
+    </div>
+    <div class="col-sm">
+      <code class="mb-2">.hover-filter-grayscale</code>
+      <img src="https://unsplash.it/255/255" class="img-fluid hover-filter-grayscale"><br>
+      <code class="mb-2">.hover-filter-none .filter-grayscale</code>
+      <img src="https://unsplash.it/255/255" class="img-fluid hover-filter-none filter-grayscale">
+    </div>
+    <div class="col-sm">
+      <code class="mb-2">.hover-filter-brightness</code>
+      <img src="https://unsplash.it/255/255" class="img-fluid hover-filter-brightness"><br>
+      <code class="mb-2">.hover-filter-none .filter-brightness</code>
+      <img src="https://unsplash.it/255/255" class="img-fluid hover-filter-none filter-brightness">
+    </div>
+    <div class="col-sm">
+      <code class="mb-2">.hover-filter-blur</code>
+      <img src="https://unsplash.it/255/255" class="img-fluid hover-filter-blur"><br>
+      <code class="mb-2">.hover-filter-none .filter-blur</code>
+      <img src="https://unsplash.it/255/255" class="img-fluid hover-filter-none filter-blur">
+    </div>
+  </div>
+
+  <h3 class="mt-4 mb-3">Parent/Child State Filters</h3>
+  <div class="row">
+    <div class="col-sm">
+      <code class="mb-2">.hover-child-filter-sepia</code>
+      <div class="hover-parent bg-default mb-1 pt-5">
+        <img src="https://unsplash.it/255/255" class="img-fluid hover-child-filter-sepia">
+      </div>
+      <code class="mb-2">.hover-child-filter-none .filter-sepia</code>
+      <div class="hover-parent bg-default mb-1 pt-5">
+        <img src="https://unsplash.it/255/255" class="img-fluid hover-child-filter-none filter-sepia">
+      </div>
+    </div>
+    <div class="col-sm">
+      <code class="mb-2">.hover-child-filter-grayscale</code>
+      <div class="hover-parent bg-default mb-1 pt-5">
+        <img src="https://unsplash.it/255/255" class="img-fluid hover-child-filter-grayscale"><br>
+      </div>
+      <code class="mb-2">.hover-child-filter-none .filter-grayscale</code>
+      <div class="hover-parent bg-default mb-1 pt-5">
+        <img src="https://unsplash.it/255/255" class="img-fluid hover-child-filter-none filter-grayscale">
+      </div>
+    </div>
+    <div class="col-sm">
+      <code class="mb-2">.hover-child-filter-brightness</code>
+      <div class="hover-parent bg-default mb-1 pt-5">
+        <img src="https://unsplash.it/255/255" class="img-fluid hover-child-filter-brightness"><br>
+      </div>
+      <code class="mb-2">.hover-child-filter-none .filter-brightness</code>
+      <div class="hover-parent bg-default mb-1 pt-5">
+        <img src="https://unsplash.it/255/255" class="img-fluid hover-child-filter-none filter-brightness">
+      </div>
+    </div>
+    <div class="col-sm">
+      <code class="mb-2">.hover-child-filter-blur</code>
+      <div class="hover-parent bg-default mb-1 pt-5">
+        <img src="https://unsplash.it/255/255" class="img-fluid hover-child-filter-blur"><br>
+      </div>
+      <code class="mb-2">.hover-child-filter-none .filter-blur</code>
+      <div class="hover-parent bg-default mb-1 pt-5">
+        <img src="https://unsplash.it/255/255" class="img-fluid hover-child-filter-none filter-blur">
+      </div>
+    </div>
+  </div>
+
+
+  <hr class="mt-5 mb-5">
+
+
+  <!--
+  ================================================
+  STATE UTILITIES
+  ================================================
+  -->
+
+  <h2 class="mb-3">State Utilities</h2>
+
+  <a href="#" class="hover-show">Shown on hover</a><br>
+  <a href="#" class="hover-hide">Hidden on hover</a><br>
+  <a href="#" class="hover-show fade">Shown on hover (with fade)</a><br>
+  <a href="#" class="hover-hide fade">Hidden on hover (with fade)</a><br>
+  <a href="#" class="d-inline-block hover-scale-up">Zooms in on hover (scale+)</a><br>
+  <a href="#" class="d-inline-block hover-scale-down">Zooms out on hover (scale-)</a><br>
+  <a href="#" class="hover-text-white">Transitions to white on hover</a><br>
+  <a href="#" class="hover-text-black">Transitions to black on hover</a><br>
+  <p class="hover-text-underline">Underlines on hover</p>
+
+  <h3 class="mt-4 mb-3">Hover Parents and Children</h3>
+
+  <div class="hover-parent bg-light mb-1">
+    <p class="hover-child-show p-2 d-inline-block bg-default">Child shown on hover</p>
+  </div>
+
+  <div class="hover-parent bg-light mb-1">
+    <p class="hover-child-hide p-2 d-inline-block bg-default">Child hidden on hover</p>
+  </div>
+
+  <div class="hover-parent bg-light mb-1">
+    <p class="hover-child-show fade p-2 d-inline-block bg-default">Child shown on hover (with fade)</p>
+  </div>
+
+  <div class="hover-parent bg-light mb-1">
+    <p class="hover-child-hide fade p-2 d-inline-block bg-default">Child hidden on hover (with fade)</p>
+  </div>
+
+  <div class="hover-parent bg-light mb-1">
+    <p class="hover-child-scale-up p-2 d-inline-block bg-default">Child zooms in on hover (scale+)</p>
+  </div>
+
+  <div class="hover-parent bg-light mb-1">
+    <p class="hover-child-scale-down p-2 d-inline-block bg-default">Child zooms out on hover (scale-)</p>
+  </div>
+
+  <div class="hover-parent bg-light mb-1">
+    <p class="hover-child-text-white text-primary p-2 d-inline-block bg-default">Child transitions to white on hover</p>
+  </div>
+
+  <div class="hover-parent bg-light mb-1">
+    <p class="hover-child-text-black p-2 d-inline-block bg-default">Child transitions to black on hover</p>
+  </div>
+
+  <div class="hover-parent bg-light mb-1">
+    <p class="hover-child-text-underline p-2 d-inline-block bg-default">Child is underlined on hover</p>
+  </div>
+
+  <h3 class="mt-4 mb-3">Advanced Examples</h3>
+
+  <h4 class="mt-4 mb-3">Media Background Links with Filter Transitions</h4>
+
+  <div class="row g-0 mb-4">
+    <div class="col-sm">
+      <a class="d-flex w-100 p-4 media-background-container text-white hover-text-white text-decoration-none" style="height: 300px;" href="#">
+        <img src="https://unsplash.it/300/300" class="media-background object-fit-cover filter-sepia hover-filter-none">
+        <span class="pe-none align-self-end h4 font-condensed text-uppercase">Arts and Humanities</span>
+      </a>
+    </div>
+    <div class="col-sm">
+      <a class="d-flex w-100 p-4 media-background-container text-white hover-text-white text-decoration-none" style="height: 300px;" href="#">
+        <img src="https://unsplash.it/300/300" class="media-background object-fit-cover filter-sepia hover-filter-none">
+        <span class="pe-none align-self-end h4 font-condensed text-uppercase">Business</span>
+      </a>
+    </div>
+    <div class="col-sm">
+      <a class="d-flex w-100 p-4 media-background-container text-white hover-text-white text-decoration-none" style="height: 300px;" href="#">
+        <img src="https://unsplash.it/300/300" class="media-background object-fit-cover filter-sepia hover-filter-none">
+        <span class="pe-none align-self-end h4 font-condensed text-uppercase">Burnett Honors</span>
+      </a>
+    </div>
+    <div class="col-sm">
+      <a class="d-flex w-100 p-4 media-background-container text-white hover-text-white text-decoration-none" style="height: 300px;" href="#">
+        <img src="https://unsplash.it/300/300" class="media-background object-fit-cover filter-sepia hover-filter-none">
+        <span class="pe-none align-self-end h4 font-condensed text-uppercase">Education and Human Performance</span>
+      </a>
+    </div>
+  </div>
+
+  <h4 class="mt-4 mb-3">Media Background Links with Multiple Transitions on Hover</h4>
+
+  <div class="row">
+    <div class="col-sm">
+      <a class="d-block w-100 p-4 media-background-container hover-parent text-secondary hover-text-white text-decoration-none" style="min-height: 300px;" href="#">
+        <img src="https://unsplash.it/350/300" class="media-background object-fit-cover hover-child hover-child-scale-up">
+        <div class="bg-primary-t-2 hover-child hover-child-hide fade media-background"></div>
+        <div class="bg-secondary-t-3 hover-child hover-child-show fade media-background"></div>
+        <div class="mt-5 pe-none">
+          <span class="h5 text-uppercase letter-spacing-2 mt-4">Freshman</span>
+          <p>I’m a high school senior or first-time-in-college student (FTIC) seeking a bachelor’s degree.</p>
+        </div>
+      </a>
+    </div>
+    <div class="col-sm">
+      <a class="d-block w-100 p-4 media-background-container hover-parent text-secondary hover-text-white text-decoration-none" style="min-height: 300px;" href="#">
+        <img src="https://unsplash.it/350/300" class="media-background object-fit-cover hover-child hover-child-scale-up">
+        <div class="bg-primary-t-2 hover-child hover-child-hide fade media-background"></div>
+        <div class="bg-secondary-t-3 hover-child hover-child-show fade media-background"></div>
+        <div class="mt-5 pe-none">
+          <span class="h5 text-uppercase letter-spacing-2">Transfer</span>
+          <p>I’m am an undergraduate or DirectConnect to UCF student transferring with existing credits.</p>
+        </div>
+      </a>
+    </div>
+    <div class="col-sm">
+      <a class="d-block w-100 p-4 media-background-container hover-parent text-secondary hover-text-white text-decoration-none" style="min-height: 300px;" href="#">
+        <img src="https://unsplash.it/350/300" class="media-background object-fit-cover hover-child hover-child-scale-up">
+        <div class="bg-primary-t-2 hover-child hover-child-hide fade media-background"></div>
+        <div class="bg-secondary-t-3 hover-child hover-child-show fade media-background"></div>
+        <div class="mt-5 pe-none">
+          <span class="h5 text-uppercase letter-spacing-2">Online</span>
+          <p>I’m a transfer or graduate student interested in earning my degree online.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <h4 class="mt-4 mb-3">Media Background Color Overlay with Transition on Hover</h4>
+
+  <div class="media-background-container hover-parent">
+    <img class="media-background object-fit-cover hover-child hover-child-scale-up" src="//via.placeholder.com/600x300">
+    <div class="bg-primary-t-3 hover-child hover-child-show fade media-background"></div>
+    <div class="p-5 my-5">
+      <p class="text-center">Learn more about our programs.  <a href="https://www.ucf.edu/">Click Here</a></p>
+    </div>
+  </div>
+
+</div>
+
+
+
+    <script src="/Athena-Framework/v2/examples/dist/js/framework.min.js"></script>
+    
+    <script>
+      document.querySelectorAll('[data-bs-toggle="popover"], [data-toggle="popover"]').forEach(function (el) { new bootstrap.Popover(el); });
+      document.querySelectorAll('[data-bs-toggle="tooltip"], [data-toggle="tooltip"]').forEach(function (el) { new bootstrap.Tooltip(el); });
+    </script>
+  </body>
+</html>
+

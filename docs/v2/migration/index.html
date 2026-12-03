@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>
+      
+        Migrating from Athena v1 to v2 &middot; Athena Framework
+      
+    </title>
+
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
+
+    
+    
+
+    <link href="/Athena-Framework/v2/favicon.ico" rel="shortcut icon" type="image/x-icon">
+    <link rel="stylesheet" href="/Athena-Framework/v2/static/css/docs.min.css?v=2.0.0-alpha.1">
+    <link rel="canonical" href="https://ucf.github.io/Athena-Framework/v2/migration/">
+  </head>
+
+  <body class="docs">
+    <nav class="navbar navbar-expand-lg bg-secondary" data-bs-theme="dark">
+      <div class="container">
+        <a class="navbar-brand" href="/Athena-Framework/v2/">Athena Framework</a>
+        <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-text">Menu</span>
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="main-nav">
+          <nav class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <a class="nav-link " href="/Athena-Framework/v2/getting-started/quick-start">
+              Documentation
+            </a>
+            <a class="nav-link " href="/Athena-Framework/v2/about">
+              About
+            </a>
+            <a class="nav-link active" href="/Athena-Framework/v2/migration">
+              Migration
+            </a>
+            <a class="nav-link" href="/Athena-Framework/v2/examples/">
+              Examples
+            </a>
+            <div class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <span class="visually-hidden">Documentation version: </span>v2.0.0-alpha.1
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                  <a class="dropdown-item active" href="/Athena-Framework/v2/" aria-current="true">
+                    v2.0.0-alpha.1 <span class="small">(prerelease)</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/Athena-Framework/">
+                    v1.3.2 <span class="small">(current release)</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </nav>
+          <form class="afd-search d-flex ms-lg-4" role="search">
+            <label for="afd-search-input" class="visually-hidden">Search the Athena Framework documentation</label>
+            <input type="search" class="form-control form-control-search" id="afd-search-input" placeholder="Search..." autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="afd-search-results" aria-expanded="false">
+            <div class="dropdown-menu" id="afd-search-results" role="listbox" aria-label="Search results"></div>
+          </form>
+        </div>
+      </div>
+    </nav>
+    <div class="bg-primary py-2" role="region" aria-label="Documentation version">
+      <div class="container">
+        <p class="mb-0">
+          You're viewing the documentation for Athena v2.0.0-alpha.1, a prerelease that isn't ready for production sites.
+          <a class="text-reset" href="/Athena-Framework/">View the documentation for the current release, v1.3.2</a>.
+        </p>
+      </div>
+    </div>
+
+
+<header class="header" data-bs-theme="dark">
+  <div class="container">
+    <h1 class="display-4 heading-underline mb-4">Migrating from Athena v1 to v2</h1>
+    <div class="row">
+      <div class="col-xl-10">
+        <span class="lead">
+          
+            What changed in Athena v2, how to upgrade a site safely, and the full list of class, JavaScript and Sass changes.
+          
+        </span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <article class="py-5 container afd-content">
+    <p>Upgrading to Athena v2 is not a find-and-replace job. Three things changed at once: Athena moved from Bootstrap 4.0.0-alpha.6 to Bootstrap 5.3.9, it adopted the 2026 UCF brand refresh, and its JavaScript no longer depends on jQuery. Each of those would justify a major version on its own. This guide explains how to get a site onto v2 without breaking it, then lists every change you'll need to make to your markup and Sass.</p>
+<h2 id="contents" tabindex="-1">Contents <a class="header-anchor" href="#contents"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<nav class="table-of-contents"><ul><li><a href="#contents">Contents </a></li><li><a href="#the-recommended-upgrade-path">The recommended upgrade path </a></li><li><a href="#what-changed">What changed </a><ul><li><a href="#bootstrap-5-3-9">Bootstrap 5.3.9 </a></li><li><a href="#the-2026-ucf-brand">The 2026 UCF brand </a></li><li><a href="#javascript">JavaScript </a></li><li><a href="#browsers">Browsers </a></li></ul></li><li><a href="#compatibility-layer">Compatibility layer </a></li><li><a href="#class-changes">Class changes </a><ul><li><a href="#layout-and-grid">Layout and grid </a></li><li><a href="#spacing-float-and-alignment">Spacing, float and alignment </a></li><li><a href="#display-and-visibility">Display and visibility </a></li><li><a href="#typography-and-color">Typography and color </a></li><li><a href="#buttons-and-badges">Buttons and badges </a></li><li><a href="#cards">Cards </a></li><li><a href="#navbar">Navbar </a></li><li><a href="#forms">Forms </a></li><li><a href="#tables">Tables </a></li><li><a href="#dropdowns-tooltips-and-popovers">Dropdowns, tooltips and popovers </a></li></ul></li><li><a href="#javascript-changes">JavaScript changes </a></li><li><a href="#sass-changes">Sass changes </a></li></ul></nav><h2 id="the-recommended-upgrade-path" tabindex="-1">The recommended upgrade path <a class="header-anchor" href="#the-recommended-upgrade-path"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<p>The safest way to upgrade is not to change your markup first. It is to load v2 alongside a compatibility layer, confirm the site still works, and then migrate markup one template at a time. We built the compatibility layer because every major UCF theme is built on Athena, and a forced, all-at-once markup rewrite across every theme isn't realistic.</p>
+<ol>
+<li><strong>Swap in v2 and the compatibility layer.</strong> Replace Athena v1's CSS and JS with v2's, and add <code>framework-v1-compat.min.css</code> and <code>framework-v1-compat.min.js</code> (see <a href="#compatibility-layer">below</a>). Remove jQuery and Tether if nothing else on the site needs them.</li>
+<li><strong>Review the site.</strong> The brand refresh changes how everything looks (gold, fonts, corners), so expect visual differences even where nothing is broken. Look for anything that is actually broken: layout, navigation, forms, interactive components.</li>
+<li><strong>Migrate markup</strong> using the tables in this guide, one template or component at a time.</li>
+<li><strong>Remove the compatibility layer</strong> once no v1 class names or <code>data-</code> attributes remain.</li>
+</ol>
+<p><strong>The compatibility layer is supported for the life of Athena v2 and will be removed in v3</strong>, which will be built on Bootstrap 6. Bootstrap 6 renames many classes again, so a site that finishes migrating to v2 markup will have a much shorter path to v3 than one still relying on the compatibility layer.</p>
+<h2 id="what-changed" tabindex="-1">What changed <a class="header-anchor" href="#what-changed"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<h3 id="bootstrap-5-3-9" tabindex="-1">Bootstrap 5.3.9 <a class="header-anchor" href="#bootstrap-5-3-9"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<p>Athena is now built on <a href="https://getbootstrap.com/docs/5.3/">Bootstrap 5.3.9</a>, consumed from npm rather than copied into Athena's source. Most v1 class names that came from Bootstrap 4's alpha have been renamed; the tables below cover each one. Bootstrap 5 also brings components Athena didn't have before: <a href="/Athena-Framework/v2/components/accordion">accordion</a>, <a href="/Athena-Framework/v2/components/offcanvas">offcanvas</a>, <a href="/Athena-Framework/v2/components/toasts">toasts</a>, <a href="/Athena-Framework/v2/components/spinners">spinners</a>, <a href="/Athena-Framework/v2/components/placeholders">placeholders</a>, floating labels, a new close button, ratio helpers, stacks, and color modes.</p>
+<p>Athena keeps v1's five breakpoints (576, 768, 992 and 1200px) and 30px gutters. Bootstrap 5's <code>xxl</code> breakpoint is intentionally not included, so <code>.container</code> widths are unchanged.</p>
+<h3 id="the-2026-ucf-brand" tabindex="-1">The 2026 UCF brand <a class="header-anchor" href="#the-2026-ucf-brand"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<ul>
+<li><strong>Colors.</strong> Bold Gold (<code>#EDB80D</code>) replaces UCF Gold (<code>#FFCC00</code>) as the primary color. Black remains secondary. Links use a darker Horizon Blue on light backgrounds and Horizon Blue on dark ones. The complementary blue and Metallic Gold are retired.</li>
+<li><strong>Type.</strong> Oswald is the headline face, Montserrat the body face, and Roboto Mono the face for data and captions. The serif and slab serif faces are retired.</li>
+<li><strong>Shape.</strong> Square corners everywhere. Pills and circles are retired.</li>
+</ul>
+<h3 id="javascript" tabindex="-1">JavaScript <a class="header-anchor" href="#javascript"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<p>Athena's JavaScript is now Bootstrap 5.3's plugins, bundled with Popper. <strong>jQuery and Tether are no longer required.</strong> All <code>data-</code> attributes now use a <code>data-bs-</code> prefix, and the programmatic API is plain JavaScript (<code>bootstrap.Modal.getOrCreateInstance(el)</code>), not jQuery plugins. Carousel is still excluded, and the brand guidelines now prohibit rotating sliders and carousels outright.</p>
+<h3 id="browsers" tabindex="-1">Browsers <a class="header-anchor" href="#browsers"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<p>Internet Explorer 11 is no longer supported. See <a href="/Athena-Framework/v2/getting-started/browsers-devices">Browsers and devices</a>.</p>
+<p>Taken together, these mean every site needs a visual review after upgrading, even one that relies entirely on the compatibility layer.</p>
+<h2 id="compatibility-layer" tabindex="-1">Compatibility layer <a class="header-anchor" href="#compatibility-layer"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<p>The compatibility layer is two optional files, loaded <strong>after</strong> Athena's own:</p>
+<div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://cdn.ucf.edu/athena-framework/v2.0.0-alpha.1/css/framework.min.css&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://cdn.ucf.edu/athena-framework/v2.0.0-alpha.1/css/framework-v1-compat.min.css&quot;</span>&gt;</span>
+...
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;https://cdn.ucf.edu/athena-framework/v2.0.0-alpha.1/js/framework.min.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;https://cdn.ucf.edu/athena-framework/v2.0.0-alpha.1/js/framework-v1-compat.min.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+</code></pre></div>
+<p><code>framework-v1-compat.min.css</code> restores the v1 class names listed in the tables below as aliases of their v2 equivalents. <code>framework-v1-compat.min.js</code> copies v1 <code>data-</code> attributes (<code>data-toggle</code>, <code>data-target</code>, <code>data-dismiss</code> and others) to their <code>data-bs-</code> equivalents and remaps <code>.dropdown-menu-right</code>/<code>-left</code>, including in content added to the page after it loads.</p>
+<p>A few things it deliberately does not do:</p>
+<ul>
+<li><strong>It doesn't restore retired brand elements.</strong> Complementary blue maps to black, Metallic Gold maps to the nearest Bold Gold shade, the serif faces fall back to Montserrat, and pills and circles stay square.</li>
+<li><strong>It doesn't restore jQuery plugin calls.</strong> Code like <code>$('#myModal').modal('show')</code> only works if jQuery is on the page (Bootstrap registers its plugins with jQuery when it finds it). Rewrite these calls with the <a href="/Athena-Framework/v2/getting-started/javascript#programmatic-api">plain JavaScript API</a>.</li>
+<li><strong>It doesn't cover JavaScript-generated state classes</strong> from v1, such as Tether's positioning classes. These were never part of your markup.</li>
+</ul>
+<p>Because it restores v1's <em>meanings</em> as well as its names, two classes behave differently with the compatibility layer loaded: <code>.bg-secondary</code> and <code>.card-secondary</code> are white, as in v1, rather than v2's black. Migrate those to <code>.bg-white</code>/<code>.card</code> before removing the compatibility layer.</p>
+<h2 id="class-changes" tabindex="-1">Class changes <a class="header-anchor" href="#class-changes"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<h3 id="layout-and-grid" tabindex="-1">Layout and grid <a class="header-anchor" href="#layout-and-grid"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<table>
+<thead>
+<tr>
+<th>v1</th>
+<th>v2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.no-gutters</code></td>
+<td><code>.g-0</code></td>
+</tr>
+<tr>
+<td><code>.push-*</code>, <code>.pull-*</code></td>
+<td><code>.order-*</code> (and <code>.offset-*</code>)</td>
+</tr>
+<tr>
+<td><code>.flex-first</code>, <code>.flex-last</code>, <code>.flex-unordered</code></td>
+<td><code>.order-first</code>, <code>.order-last</code>, <code>.order-0</code></td>
+</tr>
+<tr>
+<td><code>.card-deck</code>, <code>.card-columns</code></td>
+<td>Grid columns, or <code>.row-cols-*</code></td>
+</tr>
+<tr>
+<td><code>.media</code>, <code>.media-body</code></td>
+<td>Flex utilities (<code>.d-flex</code>, <code>.flex-grow-1</code>); see <a href="/Athena-Framework/v2/layout/media-object">Media object</a></td>
+</tr>
+<tr>
+<td><code>.embed-responsive</code>, <code>.embed-responsive-16by9</code>, <code>.embed-responsive-item</code></td>
+<td><code>.ratio</code>, <code>.ratio-16x9</code> (no item class needed)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="spacing-float-and-alignment" tabindex="-1">Spacing, float and alignment <a class="header-anchor" href="#spacing-float-and-alignment"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<p>Bootstrap 5 uses logical <code>start</code> and <code>end</code> in place of <code>left</code> and <code>right</code>.</p>
+<table>
+<thead>
+<tr>
+<th>v1</th>
+<th>v2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.ml-*</code>, <code>.mr-*</code></td>
+<td><code>.ms-*</code>, <code>.me-*</code></td>
+</tr>
+<tr>
+<td><code>.pl-*</code>, <code>.pr-*</code></td>
+<td><code>.ps-*</code>, <code>.pe-*</code></td>
+</tr>
+<tr>
+<td><code>.float-left</code>, <code>.float-right</code></td>
+<td><code>.float-start</code>, <code>.float-end</code></td>
+</tr>
+<tr>
+<td><code>.text-left</code>, <code>.text-right</code></td>
+<td><code>.text-start</code>, <code>.text-end</code></td>
+</tr>
+<tr>
+<td><code>.border-left-0</code>, <code>.border-right-0</code></td>
+<td><code>.border-start-0</code>, <code>.border-end-0</code></td>
+</tr>
+<tr>
+<td><code>.rounded-left</code>, <code>.rounded-right</code></td>
+<td>Not needed; corners are square</td>
+</tr>
+</tbody>
+</table>
+<h3 id="display-and-visibility" tabindex="-1">Display and visibility <a class="header-anchor" href="#display-and-visibility"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<table>
+<thead>
+<tr>
+<th>v1</th>
+<th>v2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.hidden-md-up</code></td>
+<td><code>.d-md-none</code></td>
+</tr>
+<tr>
+<td><code>.hidden-sm-down</code></td>
+<td><code>.d-none .d-md-block</code> (or another <code>.d-md-*</code> value)</td>
+</tr>
+<tr>
+<td><code>.hidden-print</code></td>
+<td><code>.d-print-none</code></td>
+</tr>
+<tr>
+<td><code>.visible-print-block</code></td>
+<td><code>.d-none .d-print-block</code></td>
+</tr>
+<tr>
+<td><code>.sr-only</code>, <code>.sr-only-focusable</code></td>
+<td><code>.visually-hidden</code>, <code>.visually-hidden-focusable</code></td>
+</tr>
+<tr>
+<td><code>.text-hide</code></td>
+<td>Removed; use visually hidden text</td>
+</tr>
+<tr>
+<td><code>.pointer-events-none</code>, <code>.pointer-events-auto</code></td>
+<td><code>.pe-none</code>, <code>.pe-auto</code></td>
+</tr>
+<tr>
+<td><code>.position-sticky-top</code></td>
+<td><code>.sticky-top</code></td>
+</tr>
+<tr>
+<td><code>.object-fit-scale-down</code></td>
+<td><code>.object-fit-scale</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="typography-and-color" tabindex="-1">Typography and color <a class="header-anchor" href="#typography-and-color"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<table>
+<thead>
+<tr>
+<th>v1</th>
+<th>v2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.font-weight-light</code>, <code>-normal</code>, <code>-bold</code>, <code>-black</code></td>
+<td><code>.fw-light</code>, <code>.fw-normal</code>, <code>.fw-bold</code>, <code>.fw-black</code></td>
+</tr>
+<tr>
+<td><code>.font-italic</code></td>
+<td><code>.fst-italic</code></td>
+</tr>
+<tr>
+<td><code>.font-serif</code>, <code>.font-slab-serif</code></td>
+<td>Retired; use the default faces</td>
+</tr>
+<tr>
+<td><code>.text-{color}-aw</code></td>
+<td><code>.text-{color}-emphasis</code></td>
+</tr>
+<tr>
+<td><code>.text-inverse</code>, <code>.hover-text-inverse</code></td>
+<td><code>.text-white</code>, <code>.hover-text-white</code></td>
+</tr>
+<tr>
+<td><code>.text-gray-dark</code></td>
+<td><code>.text-body-secondary</code> or <code>.text-dark</code></td>
+</tr>
+<tr>
+<td><code>.bg-inverse</code></td>
+<td><code>.bg-secondary</code> or <code>.text-bg-dark</code>, or <code>data-bs-theme=&quot;dark&quot;</code></td>
+</tr>
+<tr>
+<td><code>.bg-faded</code></td>
+<td><code>.bg-body-tertiary</code></td>
+</tr>
+<tr>
+<td><code>.bg-secondary</code> (white in v1)</td>
+<td><code>.bg-white</code></td>
+</tr>
+<tr>
+<td><code>.bg-complementary</code>, <code>.text-complementary</code>, <code>*-complementary</code></td>
+<td>Retired; use secondary (black) or primary (gold)</td>
+</tr>
+<tr>
+<td><code>.bg-metallic*</code>, <code>.text-metallic*</code></td>
+<td>Retired; use <code>.bg-primary-*</code> / <code>.text-primary-*</code> shades</td>
+</tr>
+<tr>
+<td><code>.blockquote-reverse</code></td>
+<td><code>.text-end</code> on the blockquote</td>
+</tr>
+<tr>
+<td><code>.pre-scrollable</code></td>
+<td>Removed; use <code>style=&quot;max-height: …&quot;</code> with <code>.overflow-y-auto</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="buttons-and-badges" tabindex="-1">Buttons and badges <a class="header-anchor" href="#buttons-and-badges"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<table>
+<thead>
+<tr>
+<th>v1</th>
+<th>v2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.btn-inverse</code></td>
+<td><code>.btn-light</code></td>
+</tr>
+<tr>
+<td><code>.btn-outline-inverse</code></td>
+<td><code>.btn-outline-light</code></td>
+</tr>
+<tr>
+<td><code>.btn-complementary</code>, <code>.btn-outline-complementary</code></td>
+<td>Retired; use <code>.btn-secondary</code> / <code>.btn-outline-secondary</code></td>
+</tr>
+<tr>
+<td><code>.btn-block</code></td>
+<td><code>.w-100</code>, or wrap buttons in <code>.d-grid</code></td>
+</tr>
+<tr>
+<td><code>.badge-{color}</code></td>
+<td><code>.text-bg-{color}</code></td>
+</tr>
+<tr>
+<td><code>.badge-default</code></td>
+<td><code>.text-bg-default</code></td>
+</tr>
+<tr>
+<td><code>.badge-pill</code></td>
+<td>Retired (square corners)</td>
+</tr>
+<tr>
+<td><code>.close</code></td>
+<td><code>.btn-close</code> (an empty button with <code>aria-label</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><code>.btn-default</code> and the inverse outline buttons (<code>.btn-outline-i-*</code>) are unchanged.</p>
+<h3 id="cards" tabindex="-1">Cards <a class="header-anchor" href="#cards"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<table>
+<thead>
+<tr>
+<th>v1</th>
+<th>v2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.card-block</code></td>
+<td><code>.card-body</code></td>
+</tr>
+<tr>
+<td><code>.card-primary</code>, <code>.card-success</code>, …</td>
+<td><code>.text-bg-primary</code>, <code>.text-bg-success</code>, …</td>
+</tr>
+<tr>
+<td><code>.card-outline-primary</code>, …</td>
+<td><code>.border-primary</code>, …</td>
+</tr>
+<tr>
+<td><code>.card-inverse</code></td>
+<td><code>.text-bg-dark</code>, or <code>data-bs-theme=&quot;dark&quot;</code></td>
+</tr>
+<tr>
+<td><code>.card-secondary</code> (white in v1)</td>
+<td><code>.card</code> (no modifier)</td>
+</tr>
+<tr>
+<td><code>.card-faded</code></td>
+<td><code>.bg-body-tertiary</code></td>
+</tr>
+<tr>
+<td><code>.card-blockquote</code></td>
+<td>A <code>.blockquote</code> inside <code>.card-body</code></td>
+</tr>
+</tbody>
+</table>
+<p>The inverse outline cards (<code>.card-outline-i-*</code>) are unchanged.</p>
+<h3 id="navbar" tabindex="-1">Navbar <a class="header-anchor" href="#navbar"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<p>v1's <code>.navbar-toggleable-{bp}</code> named the breakpoint at and below which the navbar collapsed. v2's <code>.navbar-expand-{bp}</code> names the breakpoint at and above which it expands. <strong>They're off by one:</strong> <code>.navbar-toggleable-md</code> becomes <code>.navbar-expand-lg</code>.</p>
+<table>
+<thead>
+<tr>
+<th>v1</th>
+<th>v2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.navbar-toggleable-sm</code> / <code>-md</code> / <code>-lg</code></td>
+<td><code>.navbar-expand-md</code> / <code>-lg</code> / <code>-xl</code></td>
+</tr>
+<tr>
+<td><code>.navbar-toggleable-xs</code></td>
+<td><code>.navbar-expand-sm</code></td>
+</tr>
+<tr>
+<td><code>.navbar-inverse</code></td>
+<td><code>data-bs-theme=&quot;dark&quot;</code> on the navbar, with <code>.bg-secondary</code></td>
+</tr>
+<tr>
+<td><code>.navbar-light</code></td>
+<td>Not needed (the default)</td>
+</tr>
+<tr>
+<td><code>.navbar-toggler-left</code>, <code>.navbar-toggler-right</code></td>
+<td>Removed; order the toggler in markup</td>
+</tr>
+</tbody>
+</table>
+<p><code>.navbar-toggler-text</code> is unchanged.</p>
+<h3 id="forms" tabindex="-1">Forms <a class="header-anchor" href="#forms"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<table>
+<thead>
+<tr>
+<th>v1</th>
+<th>v2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.form-group</code></td>
+<td>Spacing utilities, such as <code>.mb-3</code></td>
+</tr>
+<tr>
+<td><code>.form-inline</code></td>
+<td>Grid or flex utilities</td>
+</tr>
+<tr>
+<td><code>.form-control-label</code></td>
+<td><code>.form-label</code></td>
+</tr>
+<tr>
+<td><code>.col-form-legend</code></td>
+<td><code>.col-form-label</code> on the <code>&lt;legend&gt;</code></td>
+</tr>
+<tr>
+<td><code>.form-control-static</code></td>
+<td><code>.form-control-plaintext</code></td>
+</tr>
+<tr>
+<td><code>.form-control-file</code>, <code>.form-control-range</code></td>
+<td><code>.form-control</code> (file), <code>.form-range</code></td>
+</tr>
+<tr>
+<td><code>.has-success</code>, <code>.has-warning</code>, <code>.has-danger</code></td>
+<td><code>.is-valid</code> / <code>.is-invalid</code> on the control, or <code>.was-validated</code> on the form</td>
+</tr>
+<tr>
+<td><code>.form-control-feedback</code></td>
+<td><code>.valid-feedback</code> / <code>.invalid-feedback</code></td>
+</tr>
+<tr>
+<td><code>.custom-control.custom-checkbox</code> / <code>.custom-radio</code></td>
+<td><code>.form-check</code> with <code>.form-check-input</code> and <code>.form-check-label</code></td>
+</tr>
+<tr>
+<td><code>.custom-select</code></td>
+<td><code>.form-select</code></td>
+</tr>
+<tr>
+<td><code>.custom-file</code></td>
+<td><code>.form-control</code> with <code>type=&quot;file&quot;</code></td>
+</tr>
+<tr>
+<td><code>.input-group-addon</code></td>
+<td><code>.input-group-text</code></td>
+</tr>
+<tr>
+<td><code>.input-group-btn</code></td>
+<td>Place the <code>.btn</code> directly inside <code>.input-group</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>.form-control-search</code> is unchanged.</p>
+<h3 id="tables" tabindex="-1">Tables <a class="header-anchor" href="#tables"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<table>
+<thead>
+<tr>
+<th>v1</th>
+<th>v2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.table-inverse</code></td>
+<td><code>.table-dark</code></td>
+</tr>
+<tr>
+<td><code>.thead-inverse</code></td>
+<td><code>.table-dark</code> on the <code>&lt;thead&gt;</code></td>
+</tr>
+<tr>
+<td><code>.thead-default</code></td>
+<td><code>.table-light</code> on the <code>&lt;thead&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="dropdowns-tooltips-and-popovers" tabindex="-1">Dropdowns, tooltips and popovers <a class="header-anchor" href="#dropdowns-tooltips-and-popovers"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<table>
+<thead>
+<tr>
+<th>v1</th>
+<th>v2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.dropdown-menu-right</code>, <code>.dropdown-menu-left</code></td>
+<td><code>.dropdown-menu-end</code>, <code>.dropdown-menu-start</code></td>
+</tr>
+<tr>
+<td><code>.popover-title</code>, <code>.popover-content</code></td>
+<td><code>.popover-header</code>, <code>.popover-body</code></td>
+</tr>
+</tbody>
+</table>
+<p>These are read by Bootstrap's JavaScript, so CSS alone can't alias them; the compatibility shim remaps the dropdown classes.</p>
+<h2 id="javascript-changes" tabindex="-1">JavaScript changes <a class="header-anchor" href="#javascript-changes"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<table>
+<thead>
+<tr>
+<th>v1</th>
+<th>v2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data-toggle</code>, <code>data-target</code>, <code>data-dismiss</code>, <code>data-parent</code>, <code>data-spy</code>, <code>data-offset</code>, <code>data-placement</code>, <code>data-content</code>, <code>data-trigger</code> …</td>
+<td><code>data-bs-toggle</code>, <code>data-bs-target</code>, <code>data-bs-dismiss</code>, <code>data-bs-parent</code>, <code>data-bs-spy</code>, <code>data-bs-offset</code>, <code>data-bs-placement</code>, <code>data-bs-content</code>, <code>data-bs-trigger</code> …</td>
+</tr>
+<tr>
+<td><code>$('#el').modal('show')</code></td>
+<td><code>bootstrap.Modal.getOrCreateInstance(el).show()</code></td>
+</tr>
+<tr>
+<td><code>$('[data-toggle=&quot;tooltip&quot;]').tooltip()</code></td>
+<td><code>document.querySelectorAll('[data-bs-toggle=&quot;tooltip&quot;]').forEach((el) =&gt; new bootstrap.Tooltip(el))</code></td>
+</tr>
+<tr>
+<td><code>$('#el').on('shown.bs.modal', …)</code></td>
+<td><code>el.addEventListener('shown.bs.modal', …)</code></td>
+</tr>
+<tr>
+<td>jQuery and Tether required</td>
+<td>Neither required; Popper is bundled</td>
+</tr>
+<tr>
+<td><code>$.fn.mediaBackground</code>, <code>$.fn.stickyTop</code></td>
+<td>Removed; media backgrounds and sticky positioning now work natively in every supported browser</td>
+</tr>
+</tbody>
+</table>
+<p>Once a site no longer calls any jQuery plugins for Athena components, it can drop jQuery entirely unless something else needs it.</p>
+<h2 id="sass-changes" tabindex="-1">Sass changes <a class="header-anchor" href="#sass-changes"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<p>Athena now imports Bootstrap from <code>node_modules</code>. Builds that compile Athena's Sass need <code>node_modules</code> on their Sass load path and <code>bootstrap@5.3.9</code> installed; see <a href="/Athena-Framework/v2/getting-started/build-tools">Build tools</a>. To use Athena's variables and mixins without its CSS, import <code>ucf-athena-framework/src/scss/config</code>, which replaces v1's separate <code>variables</code> and <code>mixins</code> imports.</p>
+<p>The most commonly used variables were renamed to Bootstrap 5's names:</p>
+<table>
+<thead>
+<tr>
+<th>v1</th>
+<th>v2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$brand-primary</code>, <code>$brand-secondary</code>, <code>$brand-success</code>, …</td>
+<td><code>$primary</code>, <code>$secondary</code>, <code>$success</code>, …</td>
+</tr>
+<tr>
+<td><code>$brand-default</code></td>
+<td><code>$default</code></td>
+</tr>
+<tr>
+<td><code>$brand-inverse</code></td>
+<td><code>$white</code> (or <code>$dark</code> for dark surfaces)</td>
+</tr>
+<tr>
+<td><code>$brand-*-aw</code></td>
+<td><code>$*-text-emphasis</code> (for example <code>$primary-text-emphasis</code>)</td>
+</tr>
+<tr>
+<td><code>$ucf-gold</code></td>
+<td><code>$athena-gold</code> (in <code>_athena-tokens.scss</code>) or <code>$primary</code></td>
+</tr>
+<tr>
+<td><code>$gray-lightest</code>, <code>$gray-lighter</code>, <code>$gray-light</code></td>
+<td><code>$gray-100</code>, <code>$gray-200</code>, <code>$gray-300</code></td>
+</tr>
+<tr>
+<td><code>$gray</code>, <code>$gray-dark</code>, <code>$gray-darker</code>, <code>$gray-darkest</code></td>
+<td><code>$gray-500</code>, <code>$gray-600</code>, <code>$gray-700</code>, <code>$gray-800</code></td>
+</tr>
+<tr>
+<td><code>$spacer-x</code>, <code>$spacer-y</code></td>
+<td><code>$spacer</code></td>
+</tr>
+<tr>
+<td><code>$grid-gutter-width-base</code></td>
+<td><code>$grid-gutter-width</code></td>
+</tr>
+<tr>
+<td><code>$font-family-serif</code>, <code>$font-family-slab-serif</code></td>
+<td>Retired</td>
+</tr>
+<tr>
+<td><code>$font-size-base</code> (.875rem)</td>
+<td><code>$font-size-body</code> / <code>$font-size-body-md</code>; <code>$font-size-base</code> is now 1rem</td>
+</tr>
+</tbody>
+</table>
+<p>Athena's hover mixins (<code>hover</code>, <code>hover-focus</code>, <code>hover-focus-active</code>) still exist, although Bootstrap 5 removed its own. Bootstrap's <code>button-variant()</code> mixin now takes its arguments in a different order (background, border, color, …) and sets CSS custom properties; see <a href="https://getbootstrap.com/docs/5.3/components/buttons/#sass">Bootstrap's button Sass docs</a>.</p>
+<p>Every brand value now lives in <code>_athena-tokens.scss</code> and is also available as a CSS custom property (<code>--athena-*</code>). Use those rather than hard-coded hex values in your own styles, so your site picks up any future brand adjustment automatically.</p>
+
+  </article>
+</main>
+
+
+    <footer class="py-5 mt-5 bg-secondary" data-bs-theme="dark">
+      <div class="container">
+        <div class="row d-flex justify-content-lg-between">
+          <div class="col-lg-7 col-xl-8">
+            <strong class="h6 heading-underline mb-4">Athena Framework</strong>
+            <ul class="nav flex-column align-items-start mb-5">
+              <li class="nav-item">
+                <a class="nav-link" href="https://github.com/UCF/" target="_blank">
+                  <span class="fa fa-github-alt fa-fw me-2 text-primary" aria-hidden="true"></span>UCF GitHub
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://teams.microsoft.com/l/channel/19%3a5eb5b17431324e00a04df904aca60eb9%40thread.skype/Athena%2520Framework?groupId=186c959e-ff92-42fe-85ad-e6a90f911fdd&tenantId=bb932f15-ef38-42ba-91fc-f3c59d5dd1f1" target="_blank">
+                  <span class="fa fa-users fa-fw me-2 text-primary" aria-hidden="true"></span>Athena Framework Teams Channel
+                </a>
+              </li>
+            </ul>
+            <p>
+              Current version: <strong>v2.0.0-alpha.1</strong>.
+            </p>
+            <p class="mb-0">
+              Code licensed <a href="https://github.com/UCF/Athena-Framework/blob/master/LICENSE">MIT</a>, docs <a href="https://github.com/UCF/Athena-Framework/blob/master/docs/LICENSE">CC BY 3.0</a>.
+            </p>
+          </div>
+          <div class="col-lg-5 col-xl-4 mt-5 mt-lg-0">
+            <div class="card card-outline-i-primary card-github">
+  <div class="card-body">
+    <h2 class="card-title h4">Want to contribute?</h2>
+    <p class="card-text">If you're interested in contributing to the Athena Framework, please read our <a href="https://github.com/UCF/Athena-Framework/blob/master/CONTRIBUTING.md">contributing guidelines</a>, then submit a new issue or pull request.</p>
+    <a href="https://github.com/UCF/Athena-Framework" class="btn btn-primary btn-sm" target="_blank">GitHub Page</a>
+  </div>
+</div>
+
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.1/highlight.min.js" integrity="sha256-eOgo0OtLL4cdq7RdwRUiGKLX9XsIJ7nGhWEKbohmVAQ=" crossorigin="anonymous"></script>
+
+    <script>
+      var SEARCH_INDEX_URL = '/Athena-Framework/v2/search-index.json';
+      var SEARCH_DATA_URL = '/Athena-Framework/v2/search-data.json';
+    </script>
+    <script src="/Athena-Framework/v2/static/js/framework.min.js?v=2.0.0-alpha.1"></script>
+    <script src="/Athena-Framework/v2/static/js/docs.min.js?v=2.0.0-alpha.1"></script>
+
+  </body>
+</html>
+

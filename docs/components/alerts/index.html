@@ -17,20 +17,21 @@
     
 
     <link href="/Athena-Framework/favicon.ico" rel="shortcut icon" type="image/x-icon">
-    <link rel="stylesheet" href="/Athena-Framework/static/css/docs.min.css?v=2.0.0-alpha.1">
+    <link rel="stylesheet" href="/Athena-Framework/static/css/docs.min.css?v=1.3.2">
     <link rel="canonical" href="https://ucf.github.io/Athena-Framework/components/alerts/">
   </head>
 
   <body class="docs">
-    <nav class="navbar navbar-expand-lg bg-secondary" data-bs-theme="dark">
+<div class="bg-primary py-2" role="region" aria-label="Documentation version"><div class="container"><p class="mb-0">Athena v2.0.0-alpha.1 is available for testing. <a href="/Athena-Framework/v2/" style="color: inherit; text-decoration: underline;">Preview the v2.0.0-alpha.1 documentation</a>.</p></div></div>
+    <nav class="navbar navbar-toggleable-md navbar-inverse bg-inverse">
       <div class="container">
         <a class="navbar-brand" href="/Athena-Framework/">Athena Framework</a>
-        <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
+        <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-text">Menu</span>
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="main-nav">
-          <nav class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <nav class="navbar-nav ml-auto mb-2 mb-lg-0">
             <a class="nav-link active" href="/Athena-Framework/getting-started/quick-start">
               Documentation
             </a>
@@ -41,22 +42,22 @@
               Migration
             </a>
           </nav>
-          <form class="afd-search d-flex ms-lg-4" role="search">
-            <label for="afd-search-input" class="visually-hidden">Search the Athena Framework documentation</label>
-            <input type="search" class="form-control form-control-search" id="afd-search-input" placeholder="Search..." autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="afd-search-results" aria-expanded="false">
-            <div class="dropdown-menu" id="afd-search-results" role="listbox" aria-label="Search results"></div>
+          <form class="afd-search form-inline ml-lg-4">
+            <label for="afd-search-input" class="sr-only">Search the Athena Framework documentation</label>
+            <input type="search" class="form-control form-control-search" id="afd-search-input" placeholder="Search..." autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-owns="afd-search-results">
+            <div class="dropdown-menu" id="afd-search-results"></div>
           </form>
         </div>
       </div>
     </nav>
 
 
-<header class="header" data-bs-theme="dark">
+<header class="header bg-inverse">
   <div class="container">
     <h1 class="display-4 heading-underline mb-4">Alerts</h1>
     <div class="row">
       <div class="col-xl-10">
-        <span class="lead">
+        <span class="lead font-slab-serif">
           
             Provide contextual feedback messages for typical user actions with the handful of available and flexible alert messages.
           
@@ -67,17 +68,17 @@
 </header>
 
 <main>
-  <div class="navbar bg-primary d-md-none">
+  <div class="navbar-light bg-primary hidden-md-up">
     <div class="container d-flex flex-column align-items-end">
-      <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#afd-toc" aria-controls="afd-toc" aria-expanded="false" aria-label="Toggle documentation navigation">
-        <span class="navbar-toggler-text">Documentation<span class="visually-hidden"> Menu</span></span>
+      <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#afd-toc" aria-controls="afd-toc" aria-expanded="false" aria-label="Toggle documentation navigation">
+        <span class="navbar-toggler-text">Documentation<span class="sr-only"> Menu</span></span>
         <span class="navbar-toggler-icon"></span>
       </button>
     </div>
   </div>
   <article class="container">
     <div class="row">
-      <div class="col-md-4 order-md-last pt-3 pt-md-5 ps-lg-5">
+      <div class="col-md-4 push-md-8 pt-3 pt-md-5 pl-lg-5">
         <div id="afd-toc" class="collapse d-md-block mb-4">
   <nav class="afd-links">
     
@@ -90,14 +91,14 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link " href="#sidenav-getting-started" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-getting-started">
+            <a class="afd-toc-link " href="#sidenav-getting-started" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-getting-started">
                 Getting Started
-                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
             </a>
 
             
 
-            <div class="ms-4 collapse afd-sidenav " id="sidenav-getting-started">
+            <div class="ml-4 collapse afd-sidenav " id="sidenav-getting-started">
                 <ul class="nav d-flex flex-column">
                     
                         
@@ -193,14 +194,14 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link " href="#sidenav-layout" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-layout">
+            <a class="afd-toc-link " href="#sidenav-layout" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-layout">
                 Layout
-                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
             </a>
 
             
 
-            <div class="ms-4 collapse afd-sidenav " id="sidenav-layout">
+            <div class="ml-4 collapse afd-sidenav " id="sidenav-layout">
                 <ul class="nav d-flex flex-column">
                     
                         
@@ -263,14 +264,14 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link " href="#sidenav-content" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-content">
+            <a class="afd-toc-link " href="#sidenav-content" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-content">
                 Content
-                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
             </a>
 
             
 
-            <div class="ms-4 collapse afd-sidenav " id="sidenav-content">
+            <div class="ml-4 collapse afd-sidenav " id="sidenav-content">
                 <ul class="nav d-flex flex-column">
                     
                         
@@ -369,32 +370,21 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link active" href="#sidenav-components" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-components">
+            <a class="afd-toc-link active" href="#sidenav-components" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-components">
                 Components
-                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
             </a>
 
             
                 
             
 
-            <div class="ms-4 collapse afd-sidenav show" id="sidenav-components">
+            <div class="ml-4 collapse afd-sidenav show" id="sidenav-components">
                 <ul class="nav d-flex flex-column">
                     
                         
                     
 
-                    
-                        
-                        
-
-                        
-
-                        <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/components/accordion/">
-                                Accordion
-                            </a>
-                        </li>
                     
                         
                         
@@ -559,18 +549,7 @@
 
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/components/navs/">
-                                Navs and tabs
-                            </a>
-                        </li>
-                    
-                        
-                        
-
-                        
-
-                        <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/components/offcanvas/">
-                                Offcanvas
+                                Navs
                             </a>
                         </li>
                     
@@ -582,17 +561,6 @@
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/components/pagination/">
                                 Pagination
-                            </a>
-                        </li>
-                    
-                        
-                        
-
-                        
-
-                        <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/components/placeholders/">
-                                Placeholders
                             </a>
                         </li>
                     
@@ -635,28 +603,6 @@
                         
 
                         <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/components/spinners/">
-                                Spinners
-                            </a>
-                        </li>
-                    
-                        
-                        
-
-                        
-
-                        <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/components/toasts/">
-                                Toasts
-                            </a>
-                        </li>
-                    
-                        
-                        
-
-                        
-
-                        <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/components/tooltips/">
                                 Tooltips
                             </a>
@@ -674,14 +620,14 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link " href="#sidenav-utilities" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-utilities">
+            <a class="afd-toc-link " href="#sidenav-utilities" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-utilities">
                 Utilities
-                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
             </a>
 
             
 
-            <div class="ms-4 collapse afd-sidenav " id="sidenav-utilities">
+            <div class="ml-4 collapse afd-sidenav " id="sidenav-utilities">
                 <ul class="nav d-flex flex-column">
                     
                         
@@ -717,7 +663,7 @@
 
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/close-icon/">
-                                Close button
+                                Close icon
                             </a>
                         </li>
                     
@@ -740,6 +686,17 @@
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/display-property/">
                                 Display property
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/utilities/embeds/">
+                                Embeds
                             </a>
                         </li>
                     
@@ -793,17 +750,6 @@
                         
 
                         <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/utilities/link-utilities/">
-                                Link utilities
-                            </a>
-                        </li>
-                    
-                        
-                        
-
-                        
-
-                        <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/media-backgrounds/">
                                 Media Backgrounds
                             </a>
@@ -815,19 +761,8 @@
                         
 
                         <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/utilities/opacity/">
-                                Opacity
-                            </a>
-                        </li>
-                    
-                        
-                        
-
-                        
-
-                        <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/pointer-events/">
-                                Pointer events
+                                Pointer Events
                             </a>
                         </li>
                     
@@ -848,8 +783,8 @@
                         
 
                         <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/utilities/embeds/">
-                                Ratios
+                            <a class="nav-link " href="/Athena-Framework/utilities/screenreaders/">
+                                Screenreaders
                             </a>
                         </li>
                     
@@ -872,17 +807,6 @@
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/spacing/">
                                 Spacing
-                            </a>
-                        </li>
-                    
-                        
-                        
-
-                        
-
-                        <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/utilities/stacks/">
-                                Stacks
                             </a>
                         </li>
                     
@@ -941,28 +865,6 @@
                             </a>
                         </li>
                     
-                        
-                        
-
-                        
-
-                        <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/utilities/screenreaders/">
-                                Visually hidden content
-                            </a>
-                        </li>
-                    
-                        
-                        
-
-                        
-
-                        <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/utilities/z-index/">
-                                Z-index
-                            </a>
-                        </li>
-                    
                 </ul>
             </div>
         </div>
@@ -973,11 +875,11 @@
 </div>
 
       </div>
-      <div class="col-md-8 pt-3 pt-md-5 afd-content">
+      <div class="col-md-8 pull-md-4 pt-3 pt-md-5 afd-content">
         <p>Provide contextual feedback messages for typical user actions with the handful of available and flexible alert messages.</p>
 <h2 id="contents" tabindex="-1">Contents <a class="header-anchor" href="#contents"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
 <nav class="table-of-contents"><ul><li><a href="#contents">Contents </a></li><li><a href="#examples">Examples </a><ul><li><a href="#link-color">Link color </a></li><li><a href="#additional-content">Additional content </a></li><li><a href="#dismissing">Dismissing </a></li></ul></li><li><a href="#javascript-behavior">JavaScript behavior </a><ul><li><a href="#triggers">Triggers </a></li><li><a href="#methods">Methods </a></li><li><a href="#events">Events </a></li></ul></li></ul></nav><h2 id="examples" tabindex="-1">Examples <a class="header-anchor" href="#examples"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
-<p>Alerts are available for any length of text, as well as an optional dismiss button. Add one of the contextual classes (for example, <code>.alert-success</code>) for styling. Inline dismissal is <a href="#dismissing">handled using JavaScript</a>.</p>
+<p>Alerts are available for any length of text, as well as an optional dismiss button. For proper styling, use one of the four <strong>required</strong> contextual classes (e.g., <code>.alert-success</code>). Inline dismissal is <a href="#dismissing">handled using JavaScript</a>.</p>
 <div class="afd-example">
 <div class="alert alert-success" role="alert">
   <strong>Well done!</strong> You successfully read this important alert message.
@@ -991,7 +893,7 @@
 <div class="alert alert-danger" role="alert">
   <strong>Oh snap!</strong> Change a few things up and try submitting again.
 </div>
-</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
+</div><div class="highlight"><pre><code class="nohighlight">
 <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;alert alert-success&quot;</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;alert&quot;</span>&gt;</span>
   <span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>Well done!<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span> You successfully read this important alert message.
 <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
@@ -1005,25 +907,11 @@
   <span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>Oh snap!<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span> Change a few things up and try submitting again.
 <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 </code></pre></div>
-<p>Alert variants are generated for every theme color, so <code>.alert-primary</code>, <code>.alert-secondary</code>, <code>.alert-default</code>, <code>.alert-light</code>, and <code>.alert-dark</code> are also available. Use the four functional colors above for status messages.</p>
-<div class="afd-example">
-<div class="alert alert-primary" role="alert">A primary alert.</div>
-<div class="alert alert-secondary" role="alert">A secondary alert.</div>
-<div class="alert alert-default" role="alert">A default alert.</div>
-<div class="alert alert-light" role="alert">A light alert.</div>
-<div class="alert alert-dark" role="alert">A dark alert.</div>
-</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;alert alert-primary&quot;</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;alert&quot;</span>&gt;</span>A primary alert.<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;alert alert-secondary&quot;</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;alert&quot;</span>&gt;</span>A secondary alert.<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;alert alert-default&quot;</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;alert&quot;</span>&gt;</span>A default alert.<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;alert alert-light&quot;</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;alert&quot;</span>&gt;</span>A light alert.<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;alert alert-dark&quot;</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;alert&quot;</span>&gt;</span>A dark alert.<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-</code></pre></div>
 <div class="afd-callout afd-callout-warning"><h4 id="conveying-meaning-to-assistive-technologies" tabindex="-1">Conveying meaning to assistive technologies <a class="header-anchor" href="#conveying-meaning-to-assistive-technologies"><span class="fa fa-link" aria-label="Anchor"></span></a></h4>
-<p>Using color to add meaning only provides a visual indication, which will not be conveyed to users of assistive technologies, such as screen readers. Ensure that information denoted by the color is either obvious from the content itself (e.g. the visible text), or is included through alternative means, such as additional text hidden with the <code>.visually-hidden</code> class.</p>
+<p>Using color to add meaning only provides a visual indication, which will not be conveyed to users of assistive technologies – such as screen readers. Ensure that information denoted by the color is either obvious from the content itself (e.g. the visible text), or is included through alternative means, such as additional text hidden with the <code>.sr-only</code> class.</p>
 </div>
 <h3 id="link-color" tabindex="-1">Link color <a class="header-anchor" href="#link-color"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
-<p>Use the <code>.alert-link</code> class to give links inside an alert a matching color.</p>
+<p>Use the <code>.alert-link</code> utility class to quickly provide matching colored links within any alert.</p>
 <div class="afd-example">
 <div class="alert alert-success" role="alert">
   <strong>Well done!</strong> You successfully read <a href="#" class="alert-link">this important alert message</a>.
@@ -1037,7 +925,7 @@
 <div class="alert alert-danger" role="alert">
   <strong>Oh snap!</strong> <a href="#" class="alert-link">Change a few things up</a> and try submitting again.
 </div>
-</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
+</div><div class="highlight"><pre><code class="nohighlight">
 <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;alert alert-success&quot;</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;alert&quot;</span>&gt;</span>
   <span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>Well done!<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span> You successfully read <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;alert-link&quot;</span>&gt;</span>this important alert message<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>.
 <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
@@ -1060,7 +948,7 @@
   <hr>
   <p class="mb-0">Whenever you need to, be sure to use margin utilities to keep things nice and tidy.</p>
 </div>
-</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
+</div><div class="highlight"><pre><code class="nohighlight">
 <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;alert alert-success&quot;</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;alert&quot;</span>&gt;</span>
   <span class="hljs-tag">&lt;<span class="hljs-name">h4</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;alert-heading&quot;</span>&gt;</span>Well done!<span class="hljs-tag">&lt;/<span class="hljs-name">h4</span>&gt;</span>
   <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Aww yeah, you successfully read this important alert message. This example text is going to run a bit longer so that you can see how spacing within an alert works with this kind of content.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
@@ -1069,40 +957,42 @@
 <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 </code></pre></div>
 <h3 id="dismissing" tabindex="-1">Dismissing <a class="header-anchor" href="#dismissing"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
-<p>Athena's JavaScript can dismiss any alert inline:</p>
+<p>Using Athena's provided JavaScript, it's possible to dismiss any alert inline. Here's how:</p>
 <ul>
 <li>Be sure Athena's JavaScript is <a href="/Athena-Framework/getting-started/quick-start#3-add-javascript">included on your page correctly</a>.</li>
-<li>Add the <code>.alert-dismissible</code> class, which adds padding to the right of the alert and positions the close button.</li>
-<li>Add a close button (<code>.btn-close</code>) with the <code>data-bs-dismiss=&quot;alert&quot;</code> attribute, which triggers the JavaScript. Use a <code>&lt;button&gt;</code> element for proper behavior across devices.</li>
-<li>To animate alerts when dismissing them, add the <code>.fade</code> and <code>.show</code> classes.</li>
+<li>Add a dismiss button and the <code>.alert-dismissible</code> class, which adds extra padding to the right of the alert and positions the <code>.close</code> button.</li>
+<li>On the dismiss button, add the <code>data-dismiss=&quot;alert&quot;</code> attribute, which triggers the JavaScript functionality. Be sure to use the <code>&lt;button&gt;</code> element with it for proper behavior across all devices.</li>
+<li>To animate alerts when dismissing them, be sure to add the <code>.fade</code> and <code>.show</code> classes.</li>
 </ul>
+<p>You can see this in action with a live demo:</p>
 <div class="afd-example">
 <div class="alert alert-warning alert-dismissible fade show" role="alert">
+  <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+    <span aria-hidden="true">&times;</span>
+  </button>
   <strong>Holy guacamole!</strong> You should check in on some of those fields below.
-  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 </div>
-</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
+</div><div class="highlight"><pre><code class="nohighlight">
 <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;alert alert-warning alert-dismissible fade show&quot;</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;alert&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;close&quot;</span> <span class="hljs-attr">data-dismiss</span>=<span class="hljs-string">&quot;alert&quot;</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;Close&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">aria-hidden</span>=<span class="hljs-string">&quot;true&quot;</span>&gt;</span><span class="hljs-symbol">&amp;times;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
   <span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>Holy guacamole!<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span> You should check in on some of those fields below.
-  <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn-close&quot;</span> <span class="hljs-attr">data-bs-dismiss</span>=<span class="hljs-string">&quot;alert&quot;</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;Close&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
 <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 </code></pre></div>
-<p>When an alert is dismissed, the element is removed from the page. If a keyboard user dismisses the alert, focus is lost. Consider moving focus to a sensible place by listening for the <code>closed.bs.alert</code> event.</p>
 <h2 id="javascript-behavior" tabindex="-1">JavaScript behavior <a class="header-anchor" href="#javascript-behavior"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
 <h3 id="triggers" tabindex="-1">Triggers <a class="header-anchor" href="#triggers"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
-<p>Enable dismissal of an alert with JavaScript:</p>
-<div class="highlight"><pre tabindex="0"><code class="language-js">
-document.querySelectorAll('.alert').forEach((el) => new bootstrap.Alert(el));
+<p>Enable dismissal of an alert via JavaScript:</p>
+<div class="highlight"><pre><code class="language-js">
+$(".alert").alert()
 </code></pre></div>
-<p>Or with <code>data-bs-dismiss=&quot;alert&quot;</code> on a button <strong>within the alert</strong>, as demonstrated above:</p>
-<div class="highlight"><pre tabindex="0"><code class="nohighlight">
-<span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn-close&quot;</span> <span class="hljs-attr">data-bs-dismiss</span>=<span class="hljs-string">&quot;alert&quot;</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;Close&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+<p>Or with <code>data</code> attributes on a button <strong>within the alert</strong>, as demonstrated above:</p>
+<div class="highlight"><pre><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;close&quot;</span> <span class="hljs-attr">data-dismiss</span>=<span class="hljs-string">&quot;alert&quot;</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;Close&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">aria-hidden</span>=<span class="hljs-string">&quot;true&quot;</span>&gt;</span><span class="hljs-symbol">&amp;times;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
 </code></pre></div>
-<p>The button can also live outside the alert if it includes <code>data-bs-target</code> pointing to the alert:</p>
-<div class="highlight"><pre tabindex="0"><code class="nohighlight">
-<span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn-close&quot;</span> <span class="hljs-attr">data-bs-dismiss</span>=<span class="hljs-string">&quot;alert&quot;</span> <span class="hljs-attr">data-bs-target</span>=<span class="hljs-string">&quot;#my-alert&quot;</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;Close&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
-</code></pre></div>
-<p>Closing an alert removes it from the DOM.</p>
+<p>Note that closing an alert will remove it from the DOM.</p>
 <h3 id="methods" tabindex="-1">Methods <a class="header-anchor" href="#methods"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
 <table>
 <thead>
@@ -1113,28 +1003,18 @@ document.querySelectorAll('.alert').forEach((el) => new bootstrap.Alert(el));
 </thead>
 <tbody>
 <tr>
-<td><code>close()</code></td>
-<td>Closes an alert by removing it from the DOM. If the <code>.fade</code> and <code>.show</code> classes are present, the alert fades out before it is removed.</td>
+<td><code>$().alert()</code></td>
+<td>Makes an alert listen for click events on descendant elements which have the <code>data-dismiss=&quot;alert&quot;</code> attribute. (Not necessary when using the data-api's auto-initialization.)</td>
 </tr>
 <tr>
-<td><code>dispose()</code></td>
-<td>Destroys the alert instance.</td>
-</tr>
-<tr>
-<td><code>bootstrap.Alert.getInstance(element)</code></td>
-<td>Returns the alert instance associated with an element, or <code>null</code>.</td>
-</tr>
-<tr>
-<td><code>bootstrap.Alert.getOrCreateInstance(element)</code></td>
-<td>Returns the alert instance associated with an element, or creates one.</td>
+<td><code>$().alert('close')</code></td>
+<td>Closes an alert by removing it from the DOM. If the <code>.fade</code> and <code>.show</code> classes are present on the element, the alert will fade out before it is removed.</td>
 </tr>
 </tbody>
 </table>
-<div class="highlight"><pre tabindex="0"><code class="language-js">
-const alert = bootstrap.Alert.getOrCreateInstance('#my-alert');
-alert.close();
-</code></pre></div>
+<div class="highlight"><pre><code class="language-js">$(".alert").alert('close')</code></pre></div>
 <h3 id="events" tabindex="-1">Events <a class="header-anchor" href="#events"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<p>Athena's alert JavaScript exposes a few events for hooking into alert functionality.</p>
 <table>
 <thead>
 <tr>
@@ -1145,20 +1025,18 @@ alert.close();
 <tbody>
 <tr>
 <td><code>close.bs.alert</code></td>
-<td>Fires immediately when the <code>close()</code> method is called.</td>
+<td>This event fires immediately when the <code>close</code> instance method is called.</td>
 </tr>
 <tr>
 <td><code>closed.bs.alert</code></td>
-<td>Fires when the alert has been closed and CSS transitions have finished.</td>
+<td>This event is fired when the alert has been closed (will wait for CSS transitions to complete).</td>
 </tr>
 </tbody>
 </table>
-<div class="highlight"><pre tabindex="0"><code class="language-js">
-const myAlert = document.getElementById('my-alert');
-&NewLine;
-myAlert.addEventListener('closed.bs.alert', () => {
-  // Move focus somewhere sensible, for example the page heading.
-});
+<div class="highlight"><pre><code class="language-js">
+$('#myAlert').on('closed.bs.alert', function () {
+  // do something…
+})
 </code></pre></div>
 
       </div>
@@ -1167,35 +1045,35 @@ myAlert.addEventListener('closed.bs.alert', () => {
 </main>
 
 
-    <footer class="py-5 mt-5 bg-secondary" data-bs-theme="dark">
+    <footer class="py-5 mt-5 bg-inverse">
       <div class="container">
         <div class="row d-flex justify-content-lg-between">
           <div class="col-lg-7 col-xl-8">
             <strong class="h6 heading-underline mb-4">Athena Framework</strong>
             <ul class="nav flex-column align-items-start mb-5">
               <li class="nav-item">
-                <a class="nav-link" href="https://github.com/UCF/" target="_blank">
-                  <span class="fa fa-github-alt fa-fw me-2 text-primary" aria-hidden="true"></span>UCF GitHub
+                <a class="nav-link bg-inverse-link" href="https://github.com/UCF/" target="_blank">
+                  <span class="fa fa-github-alt fa-fw mr-2 text-primary" aria-hidden="true"></span>UCF GitHub
                 </a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" href="https://teams.microsoft.com/l/channel/19%3a5eb5b17431324e00a04df904aca60eb9%40thread.skype/Athena%2520Framework?groupId=186c959e-ff92-42fe-85ad-e6a90f911fdd&tenantId=bb932f15-ef38-42ba-91fc-f3c59d5dd1f1" target="_blank">
-                  <span class="fa fa-users fa-fw me-2 text-primary" aria-hidden="true"></span>Athena Framework Teams Channel
+                <a class="nav-link bg-inverse-link" href="https://teams.microsoft.com/l/channel/19%3a5eb5b17431324e00a04df904aca60eb9%40thread.skype/Athena%2520Framework?groupId=186c959e-ff92-42fe-85ad-e6a90f911fdd&tenantId=bb932f15-ef38-42ba-91fc-f3c59d5dd1f1" target="_blank">
+                  <span class="fa fa-users fa-fw mr-2 text-primary" aria-hidden="true"></span>Athena Framework Teams Channel
                 </a>
               </li>
             </ul>
             <p>
-              Current version: <strong>v2.0.0-alpha.1</strong>.
+              Current version: <strong>v1.3.2</strong>.
             </p>
             <p class="mb-0">
-              Code licensed <a href="https://github.com/UCF/Athena-Framework/blob/master/LICENSE">MIT</a>, docs <a href="https://github.com/UCF/Athena-Framework/blob/master/docs/LICENSE">CC BY 3.0</a>.
+              Code licensed <a class="bg-inverse-link" href="https://github.com/UCF/Athena-Framework/blob/master/LICENSE">MIT</a>, docs <a class="bg-inverse-link" href="https://github.com/UCF/Athena-Framework/blob/master/docs/LICENSE">CC BY 3.0</a>.
             </p>
           </div>
           <div class="col-lg-5 col-xl-4 mt-5 mt-lg-0">
-            <div class="card card-outline-i-primary card-github">
-  <div class="card-body">
+            <div class="card card-outline-inverse card-github">
+  <div class="card-block">
     <h2 class="card-title h4">Want to contribute?</h2>
-    <p class="card-text">If you're interested in contributing to the Athena Framework, please read our <a href="https://github.com/UCF/Athena-Framework/blob/master/CONTRIBUTING.md">contributing guidelines</a>, then submit a new issue or pull request.</p>
+    <p class="card-text">If you're interested in contributing to the Athena Framework, please read our <a class="bg-inverse-link" href="https://github.com/UCF/Athena-Framework/blob/master/CONTRIBUTING.md">contributing guidelines</a>, then submit a new issue or pull request.</p>
     <a href="https://github.com/UCF/Athena-Framework" class="btn btn-primary btn-sm" target="_blank">GitHub Page</a>
   </div>
 </div>
@@ -1205,14 +1083,16 @@ myAlert.addEventListener('closed.bs.alert', () => {
       </div>
     </footer>
 
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js" integrity="sha384-vtXRMe3mGCbOeY7l30aIg8H9p3GdeSe4IFlP6G8JMa7o7lXvnz3GFKzPxzJdPfGK" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tether/1.4.7/js/tether.min.js" integrity="sha384-CPFFlrdhp9pDDCqRqdTKNZ5oAHsnfnvHGt0CsRIeL5Gc7V/OkP1Y4w8zTxlV3mat" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/corejs-typeahead/1.2.1/typeahead.bundle.min.js" integrity="sha256-VCsWOz+0GuHdS/sIICtQNTFJdbaDI80rxvoB7BXabrU=" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.1/highlight.min.js" integrity="sha256-eOgo0OtLL4cdq7RdwRUiGKLX9XsIJ7nGhWEKbohmVAQ=" crossorigin="anonymous"></script>
 
     <script>
       var SEARCH_INDEX_URL = '/Athena-Framework/search-index.json';
       var SEARCH_DATA_URL = '/Athena-Framework/search-data.json';
     </script>
-    <script src="/Athena-Framework/static/js/framework.min.js?v=2.0.0-alpha.1"></script>
-    <script src="/Athena-Framework/static/js/docs.min.js?v=2.0.0-alpha.1"></script>
+    <script src="/Athena-Framework/static/js/docs.min.js?v=1.3.2"></script>
 
   </body>
 </html>

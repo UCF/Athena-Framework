@@ -17,20 +17,21 @@
     
 
     <link href="/Athena-Framework/favicon.ico" rel="shortcut icon" type="image/x-icon">
-    <link rel="stylesheet" href="/Athena-Framework/static/css/docs.min.css?v=2.0.0-alpha.1">
+    <link rel="stylesheet" href="/Athena-Framework/static/css/docs.min.css?v=1.3.2">
     <link rel="canonical" href="https://ucf.github.io/Athena-Framework/utilities/position/">
   </head>
 
   <body class="docs">
-    <nav class="navbar navbar-expand-lg bg-secondary" data-bs-theme="dark">
+<div class="bg-primary py-2" role="region" aria-label="Documentation version"><div class="container"><p class="mb-0">Athena v2.0.0-alpha.1 is available for testing. <a href="/Athena-Framework/v2/" style="color: inherit; text-decoration: underline;">Preview the v2.0.0-alpha.1 documentation</a>.</p></div></div>
+    <nav class="navbar navbar-toggleable-md navbar-inverse bg-inverse">
       <div class="container">
         <a class="navbar-brand" href="/Athena-Framework/">Athena Framework</a>
-        <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
+        <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-text">Menu</span>
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="main-nav">
-          <nav class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <nav class="navbar-nav ml-auto mb-2 mb-lg-0">
             <a class="nav-link active" href="/Athena-Framework/getting-started/quick-start">
               Documentation
             </a>
@@ -41,24 +42,22 @@
               Migration
             </a>
           </nav>
-          <form class="afd-search d-flex ms-lg-4" role="search">
-            <label for="afd-search-input" class="visually-hidden">Search the Athena Framework documentation</label>
-            <input type="search" class="form-control form-control-search" id="afd-search-input" placeholder="Search..." autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="afd-search-results" aria-expanded="false">
-            <div class="dropdown-menu" id="afd-search-results" role="listbox" aria-label="Search results"></div>
+          <form class="afd-search form-inline ml-lg-4">
+            <label for="afd-search-input" class="sr-only">Search the Athena Framework documentation</label>
+            <input type="search" class="form-control form-control-search" id="afd-search-input" placeholder="Search..." autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-owns="afd-search-results">
+            <div class="dropdown-menu" id="afd-search-results"></div>
           </form>
         </div>
       </div>
     </nav>
 
 
-<header class="header" data-bs-theme="dark">
+<header class="header bg-inverse">
   <div class="container">
     <h1 class="display-4 heading-underline mb-4">Position</h1>
     <div class="row">
       <div class="col-xl-10">
-        <span class="lead">
-          
-            Bootstrap 5's position, offset, and sticky utilities, plus Athena's responsive position classes.
+        <span class="lead font-slab-serif">
           
         </span>
       </div>
@@ -67,17 +66,17 @@
 </header>
 
 <main>
-  <div class="navbar bg-primary d-md-none">
+  <div class="navbar-light bg-primary hidden-md-up">
     <div class="container d-flex flex-column align-items-end">
-      <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#afd-toc" aria-controls="afd-toc" aria-expanded="false" aria-label="Toggle documentation navigation">
-        <span class="navbar-toggler-text">Documentation<span class="visually-hidden"> Menu</span></span>
+      <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#afd-toc" aria-controls="afd-toc" aria-expanded="false" aria-label="Toggle documentation navigation">
+        <span class="navbar-toggler-text">Documentation<span class="sr-only"> Menu</span></span>
         <span class="navbar-toggler-icon"></span>
       </button>
     </div>
   </div>
   <article class="container">
     <div class="row">
-      <div class="col-md-4 order-md-last pt-3 pt-md-5 ps-lg-5">
+      <div class="col-md-4 push-md-8 pt-3 pt-md-5 pl-lg-5">
         <div id="afd-toc" class="collapse d-md-block mb-4">
   <nav class="afd-links">
     
@@ -90,14 +89,14 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link " href="#sidenav-getting-started" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-getting-started">
+            <a class="afd-toc-link " href="#sidenav-getting-started" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-getting-started">
                 Getting Started
-                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
             </a>
 
             
 
-            <div class="ms-4 collapse afd-sidenav " id="sidenav-getting-started">
+            <div class="ml-4 collapse afd-sidenav " id="sidenav-getting-started">
                 <ul class="nav d-flex flex-column">
                     
                         
@@ -193,14 +192,14 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link " href="#sidenav-layout" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-layout">
+            <a class="afd-toc-link " href="#sidenav-layout" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-layout">
                 Layout
-                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
             </a>
 
             
 
-            <div class="ms-4 collapse afd-sidenav " id="sidenav-layout">
+            <div class="ml-4 collapse afd-sidenav " id="sidenav-layout">
                 <ul class="nav d-flex flex-column">
                     
                         
@@ -263,14 +262,14 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link " href="#sidenav-content" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-content">
+            <a class="afd-toc-link " href="#sidenav-content" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-content">
                 Content
-                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
             </a>
 
             
 
-            <div class="ms-4 collapse afd-sidenav " id="sidenav-content">
+            <div class="ml-4 collapse afd-sidenav " id="sidenav-content">
                 <ul class="nav d-flex flex-column">
                     
                         
@@ -366,30 +365,19 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link " href="#sidenav-components" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-components">
+            <a class="afd-toc-link " href="#sidenav-components" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-components">
                 Components
-                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
             </a>
 
             
 
-            <div class="ms-4 collapse afd-sidenav " id="sidenav-components">
+            <div class="ml-4 collapse afd-sidenav " id="sidenav-components">
                 <ul class="nav d-flex flex-column">
                     
                         
                     
 
-                    
-                        
-                        
-
-                        
-
-                        <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/components/accordion/">
-                                Accordion
-                            </a>
-                        </li>
                     
                         
                         
@@ -552,18 +540,7 @@
 
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/components/navs/">
-                                Navs and tabs
-                            </a>
-                        </li>
-                    
-                        
-                        
-
-                        
-
-                        <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/components/offcanvas/">
-                                Offcanvas
+                                Navs
                             </a>
                         </li>
                     
@@ -575,17 +552,6 @@
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/components/pagination/">
                                 Pagination
-                            </a>
-                        </li>
-                    
-                        
-                        
-
-                        
-
-                        <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/components/placeholders/">
-                                Placeholders
                             </a>
                         </li>
                     
@@ -628,28 +594,6 @@
                         
 
                         <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/components/spinners/">
-                                Spinners
-                            </a>
-                        </li>
-                    
-                        
-                        
-
-                        
-
-                        <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/components/toasts/">
-                                Toasts
-                            </a>
-                        </li>
-                    
-                        
-                        
-
-                        
-
-                        <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/components/tooltips/">
                                 Tooltips
                             </a>
@@ -670,16 +614,16 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link active" href="#sidenav-utilities" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-utilities">
+            <a class="afd-toc-link active" href="#sidenav-utilities" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-utilities">
                 Utilities
-                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
             </a>
 
             
                 
             
 
-            <div class="ms-4 collapse afd-sidenav show" id="sidenav-utilities">
+            <div class="ml-4 collapse afd-sidenav show" id="sidenav-utilities">
                 <ul class="nav d-flex flex-column">
                     
                         
@@ -715,7 +659,7 @@
 
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/close-icon/">
-                                Close button
+                                Close icon
                             </a>
                         </li>
                     
@@ -738,6 +682,17 @@
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/display-property/">
                                 Display property
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/utilities/embeds/">
+                                Embeds
                             </a>
                         </li>
                     
@@ -791,17 +746,6 @@
                         
 
                         <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/utilities/link-utilities/">
-                                Link utilities
-                            </a>
-                        </li>
-                    
-                        
-                        
-
-                        
-
-                        <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/media-backgrounds/">
                                 Media Backgrounds
                             </a>
@@ -813,19 +757,8 @@
                         
 
                         <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/utilities/opacity/">
-                                Opacity
-                            </a>
-                        </li>
-                    
-                        
-                        
-
-                        
-
-                        <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/pointer-events/">
-                                Pointer events
+                                Pointer Events
                             </a>
                         </li>
                     
@@ -848,8 +781,8 @@
                         
 
                         <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/utilities/embeds/">
-                                Ratios
+                            <a class="nav-link " href="/Athena-Framework/utilities/screenreaders/">
+                                Screenreaders
                             </a>
                         </li>
                     
@@ -872,17 +805,6 @@
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/spacing/">
                                 Spacing
-                            </a>
-                        </li>
-                    
-                        
-                        
-
-                        
-
-                        <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/utilities/stacks/">
-                                Stacks
                             </a>
                         </li>
                     
@@ -941,28 +863,6 @@
                             </a>
                         </li>
                     
-                        
-                        
-
-                        
-
-                        <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/utilities/screenreaders/">
-                                Visually hidden content
-                            </a>
-                        </li>
-                    
-                        
-                        
-
-                        
-
-                        <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/utilities/z-index/">
-                                Z-index
-                            </a>
-                        </li>
-                    
                 </ul>
             </div>
         </div>
@@ -973,50 +873,15 @@
 </div>
 
       </div>
-      <div class="col-md-8 pt-3 pt-md-5 afd-content">
-        <p>Position utilities place an element outside the normal document flow, or set the containing block for things like <a href="/Athena-Framework/utilities/stretched-links/">stretched links</a>. Bootstrap 5 provides the basic <code>position</code> values and edge offsets. Athena adds responsive classes that combine position, offsets, and <code>z-index</code>, so an element can be positioned at one breakpoint and back in the normal flow at another.</p>
+      <div class="col-md-8 pull-md-4 pt-3 pt-md-5 afd-content">
+        <p>Position utilities are helpful for quickly placing a component outside the normal document flow, or for adjusting/defining the containing block for things like <a href="/Athena-Framework/utilities/stretched-links/">stretched links</a>.</p>
 <h2 id="contents" tabindex="-1">Contents <a class="header-anchor" href="#contents"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
-<nav class="table-of-contents"><ul><li><a href="#contents">Contents </a></li><li><a href="#position-values">Position values </a></li><li><a href="#arrange-elements">Arrange elements </a><ul><li><a href="#center-elements">Center elements </a></li></ul></li><li><a href="#responsive-position-athena">Responsive position (Athena) </a><ul><li><a href="#static">Static </a></li><li><a href="#relative">Relative </a></li><li><a href="#absolute-top-and-bottom">Absolute top and bottom </a></li><li><a href="#fixed-top-and-bottom">Fixed top and bottom </a></li></ul></li><li><a href="#sticky-top">Sticky top </a></li></ul></nav><h2 id="position-values" tabindex="-1">Position values <a class="header-anchor" href="#position-values"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
-<p>Bootstrap's position classes set <code>position</code> only. They aren't responsive.</p>
-<div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<nav class="table-of-contents"><ul><li><a href="#contents">Contents </a></li><li><a href="#static">Static </a></li><li><a href="#relative">Relative </a></li><li><a href="#absolute">Absolute </a><ul><li><a href="#absolute-top">Absolute Top </a></li><li><a href="#absolute-bottom">Absolute Bottom </a></li></ul></li><li><a href="#fixed">Fixed </a><ul><li><a href="#fixed-top">Fixed Top </a></li><li><a href="#fixed-bottom">Fixed Bottom </a></li></ul></li><li><a href="#sticky-top">Sticky top </a><ul><li><a href="#dynamic-position-sticky-top-insertion">Dynamic .position-sticky-top insertion </a></li></ul></li></ul></nav><h2 id="static" tabindex="-1">Static <a class="header-anchor" href="#static"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<p>Assign <code>position: static</code> to an element.  Note that directional position values previously set on the element (<code>top</code>, <code>right</code>, <code>bottom</code>, <code>left</code>) and <code>z-index</code> will have no effect.</p>
+<div class="highlight"><pre><code class="nohighlight">
 <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;position-static&quot;</span>&gt;</span>...<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;position-relative&quot;</span>&gt;</span>...<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;position-absolute&quot;</span>&gt;</span>...<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;position-fixed&quot;</span>&gt;</span>...<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;position-sticky&quot;</span>&gt;</span>...<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 </code></pre></div>
-<h2 id="arrange-elements" tabindex="-1">Arrange elements <a class="header-anchor" href="#arrange-elements"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
-<p>Place an element with the edge classes <code>.top-*</code>, <code>.bottom-*</code>, <code>.start-*</code>, and <code>.end-*</code>. Each takes <code>0</code>, <code>50</code>, or <code>100</code> (percent). <code>.start</code> and <code>.end</code> replace left and right.</p>
-<div class="afd-example">
-<div class="position-relative bg-body-tertiary" style="height: 160px;">
-  <div class="position-absolute top-0 start-0 bg-secondary p-2">Top start</div>
-  <div class="position-absolute top-0 end-0 bg-secondary p-2">Top end</div>
-  <div class="position-absolute bottom-0 start-0 bg-secondary p-2">Bottom start</div>
-  <div class="position-absolute bottom-0 end-0 bg-secondary p-2">Bottom end</div>
-</div>
-</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;position-relative bg-body-tertiary&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;height: 160px;&quot;</span>&gt;</span>
-  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;position-absolute top-0 start-0 bg-secondary p-2&quot;</span>&gt;</span>Top start<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;position-absolute top-0 end-0 bg-secondary p-2&quot;</span>&gt;</span>Top end<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;position-absolute bottom-0 start-0 bg-secondary p-2&quot;</span>&gt;</span>Bottom start<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;position-absolute bottom-0 end-0 bg-secondary p-2&quot;</span>&gt;</span>Bottom end<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-</code></pre></div>
-<h3 id="center-elements" tabindex="-1">Center elements <a class="header-anchor" href="#center-elements"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
-<p><code>.translate-middle</code> shifts an element back by half its own width and height, which centers it on its offset point. <code>.translate-middle-x</code> and <code>.translate-middle-y</code> work in one direction.</p>
-<div class="afd-example">
-<div class="position-relative bg-body-tertiary" style="height: 160px;">
-  <div class="position-absolute top-50 start-50 translate-middle bg-primary p-2">Centered</div>
-</div>
-</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;position-relative bg-body-tertiary&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;height: 160px;&quot;</span>&gt;</span>
-  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;position-absolute top-50 start-50 translate-middle bg-primary p-2&quot;</span>&gt;</span>Centered<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-</code></pre></div>
-<h2 id="responsive-position-athena" tabindex="-1">Responsive position (Athena) <a class="header-anchor" href="#responsive-position-athena"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
-<p>These Athena classes apply at their breakpoint and wider. Each also has an unprefixed form for all screen sizes, except where noted.</p>
-<h3 id="static" tabindex="-1">Static <a class="header-anchor" href="#static"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
-<p><code>.position-{breakpoint}-static</code> sets <code>position: static</code>. Offsets (<code>top</code>, <code>right</code>, <code>bottom</code>, <code>left</code>) and <code>z-index</code> set on the element stop having an effect.</p>
+<p>Responsive variations also exist for <code>.position-static</code>:</p>
 <ul>
 <li><code>.position-static</code></li>
 <li><code>.position-sm-static</code></li>
@@ -1024,9 +889,12 @@
 <li><code>.position-lg-static</code></li>
 <li><code>.position-xl-static</code></li>
 </ul>
-<h3 id="relative" tabindex="-1">Relative <a class="header-anchor" href="#relative"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
-<p><code>.position-{breakpoint}-relative</code> sets <code>position: relative</code> and also resets offsets (<code>inset: auto</code>) and <code>z-index: auto</code>, so it can undo an absolute or fixed class from a smaller breakpoint.</p>
-<p>The unprefixed <code>.position-relative</code> is Bootstrap's. It sets <code>position</code> only and doesn't reset offsets or <code>z-index</code>.</p>
+<h2 id="relative" tabindex="-1">Relative <a class="header-anchor" href="#relative"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<p>Assign <code>position: relative</code> to an element.  This utility class also unsets any previously-set directional position values on the element (<code>top</code>, <code>right</code>, <code>bottom</code>, <code>left</code>), and <code>z-index</code> is reset (via <code>z-index: auto</code>).</p>
+<div class="highlight"><pre><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;position-relative&quot;</span>&gt;</span>...<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+</code></pre></div>
+<p>Responsive variations also exist for <code>.position-relative</code>:</p>
 <ul>
 <li><code>.position-relative</code></li>
 <li><code>.position-sm-relative</code></li>
@@ -1034,58 +902,89 @@
 <li><code>.position-lg-relative</code></li>
 <li><code>.position-xl-relative</code></li>
 </ul>
-<h3 id="absolute-top-and-bottom" tabindex="-1">Absolute top and bottom <a class="header-anchor" href="#absolute-top-and-bottom"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
-<p>Place an element at the top or bottom of its <a href="/Athena-Framework/utilities/stretched-links/#identifying-the-containing-block">containing block</a>, from edge to edge. Without a positioned ancestor, it's placed relative to the document. These classes set <code>z-index: auto</code>; adjust stacking with the <a href="/Athena-Framework/utilities/z-index">z-index utilities</a>.</p>
-<div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<h2 id="absolute" tabindex="-1">Absolute <a class="header-anchor" href="#absolute"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<p>Position an element at the top or bottom of its <a href="/Athena-Framework/utilities/stretched-links/#identifying-the-containing-block">containing block</a>, from edge to edge. Keep in mind that an absolutely-positioned element without a containing block will be positioned relative to the document.</p>
+<p>Note that <code>z-index</code> is reset with this class (via <code>z-index: auto</code>); if you need to adjust z-index stacking, you'll need custom CSS.</p>
+<h3 id="absolute-top" tabindex="-1">Absolute Top <a class="header-anchor" href="#absolute-top"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<div class="highlight"><pre><code class="nohighlight">
 <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;position-absolute-top&quot;</span>&gt;</span>...<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+</code></pre></div>
+<p>Responsive variations also exist for <code>.position-absolute-top</code>:</p>
+<ul>
+<li><code>.position-absolute-top</code></li>
+<li><code>.position-sm-absolute-top</code></li>
+<li><code>.position-md-absolute-top</code></li>
+<li><code>.position-lg-absolute-top</code></li>
+<li><code>.position-xl-absolute-top</code></li>
+</ul>
+<h3 id="absolute-bottom" tabindex="-1">Absolute Bottom <a class="header-anchor" href="#absolute-bottom"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<div class="highlight"><pre><code class="nohighlight">
 <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;position-absolute-bottom&quot;</span>&gt;</span>...<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 </code></pre></div>
+<p>Responsive variations also exist for <code>.position-absolute-bottom</code>:</p>
 <ul>
-<li><code>.position-absolute-top</code>, <code>.position-absolute-bottom</code></li>
-<li><code>.position-sm-absolute-top</code>, <code>.position-sm-absolute-bottom</code></li>
-<li><code>.position-md-absolute-top</code>, <code>.position-md-absolute-bottom</code></li>
-<li><code>.position-lg-absolute-top</code>, <code>.position-lg-absolute-bottom</code></li>
-<li><code>.position-xl-absolute-top</code>, <code>.position-xl-absolute-bottom</code></li>
+<li><code>.position-absolute-bottom</code></li>
+<li><code>.position-sm-absolute-bottom</code></li>
+<li><code>.position-md-absolute-bottom</code></li>
+<li><code>.position-lg-absolute-bottom</code></li>
+<li><code>.position-xl-absolute-bottom</code></li>
 </ul>
-<p>This example is absolute at <code>md</code> and wider and in the normal flow below that.</p>
-<div class="afd-example">
-<div class="position-relative bg-body-tertiary" style="min-height: 120px;">
-  <div class="position-md-absolute-bottom bg-secondary p-2">Absolute bottom from md up</div>
-</div>
-</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;position-relative bg-body-tertiary&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;min-height: 120px;&quot;</span>&gt;</span>
-  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;position-md-absolute-bottom bg-secondary p-2&quot;</span>&gt;</span>Absolute bottom from md up<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-</code></pre></div>
-<h3 id="fixed-top-and-bottom" tabindex="-1">Fixed top and bottom <a class="header-anchor" href="#fixed-top-and-bottom"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
-<p>Place an element at the top or bottom of the viewport, from edge to edge. Fixed elements cover page content, so you may need to add padding to the <code>&lt;body&gt;</code> or another element to make room.</p>
-<p><code>.fixed-{breakpoint}-top</code> and <code>.fixed-{breakpoint}-bottom</code> are aliases for the same rules, kept from v1.</p>
-<div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<h2 id="fixed" tabindex="-1">Fixed <a class="header-anchor" href="#fixed"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<p>Position an element at the top or bottom of the viewport, from edge to edge. Be sure you understand the ramifications of fixed position in your project; you may need to add aditional CSS.</p>
+<h3 id="fixed-top" tabindex="-1">Fixed Top <a class="header-anchor" href="#fixed-top"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<div class="highlight"><pre><code class="nohighlight">
 <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;position-fixed-top&quot;</span>&gt;</span>...<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+</code></pre></div>
+<p>You can also use the alias <code>.fixed-top</code> for backward compatibility with previous versions of Athena.</p>
+<p>Responsive variations also exist for <code>.position-fixed-top</code>/<code>.fixed-top</code>:</p>
+<ul>
+<li><code>.position-fixed-top</code></li>
+<li><code>.position-sm-fixed-top</code></li>
+<li><code>.position-md-fixed-top</code></li>
+<li><code>.position-lg-fixed-top</code></li>
+<li><code>.position-xl-fixed-top</code></li>
+<li><code>.fixed-top</code></li>
+<li><code>.fixed-sm-top</code></li>
+<li><code>.fixed-md-top</code></li>
+<li><code>.fixed-lg-top</code></li>
+<li><code>.fixed-xl-top</code></li>
+</ul>
+<h3 id="fixed-bottom" tabindex="-1">Fixed Bottom <a class="header-anchor" href="#fixed-bottom"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<div class="highlight"><pre><code class="nohighlight">
 <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;position-fixed-bottom&quot;</span>&gt;</span>...<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 </code></pre></div>
+<p>You can also use the alias <code>.fixed-bottom</code> for backward compatibility with previous versions of Athena.</p>
+<p>Responsive variations also exist for <code>.position-fixed-bottom</code>/<code>.fixed-bottom</code>:</p>
 <ul>
-<li><code>.position-fixed-top</code>, <code>.fixed-top</code></li>
-<li><code>.position-fixed-bottom</code>, <code>.fixed-bottom</code></li>
-<li><code>.position-sm-fixed-top</code>, <code>.fixed-sm-top</code></li>
-<li><code>.position-sm-fixed-bottom</code>, <code>.fixed-sm-bottom</code></li>
-<li><code>.position-md-fixed-top</code>, <code>.fixed-md-top</code></li>
-<li><code>.position-md-fixed-bottom</code>, <code>.fixed-md-bottom</code></li>
-<li><code>.position-lg-fixed-top</code>, <code>.fixed-lg-top</code></li>
-<li><code>.position-lg-fixed-bottom</code>, <code>.fixed-lg-bottom</code></li>
-<li><code>.position-xl-fixed-top</code>, <code>.fixed-xl-top</code></li>
-<li><code>.position-xl-fixed-bottom</code>, <code>.fixed-xl-bottom</code></li>
+<li><code>.position-fixed-bottom</code></li>
+<li><code>.position-sm-fixed-bottom</code></li>
+<li><code>.position-md-fixed-bottom</code></li>
+<li><code>.position-lg-fixed-bottom</code></li>
+<li><code>.position-xl-fixed-bottom</code></li>
+<li><code>.fixed-bottom</code></li>
+<li><code>.fixed-sm-bottom</code></li>
+<li><code>.fixed-md-bottom</code></li>
+<li><code>.fixed-lg-bottom</code></li>
+<li><code>.fixed-xl-bottom</code></li>
 </ul>
 <h2 id="sticky-top" tabindex="-1">Sticky top <a class="header-anchor" href="#sticky-top"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
-<p><code>.sticky-top</code> keeps an element at the top of the viewport once you scroll past it. <code>.sticky-bottom</code> does the same at the bottom. Both have responsive forms, such as <code>.sticky-md-top</code>.</p>
-<div class="highlight"><pre tabindex="0"><code class="nohighlight">
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;sticky-top&quot;</span>&gt;</span>...<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;sticky-lg-top&quot;</span>&gt;</span>...<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;sticky-bottom&quot;</span>&gt;</span>...<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<p>Position an element at the top of the viewport, from edge to edge, but only after you scroll past it.</p>
+<div class="highlight"><pre><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;position-sticky-top&quot;</span>&gt;</span>...<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 </code></pre></div>
-<p>v1's <code>.position-sticky-top</code> is now <code>.sticky-top</code>. Every supported browser handles <code>position: sticky</code> natively, so v1's Stickyfill polyfill and <code>stickyTop</code> jQuery plugin are removed. Elements added after page load need no setup.</p>
-<p>A sticky element sticks only within its parent, and an ancestor with <code>overflow: hidden</code> stops it from sticking. Don't combine sticky classes with Athena's other position classes on the same element.</p>
-<p>For a full-width bar that should stay in view, use <code>.sticky-top</code> before reaching for a fixed class. It doesn't cover content until the user scrolls.</p>
+<p>You can also use the alias <code>.sticky-top</code> for backward compatibility with previous versions of Athena.</p>
+<div class="afd-callout afd-callout-warning"><h3 id="not-compatible-with-other-position-utilities" tabindex="-1">Not compatible with other position utilities <a class="header-anchor" href="#not-compatible-with-other-position-utilities"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<p>Note that responsive variants for the sticky top utility are currently not available, and the sticky top utility is not compatible with Athena's other position utilities.</p>
+</div>
+<div class="afd-callout afd-callout-warning"><h3 id="polyfill-for-position-sticky" tabindex="-1">Polyfill for <code>position: sticky</code> <a class="header-anchor" href="#polyfill-for-position-sticky"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<p>The sticky top utility uses CSS's <code>position: sticky</code>, which is polyfilled in Athena using Stickyfill for full cross-browser support; however, we still recommend testing its usage thoroughly in <a href="http://caniuse.com/#search=sticky">browsers that require the polyfill</a> to ensure it behaves properly.</p>
+</div>
+<h3 id="dynamic-position-sticky-top-insertion" tabindex="-1">Dynamic <code>.position-sticky-top</code> insertion <a class="header-anchor" href="#dynamic-position-sticky-top-insertion"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<p>For any sticky top element inserted into the document after it has finished loading, or for elements whose sticky top class was added to an element on-the-fly, you'll need to use Athena's stickyTop plugin to initialize polyfill support for that element:</p>
+<div class="highlight"><pre><code class="language-javascript">
+$('#my-sticky-elem').stickyTop();
+</code></pre></div>
+<p>...where <code>#my-sticky-elem</code> is a valid element with the class <code>.position-sticky-top</code> or <code>.sticky-top</code>.</p>
 
       </div>
     </div>
@@ -1093,35 +992,35 @@
 </main>
 
 
-    <footer class="py-5 mt-5 bg-secondary" data-bs-theme="dark">
+    <footer class="py-5 mt-5 bg-inverse">
       <div class="container">
         <div class="row d-flex justify-content-lg-between">
           <div class="col-lg-7 col-xl-8">
             <strong class="h6 heading-underline mb-4">Athena Framework</strong>
             <ul class="nav flex-column align-items-start mb-5">
               <li class="nav-item">
-                <a class="nav-link" href="https://github.com/UCF/" target="_blank">
-                  <span class="fa fa-github-alt fa-fw me-2 text-primary" aria-hidden="true"></span>UCF GitHub
+                <a class="nav-link bg-inverse-link" href="https://github.com/UCF/" target="_blank">
+                  <span class="fa fa-github-alt fa-fw mr-2 text-primary" aria-hidden="true"></span>UCF GitHub
                 </a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" href="https://teams.microsoft.com/l/channel/19%3a5eb5b17431324e00a04df904aca60eb9%40thread.skype/Athena%2520Framework?groupId=186c959e-ff92-42fe-85ad-e6a90f911fdd&tenantId=bb932f15-ef38-42ba-91fc-f3c59d5dd1f1" target="_blank">
-                  <span class="fa fa-users fa-fw me-2 text-primary" aria-hidden="true"></span>Athena Framework Teams Channel
+                <a class="nav-link bg-inverse-link" href="https://teams.microsoft.com/l/channel/19%3a5eb5b17431324e00a04df904aca60eb9%40thread.skype/Athena%2520Framework?groupId=186c959e-ff92-42fe-85ad-e6a90f911fdd&tenantId=bb932f15-ef38-42ba-91fc-f3c59d5dd1f1" target="_blank">
+                  <span class="fa fa-users fa-fw mr-2 text-primary" aria-hidden="true"></span>Athena Framework Teams Channel
                 </a>
               </li>
             </ul>
             <p>
-              Current version: <strong>v2.0.0-alpha.1</strong>.
+              Current version: <strong>v1.3.2</strong>.
             </p>
             <p class="mb-0">
-              Code licensed <a href="https://github.com/UCF/Athena-Framework/blob/master/LICENSE">MIT</a>, docs <a href="https://github.com/UCF/Athena-Framework/blob/master/docs/LICENSE">CC BY 3.0</a>.
+              Code licensed <a class="bg-inverse-link" href="https://github.com/UCF/Athena-Framework/blob/master/LICENSE">MIT</a>, docs <a class="bg-inverse-link" href="https://github.com/UCF/Athena-Framework/blob/master/docs/LICENSE">CC BY 3.0</a>.
             </p>
           </div>
           <div class="col-lg-5 col-xl-4 mt-5 mt-lg-0">
-            <div class="card card-outline-i-primary card-github">
-  <div class="card-body">
+            <div class="card card-outline-inverse card-github">
+  <div class="card-block">
     <h2 class="card-title h4">Want to contribute?</h2>
-    <p class="card-text">If you're interested in contributing to the Athena Framework, please read our <a href="https://github.com/UCF/Athena-Framework/blob/master/CONTRIBUTING.md">contributing guidelines</a>, then submit a new issue or pull request.</p>
+    <p class="card-text">If you're interested in contributing to the Athena Framework, please read our <a class="bg-inverse-link" href="https://github.com/UCF/Athena-Framework/blob/master/CONTRIBUTING.md">contributing guidelines</a>, then submit a new issue or pull request.</p>
     <a href="https://github.com/UCF/Athena-Framework" class="btn btn-primary btn-sm" target="_blank">GitHub Page</a>
   </div>
 </div>
@@ -1131,14 +1030,16 @@
       </div>
     </footer>
 
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js" integrity="sha384-vtXRMe3mGCbOeY7l30aIg8H9p3GdeSe4IFlP6G8JMa7o7lXvnz3GFKzPxzJdPfGK" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tether/1.4.7/js/tether.min.js" integrity="sha384-CPFFlrdhp9pDDCqRqdTKNZ5oAHsnfnvHGt0CsRIeL5Gc7V/OkP1Y4w8zTxlV3mat" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/corejs-typeahead/1.2.1/typeahead.bundle.min.js" integrity="sha256-VCsWOz+0GuHdS/sIICtQNTFJdbaDI80rxvoB7BXabrU=" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.1/highlight.min.js" integrity="sha256-eOgo0OtLL4cdq7RdwRUiGKLX9XsIJ7nGhWEKbohmVAQ=" crossorigin="anonymous"></script>
 
     <script>
       var SEARCH_INDEX_URL = '/Athena-Framework/search-index.json';
       var SEARCH_DATA_URL = '/Athena-Framework/search-data.json';
     </script>
-    <script src="/Athena-Framework/static/js/framework.min.js?v=2.0.0-alpha.1"></script>
-    <script src="/Athena-Framework/static/js/docs.min.js?v=2.0.0-alpha.1"></script>
+    <script src="/Athena-Framework/static/js/docs.min.js?v=1.3.2"></script>
 
   </body>
 </html>

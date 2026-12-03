@@ -1,6 +1,7 @@
 /* eslint no-sync: "off", no-console: "off" */
 
 const exec         = require('child_process').exec;
+const execFileSync = require('child_process').execFileSync;
 const esbuild      = require('esbuild');
 const fs           = require('fs');
 const gulp         = require('gulp');
@@ -15,6 +16,9 @@ const replace      = require('gulp-replace');
 const sass         = require('gulp-sass')(require('sass'));
 const lunr         = require('lunr');
 const merge        = require('merge');
+const os           = require('os');
+const path         = require('path');
+const docsVersions = require('./_docs/_data/docsVersions.js');
 
 
 let config = {
@@ -391,6 +395,102 @@ gulp.task('docs-watch', () => {
   });
 });
 
+// Copies the built docs of an archived version (see _docs/_data/docsVersions.js)
+// out of git at the version's tag, rewrites their links for the version's
+// place on the docs site, and adds a notice pointing between versions.
+const ARCHIVE_MAX_BYTES = 1073741824; // 1 GiB; git archive output is buffered
+
+function buildDocsArchive(version) {
+  const tmpPath = fs.mkdtempSync(path.join(os.tmpdir(), 'athena-docs-'));
+  const destPath = `${config.ghPagesPath}${version.path}`;
+  const archivePath = path.join(tmpPath, 'docs');
+
+  try {
+    const tarball = execFileSync('git', ['archive', '--format=tar', version.ref, 'docs'], {
+      maxBuffer: ARCHIVE_MAX_BYTES
+    });
+    execFileSync('tar', ['-x', '-C', tmpPath], {
+      input: tarball
+    });
+
+    const notice = getDocsArchiveNotice(version);
+    const files = fs.readdirSync(archivePath, {
+      recursive: true
+    })
+      .filter((file) => /\.(html|json)$/.test(file));
+
+    for (const file of files) {
+      const filePath = path.join(archivePath, file);
+      let contents = fs.readFileSync(filePath, 'utf8');
+
+      // Site-relative and absolute links to the docs site: "/Athena-Framework/,
+      // '/Athena-Framework/, url=/Athena-Framework/ and
+      // https://ucf.github.io/Athena-Framework/. Links to the GitHub repo
+      // (github.com/UCF/Athena-Framework/) don't match.
+      if (version.path) {
+        contents = contents.replace(/(["'=]|ucf\.github\.io)\/Athena-Framework\//g, `$1${docsVersions.base}${version.path}/`);
+      }
+
+      if (file.endsWith('.html')) {
+        if (notice) {
+          contents = contents.replace(/<body[^>]*>/, (body) => `${body}\n${notice}`);
+        }
+        if (config.docNoIndex) {
+          contents = contents.replace('<head>', '<head>\n<meta name="robots" content="noindex, nofollow">');
+        }
+      }
+
+      fs.writeFileSync(filePath, contents);
+    }
+
+    fs.cpSync(archivePath, destPath, {
+      recursive: true
+    });
+  } finally {
+    fs.rmSync(tmpPath, {
+      recursive: true,
+      force: true
+    });
+  }
+}
+
+// The notice shown at the top of an archived version's pages. Written with
+// the archived version's own CSS classes, which may predate Athena v2.
+function getDocsArchiveNotice(version) {
+  const prerelease = docsVersions.versions.find((v) => v.status === 'prerelease');
+  let message;
+
+  if (version.status === 'stable') {
+    if (!prerelease) {
+      return '';
+    }
+    message = `Athena ${prerelease.label} is available for testing. <a href="${prerelease.href}" style="color: inherit; text-decoration: underline;">Preview the ${prerelease.label} documentation</a>.`;
+  } else {
+    const kind = version.status === 'prerelease' ? 'a prerelease that isn\'t ready for production sites' : 'a previous version';
+    message = `You're viewing the documentation for Athena ${version.label}, ${kind}. <a href="${docsVersions.root.href}" style="color: inherit; text-decoration: underline;">View the documentation for the current release, ${docsVersions.root.label}</a>.`;
+  }
+
+  return `<div class="bg-primary py-2" role="region" aria-label="Documentation version"><div class="container"><p class="mb-0">${message}</p></div></div>`;
+}
+
+// Clears the GitHub Pages folder so versions that moved or were removed
+// don't leave stale pages behind. Everything in it is generated.
+gulp.task('gh-pages-clean', (done) => {
+  fs.rmSync(config.ghPagesPath, {
+    recursive: true,
+    force: true
+  });
+  done();
+});
+
+// Copies every archived version of the docs into place.
+gulp.task('gh-pages-archives', (done) => {
+  docsVersions.versions
+    .filter((version) => version.ref)
+    .forEach(buildDocsArchive);
+  done();
+});
+
 // Generates a new production-ready build of the docs.
 gulp.task('gh-pages-build', gulp.series(
   'docs-default',
@@ -414,12 +514,37 @@ gulp.task('gh-pages-build', gulp.series(
 
 // Generates a search index for production-ready documentation.
 gulp.task('gh-pages-index', (done) => {
-  buildDocsIndex(`${config.ghPagesPath}/search-data.json`, `${config.ghPagesPath}/search-index.json`, done);
+  const versionPath = `${config.ghPagesPath}${docsVersions.current.path}`;
+  buildDocsIndex(`${versionPath}/search-data.json`, `${versionPath}/search-index.json`, done);
 });
 
+// Builds the example pages into this branch's docs version (for example,
+// docs/v2/examples/), with a copy of dist/ for them to load.
+gulp.task('gh-pages-examples', gulp.series(
+  (done) => {
+    exec(
+      'ELEVENTY_ENV=production npx @11ty/eleventy',
+      {
+        cwd: `${__dirname}/_examples`
+      },
+      (error, stdout) => {
+        console.log(stdout);
+        done(error);
+      }
+    );
+  },
+  () => {
+    return gulp.src('./dist/**/*', {
+      encoding: false
+    })
+      .pipe(gulp.dest(`${config.ghPagesPath}${docsVersions.current.path}/examples/dist`));
+  }
+));
+
 // Runs all tasks necessary to generate production-ready (Github Pages)
-// documentation.
-gulp.task('gh-pages', gulp.series('gh-pages-build', 'gh-pages-index'));
+// documentation: archived versions first, then this branch's docs and
+// examples.
+gulp.task('gh-pages', gulp.series('gh-pages-clean', 'gh-pages-archives', 'gh-pages-build', 'gh-pages-examples', 'gh-pages-index'));
 
 
 //
