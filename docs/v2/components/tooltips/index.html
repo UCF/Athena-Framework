@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>
+      
+        Tooltips &middot; Athena Framework
+      
+    </title>
+
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
+
+    
+    
+
+    <link href="/Athena-Framework/v2/favicon.ico" rel="shortcut icon" type="image/x-icon">
+    <link rel="stylesheet" href="/Athena-Framework/v2/static/css/docs.min.css?v=2.0.0-alpha.1">
+    <link rel="canonical" href="https://ucf.github.io/Athena-Framework/v2/components/tooltips/">
+  </head>
+
+  <body class="docs">
+    <nav class="navbar navbar-expand-lg bg-secondary" data-bs-theme="dark">
+      <div class="container">
+        <a class="navbar-brand" href="/Athena-Framework/v2/">Athena Framework</a>
+        <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-text">Menu</span>
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="main-nav">
+          <nav class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <a class="nav-link active" href="/Athena-Framework/v2/getting-started/quick-start">
+              Documentation
+            </a>
+            <a class="nav-link " href="/Athena-Framework/v2/about">
+              About
+            </a>
+            <a class="nav-link " href="/Athena-Framework/v2/migration">
+              Migration
+            </a>
+            <div class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <span class="visually-hidden">Documentation version: </span>v2.0.0-alpha.1
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                  <a class="dropdown-item active" href="/Athena-Framework/v2/" aria-current="true">
+                    v2.0.0-alpha.1 <span class="small">(prerelease)</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="/Athena-Framework/">
+                    v1.3.2 <span class="small">(current release)</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </nav>
+          <form class="afd-search d-flex ms-lg-4" role="search">
+            <label for="afd-search-input" class="visually-hidden">Search the Athena Framework documentation</label>
+            <input type="search" class="form-control form-control-search" id="afd-search-input" placeholder="Search..." autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="afd-search-results" aria-expanded="false">
+            <div class="dropdown-menu" id="afd-search-results" role="listbox" aria-label="Search results"></div>
+          </form>
+        </div>
+      </div>
+    </nav>
+    <div class="bg-primary py-2" role="region" aria-label="Documentation version">
+      <div class="container">
+        <p class="mb-0">
+          You're viewing the documentation for Athena v2.0.0-alpha.1, a prerelease that isn't ready for production sites.
+          <a class="text-reset" href="/Athena-Framework/">View the documentation for the current release, v1.3.2</a>.
+        </p>
+      </div>
+    </div>
+
+
+<header class="header" data-bs-theme="dark">
+  <div class="container">
+    <h1 class="display-4 heading-underline mb-4">Tooltips</h1>
+    <div class="row">
+      <div class="col-xl-10">
+        <span class="lead">
+          
+            Documentation and examples for adding tooltips with CSS and JavaScript, using CSS3 for animations and data-bs-attributes for local title storage.
+          
+        </span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="navbar bg-primary d-md-none">
+    <div class="container d-flex flex-column align-items-end">
+      <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#afd-toc" aria-controls="afd-toc" aria-expanded="false" aria-label="Toggle documentation navigation">
+        <span class="navbar-toggler-text">Documentation<span class="visually-hidden"> Menu</span></span>
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+  </div>
+  <article class="container">
+    <div class="row">
+      <div class="col-md-4 order-md-last pt-3 pt-md-5 ps-lg-5">
+        <div id="afd-toc" class="collapse d-md-block mb-4">
+  <nav class="afd-links">
+    
+
+    
+        
+        
+        
+
+        
+
+        <div class="afd-toc-item">
+            <a class="afd-toc-link " href="#sidenav-getting-started" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-getting-started">
+                Getting Started
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
+            </a>
+
+            
+
+            <div class="ms-4 collapse afd-sidenav " id="sidenav-getting-started">
+                <ul class="nav d-flex flex-column">
+                    
+                        
+                    
+
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/getting-started/quick-start/">
+                                Quick start
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/getting-started/download-install/">
+                                Download & install
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/getting-started/build-tools/">
+                                Build tools
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/getting-started/options/">
+                                Customization options
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/getting-started/javascript/">
+                                JavaScript
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/getting-started/browsers-devices/">
+                                Browsers and devices
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/getting-started/accessibility/">
+                                Accessibility
+                            </a>
+                        </li>
+                    
+                </ul>
+            </div>
+        </div>
+
+    
+        
+        
+        
+
+        
+
+        <div class="afd-toc-item">
+            <a class="afd-toc-link " href="#sidenav-layout" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-layout">
+                Layout
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
+            </a>
+
+            
+
+            <div class="ms-4 collapse afd-sidenav " id="sidenav-layout">
+                <ul class="nav d-flex flex-column">
+                    
+                        
+                    
+
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/layout/grid/">
+                                Grid system
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/layout/media-object/">
+                                Media object
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/layout/overview/">
+                                Overview
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/layout/utilities-for-layout/">
+                                Utilities for layout
+                            </a>
+                        </li>
+                    
+                </ul>
+            </div>
+        </div>
+
+    
+        
+        
+        
+
+        
+
+        <div class="afd-toc-item">
+            <a class="afd-toc-link " href="#sidenav-content" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-content">
+                Content
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
+            </a>
+
+            
+
+            <div class="ms-4 collapse afd-sidenav " id="sidenav-content">
+                <ul class="nav d-flex flex-column">
+                    
+                        
+                    
+
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/content/code/">
+                                Code
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/content/dividers/">
+                                Dividers
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/content/figures/">
+                                Figures
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/content/images/">
+                                Images
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/content/resets/">
+                                Resets
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/content/tables/">
+                                Tables
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/content/typography/">
+                                Typography
+                            </a>
+                        </li>
+                    
+                </ul>
+            </div>
+        </div>
+
+    
+        
+        
+        
+
+        
+            
+            
+        
+
+        <div class="afd-toc-item">
+            <a class="afd-toc-link active" href="#sidenav-components" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-components">
+                Components
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
+            </a>
+
+            
+                
+            
+
+            <div class="ms-4 collapse afd-sidenav show" id="sidenav-components">
+                <ul class="nav d-flex flex-column">
+                    
+                        
+                    
+
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/accordion/">
+                                Accordion
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/alerts/">
+                                Alerts
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/badge/">
+                                Badges
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/breadcrumb/">
+                                Breadcrumb
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/button-group/">
+                                Button group
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/buttons/">
+                                Buttons
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/card/">
+                                Cards
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/collapse/">
+                                Collapse
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/dropdowns/">
+                                Dropdowns
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/forms/">
+                                Forms
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/input-group/">
+                                Input group
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/jumbotron/">
+                                Jumbotron
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/list-group/">
+                                List group
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/modal/">
+                                Modal
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/navbar/">
+                                Navbar
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/navs/">
+                                Navs and tabs
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/offcanvas/">
+                                Offcanvas
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/pagination/">
+                                Pagination
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/placeholders/">
+                                Placeholders
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/popovers/">
+                                Popovers
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/progress/">
+                                Progress
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/scrollspy/">
+                                Scrollspy
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/spinners/">
+                                Spinners
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/components/toasts/">
+                                Toasts
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+                            
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link active afd-sidenav-active" href="/Athena-Framework/v2/components/tooltips/">
+                                Tooltips
+                            </a>
+                        </li>
+                    
+                </ul>
+            </div>
+        </div>
+
+    
+        
+        
+        
+
+        
+
+        <div class="afd-toc-item">
+            <a class="afd-toc-link " href="#sidenav-utilities" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-utilities">
+                Utilities
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
+            </a>
+
+            
+
+            <div class="ms-4 collapse afd-sidenav " id="sidenav-utilities">
+                <ul class="nav d-flex flex-column">
+                    
+                        
+                    
+
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/borders/">
+                                Borders
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/clearfix/">
+                                Clearfix
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/close-icon/">
+                                Close button
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/colors/">
+                                Colors
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/display-property/">
+                                Display property
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/filters/">
+                                Filters
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/flexbox/">
+                                Flexbox
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/float/">
+                                Float
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/image-replacement/">
+                                Image replacement
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/link-utilities/">
+                                Link utilities
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/media-backgrounds/">
+                                Media Backgrounds
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/opacity/">
+                                Opacity
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/pointer-events/">
+                                Pointer events
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/position/">
+                                Position
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/embeds/">
+                                Ratios
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/sizing/">
+                                Sizing
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/spacing/">
+                                Spacing
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/stacks/">
+                                Stacks
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/states/">
+                                States
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/stretched-links/">
+                                Stretched Links
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/typography/">
+                                Typography
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/vertical-align/">
+                                Vertical alignment
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/visibility-property/">
+                                Visibility property
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/screenreaders/">
+                                Visually hidden content
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/v2/utilities/z-index/">
+                                Z-index
+                            </a>
+                        </li>
+                    
+                </ul>
+            </div>
+        </div>
+
+    
+
+  </nav>
+</div>
+
+      </div>
+      <div class="col-md-8 pt-3 pt-md-5 afd-content">
+        <h2 id="contents" tabindex="-1">Contents <a class="header-anchor" href="#contents"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<nav class="table-of-contents"><ul><li><a href="#contents">Contents </a></li><li><a href="#overview">Overview </a></li><li><a href="#examples">Examples </a><ul><li><a href="#enable-tooltips">Enable tooltips </a></li><li><a href="#tooltips-on-links">Tooltips on links </a></li><li><a href="#directions">Directions </a></li><li><a href="#disabled-elements">Disabled elements </a></li></ul></li><li><a href="#usage">Usage </a><ul><li><a href="#markup">Markup </a></li><li><a href="#options">Options </a></li><li><a href="#methods">Methods </a></li><li><a href="#events">Events </a></li></ul></li></ul></nav><h2 id="overview" tabindex="-1">Overview <a class="header-anchor" href="#overview"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<p>Things to know when using the tooltip plugin:</p>
+<ul>
+<li>Tooltips are positioned with <a href="https://popper.js.org/">Popper</a>, which is bundled into <code>framework.min.js</code>. v1 required a separate Tether script; Tether is no longer used and you don't need to load anything extra.</li>
+<li>Tooltips are opt-in for performance reasons, so <strong>you must initialize them yourself</strong>.</li>
+<li>Tooltips with zero-length titles are never displayed.</li>
+<li>Specify <code>container: 'body'</code> to avoid rendering problems in more complex components (like input groups and button groups).</li>
+<li>Triggering tooltips on hidden elements will not work.</li>
+<li>Tooltips for <code>.disabled</code> or <code>disabled</code> elements must be triggered on a wrapper element.</li>
+<li>When triggered from hyperlinks that span multiple lines, tooltips will be centered. Use <code>white-space: nowrap;</code> on your <code>&lt;a&gt;</code>s to avoid this behavior.</li>
+<li>Tooltips must be hidden before their corresponding elements have been removed from the DOM.</li>
+<li>The plugin uses plain JavaScript. There is no jQuery interface in v2.</li>
+</ul>
+<p>Athena's tooltips are black at 90% opacity with square corners, and their text grows slightly from the <code>sm</code> breakpoint up.</p>
+<p>Got all that? Great, let's see how they work with some examples.</p>
+<h2 id="examples" tabindex="-1">Examples <a class="header-anchor" href="#examples"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<h3 id="enable-tooltips" tabindex="-1">Enable tooltips <a class="header-anchor" href="#enable-tooltips"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<p>One way to initialize all tooltips on a page is to select them by their <code>data-bs-toggle</code> attribute:</p>
+<div class="highlight"><pre tabindex="0"><code class="language-js">
+document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => new bootstrap.Tooltip(el));
+</code></pre></div>
+<h3 id="tooltips-on-links" tabindex="-1">Tooltips on links <a class="header-anchor" href="#tooltips-on-links"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<p>Hover over the links below to see tooltips:</p>
+<div class="afd-example tooltip-demo">
+  <p class="mb-0">Placeholder text to demonstrate some <a href="#" data-bs-toggle="tooltip" data-bs-title="Default tooltip">inline links</a> with tooltips. This is now just filler, no killer. Content placed here just to mimic the presence of <a href="#" data-bs-toggle="tooltip" data-bs-title="Another tooltip">real text</a>. And all that just to give you an idea of how tooltips would look when used in real-world situations. So hopefully you've now seen how <a href="#" data-bs-toggle="tooltip" data-bs-title="Another one here too">these tooltips on links</a> can work in practice, once you use them on <a href="#" data-bs-toggle="tooltip" data-bs-title="The last tip!">your own</a> site or project.</p>
+</div>
+<div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span> <span class="hljs-attr">data-bs-toggle</span>=<span class="hljs-string">&quot;tooltip&quot;</span> <span class="hljs-attr">data-bs-title</span>=<span class="hljs-string">&quot;Default tooltip&quot;</span>&gt;</span>inline links<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+</code></pre></div>
+<p>Use <code>data-bs-title</code> rather than <code>title</code>. Either works, but <code>data-bs-title</code> keeps the browser from showing its own native tooltip alongside the plugin's.</p>
+<h3 id="directions" tabindex="-1">Directions <a class="header-anchor" href="#directions"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<p>Hover over the buttons below to see the four tooltip directions: top, right, bottom, and left.</p>
+<div class="afd-example tooltip-demo">
+  <div class="afd-example-tooltips">
+    <button type="button" class="btn btn-default" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Tooltip on top">Tooltip on top</button>
+    <button type="button" class="btn btn-default" data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="Tooltip on right">Tooltip on right</button>
+    <button type="button" class="btn btn-default" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Tooltip on bottom">Tooltip on bottom</button>
+    <button type="button" class="btn btn-default" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Tooltip on left">Tooltip on left</button>
+    <button type="button" class="btn btn-default" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="<em>Tooltip</em> <u>with</u> <b>HTML</b>">Tooltip with HTML</button>
+  </div>
+</div>
+<div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-default&quot;</span> <span class="hljs-attr">data-bs-toggle</span>=<span class="hljs-string">&quot;tooltip&quot;</span> <span class="hljs-attr">data-bs-placement</span>=<span class="hljs-string">&quot;top&quot;</span> <span class="hljs-attr">data-bs-title</span>=<span class="hljs-string">&quot;Tooltip on top&quot;</span>&gt;</span>
+  Tooltip on top
+<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-default&quot;</span> <span class="hljs-attr">data-bs-toggle</span>=<span class="hljs-string">&quot;tooltip&quot;</span> <span class="hljs-attr">data-bs-placement</span>=<span class="hljs-string">&quot;right&quot;</span> <span class="hljs-attr">data-bs-title</span>=<span class="hljs-string">&quot;Tooltip on right&quot;</span>&gt;</span>
+  Tooltip on right
+<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-default&quot;</span> <span class="hljs-attr">data-bs-toggle</span>=<span class="hljs-string">&quot;tooltip&quot;</span> <span class="hljs-attr">data-bs-placement</span>=<span class="hljs-string">&quot;bottom&quot;</span> <span class="hljs-attr">data-bs-title</span>=<span class="hljs-string">&quot;Tooltip on bottom&quot;</span>&gt;</span>
+  Tooltip on bottom
+<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-default&quot;</span> <span class="hljs-attr">data-bs-toggle</span>=<span class="hljs-string">&quot;tooltip&quot;</span> <span class="hljs-attr">data-bs-placement</span>=<span class="hljs-string">&quot;left&quot;</span> <span class="hljs-attr">data-bs-title</span>=<span class="hljs-string">&quot;Tooltip on left&quot;</span>&gt;</span>
+  Tooltip on left
+<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+</code></pre></div>
+<p>And with custom HTML added:</p>
+<div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-default&quot;</span> <span class="hljs-attr">data-bs-toggle</span>=<span class="hljs-string">&quot;tooltip&quot;</span> <span class="hljs-attr">data-bs-html</span>=<span class="hljs-string">&quot;true&quot;</span> <span class="hljs-attr">data-bs-title</span>=<span class="hljs-string">&quot;&lt;em&gt;Tooltip&lt;/em&gt; &lt;u&gt;with&lt;/u&gt; &lt;b&gt;HTML&lt;/b&gt;&quot;</span>&gt;</span>
+  Tooltip with HTML
+<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+</code></pre></div>
+<h3 id="disabled-elements" tabindex="-1">Disabled elements <a class="header-anchor" href="#disabled-elements"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<p>Elements with the <code>disabled</code> attribute aren't interactive, meaning users cannot focus, hover, or click them to trigger a tooltip. As a workaround, trigger the tooltip from a wrapper <code>&lt;div&gt;</code> or <code>&lt;span&gt;</code>, ideally made keyboard-focusable using <code>tabindex=&quot;0&quot;</code>.</p>
+<div class="afd-example tooltip-demo">
+  <span class="d-inline-block" tabindex="0" data-bs-toggle="tooltip" data-bs-title="Disabled tooltip">
+    <button class="btn btn-primary" type="button" disabled>Disabled button</button>
+  </span>
+</div>
+<div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;d-inline-block&quot;</span> <span class="hljs-attr">tabindex</span>=<span class="hljs-string">&quot;0&quot;</span> <span class="hljs-attr">data-bs-toggle</span>=<span class="hljs-string">&quot;tooltip&quot;</span> <span class="hljs-attr">data-bs-title</span>=<span class="hljs-string">&quot;Disabled tooltip&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-primary&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">disabled</span>&gt;</span>Disabled button<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+</code></pre></div>
+<h2 id="usage" tabindex="-1">Usage <a class="header-anchor" href="#usage"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<p>The tooltip plugin generates content and markup on demand, and by default places tooltips after their trigger element. Trigger the tooltip via JavaScript:</p>
+<div class="highlight"><pre tabindex="0"><code class="language-js">
+const exampleEl = document.getElementById('example');
+const tooltip = new bootstrap.Tooltip(exampleEl, options);
+</code></pre></div>
+<div class="afd-callout afd-callout-warning"><h4 id="overflow-auto-and-scroll" tabindex="-1">Overflow <code>auto</code> and <code>scroll</code> <a class="header-anchor" href="#overflow-auto-and-scroll"><span class="fa fa-link" aria-label="Anchor"></span></a></h4>
+<p>Tooltip position attempts to automatically change when a <strong>parent container</strong> has <code>overflow: auto</code> or <code>overflow: scroll</code>, but still keeps the original placement's positioning. Set the <code>boundary</code> option to anything other than its default value, <code>'clippingParents'</code>, such as <code>document.body</code>, to resolve the issue.</p>
+</div>
+<h3 id="markup" tabindex="-1">Markup <a class="header-anchor" href="#markup"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<p>The required markup for a tooltip is only a <code>data-bs-toggle</code> attribute and a <code>data-bs-title</code> (or <code>title</code>) on the HTML element you wish to have a tooltip. The generated markup of a tooltip is simple, though it does require a position (by default, set to <code>top</code> by the plugin).</p>
+<div class="afd-callout afd-callout-warning"><h4 id="making-tooltips-work-for-keyboard-and-assistive-technology-users" tabindex="-1">Making tooltips work for keyboard and assistive technology users <a class="header-anchor" href="#making-tooltips-work-for-keyboard-and-assistive-technology-users"><span class="fa fa-link" aria-label="Anchor"></span></a></h4>
+<p>You should only add tooltips to HTML elements that are traditionally keyboard-focusable and interactive (such as links or form controls). Although arbitrary HTML elements (such as <code>&lt;span&gt;</code>s) can be made focusable by adding the <code>tabindex=&quot;0&quot;</code> attribute, this will add potentially annoying and confusing tab stops on non-interactive elements for keyboard users, and most assistive technologies currently do not announce the tooltip in this situation. Additionally, do not rely solely on <code>hover</code> as the trigger for your tooltip, as this will make your tooltips impossible to trigger for keyboard users.</p>
+</div>
+<div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-comment">&lt;!-- HTML to write --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span> <span class="hljs-attr">data-bs-toggle</span>=<span class="hljs-string">&quot;tooltip&quot;</span> <span class="hljs-attr">data-bs-title</span>=<span class="hljs-string">&quot;Some tooltip text!&quot;</span>&gt;</span>Hover over me<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+<span class="hljs-symbol"></span>
+<span class="hljs-comment">&lt;!-- Generated tooltip markup --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;tooltip bs-tooltip-auto&quot;</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;tooltip&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;tooltip-arrow&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;tooltip-inner&quot;</span>&gt;</span>
+    Some tooltip text!
+  <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+</code></pre></div>
+<p>v1's <code>.tooltip-top</code> style placement classes are replaced by <code>.bs-tooltip-{top|end|bottom|start}</code>, which the plugin sets for you.</p>
+<h3 id="options" tabindex="-1">Options <a class="header-anchor" href="#options"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<p>Options can be passed via data attributes or JavaScript. For data attributes, append the option name to <code>data-bs-</code>, as in <code>data-bs-animation=&quot;false&quot;</code>. Use kebab case for multi-word option names, such as <code>data-bs-custom-class=&quot;beautifier&quot;</code> for <code>customClass</code>.</p>
+<div class="afd-callout afd-callout-warning"><h4 id="sanitizer" tabindex="-1">Sanitizer <a class="header-anchor" href="#sanitizer"><span class="fa fa-link" aria-label="Anchor"></span></a></h4>
+<p>Options such as <code>title</code> with <code>html: true</code> are run through a built-in sanitizer that strips unsafe tags and attributes. Leave <code>sanitize</code> turned on unless you fully control the content.</p>
+</div>
+<table class="table table-bordered table-striped">
+  <thead>
+    <tr>
+      <th style="width: 100px;">Name</th>
+      <th style="width: 100px;">Type</th>
+      <th style="width: 50px;">Default</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>animation</code></td>
+      <td>boolean</td>
+      <td><code>true</code></td>
+      <td>Apply a CSS fade transition to the tooltip.</td>
+    </tr>
+    <tr>
+      <td><code>boundary</code></td>
+      <td>string, element</td>
+      <td><code>'clippingParents'</code></td>
+      <td>Overflow constraint boundary of the tooltip (applies only to Popper's preventOverflow modifier).</td>
+    </tr>
+    <tr>
+      <td><code>container</code></td>
+      <td>string, element, false</td>
+      <td><code>false</code></td>
+      <td>Appends the tooltip to a specific element. Example: <code>container: 'body'</code>. This option is particularly useful in that it allows you to position the tooltip in the flow of the document near the triggering element, which prevents the tooltip from floating away from the triggering element during a window resize.</td>
+    </tr>
+    <tr>
+      <td><code>customClass</code></td>
+      <td>string, function</td>
+      <td><code>''</code></td>
+      <td>Add classes to the tooltip when it is shown. Separate multiple classes with spaces.</td>
+    </tr>
+    <tr>
+      <td><code>delay</code></td>
+      <td>number, object</td>
+      <td><code>0</code></td>
+      <td>Delay showing and hiding the tooltip (ms); does not apply to the manual trigger type. If a number is supplied, the delay is applied to both hide and show. Object structure is: <code>delay: { "show": 500, "hide": 100 }</code>.</td>
+    </tr>
+    <tr>
+      <td><code>fallbackPlacements</code></td>
+      <td>array</td>
+      <td><code>['top', 'right', 'bottom', 'left']</code></td>
+      <td>Define fallback placements by providing a list of placements in array (in order of preference).</td>
+    </tr>
+    <tr>
+      <td><code>html</code></td>
+      <td>boolean</td>
+      <td><code>false</code></td>
+      <td>Allow HTML in the tooltip. If true, HTML tags in the tooltip's <code>title</code> will be rendered. If false, <code>innerText</code> is used to insert content into the DOM. Use text if you're worried about XSS attacks.</td>
+    </tr>
+    <tr>
+      <td><code>offset</code></td>
+      <td>array, string, function</td>
+      <td><code>[0, 6]</code></td>
+      <td>Offset of the tooltip relative to its target. You can pass a string in data attributes with comma-separated values like: <code>data-bs-offset="10,20"</code>.</td>
+    </tr>
+    <tr>
+      <td><code>placement</code></td>
+      <td>string, function</td>
+      <td><code>'top'</code></td>
+      <td>How to position the tooltip: auto, top, bottom, left, right. When <code>auto</code> is specified, it will dynamically reorient the tooltip.</td>
+    </tr>
+    <tr>
+      <td><code>popperConfig</code></td>
+      <td>null, object, function</td>
+      <td><code>null</code></td>
+      <td>To change Bootstrap's default Popper config, see <a href="https://popper.js.org/docs/v2/constructors/#options">Popper's configuration</a>.</td>
+    </tr>
+    <tr>
+      <td><code>sanitize</code></td>
+      <td>boolean</td>
+      <td><code>true</code></td>
+      <td>Enable content sanitization.</td>
+    </tr>
+    <tr>
+      <td><code>selector</code></td>
+      <td>string, false</td>
+      <td><code>false</code></td>
+      <td>If a selector is provided, tooltip objects will be delegated to the specified targets. In practice, this is used to also apply tooltips to dynamically added DOM elements.</td>
+    </tr>
+    <tr>
+      <td><code>template</code></td>
+      <td>string</td>
+      <td><code>'&lt;div class="tooltip" role="tooltip"&gt;&lt;div class="tooltip-arrow"&gt;&lt;/div&gt;&lt;div class="tooltip-inner"&gt;&lt;/div&gt;&lt;/div&gt;'</code></td>
+      <td>Base HTML to use when creating the tooltip. The tooltip's <code>title</code> will be injected into the <code>.tooltip-inner</code>. <code>.tooltip-arrow</code> will become the tooltip's arrow. The outermost wrapper element should have the <code>.tooltip</code> class and <code>role="tooltip"</code>.</td>
+    </tr>
+    <tr>
+      <td><code>title</code></td>
+      <td>string, element, function</td>
+      <td><code>''</code></td>
+      <td>The tooltip title. If a function is given, it will be called with its <code>this</code> reference set to the element that the tooltip is attached to.</td>
+    </tr>
+    <tr>
+      <td><code>trigger</code></td>
+      <td>string</td>
+      <td><code>'hover focus'</code></td>
+      <td>How the tooltip is triggered: click, hover, focus, manual. You may pass multiple triggers; separate them with a space. <code>'manual'</code> indicates that the tooltip will be triggered programmatically via the <code>.show()</code>, <code>.hide()</code> and <code>.toggle()</code> methods; this value cannot be combined with any other trigger.</td>
+    </tr>
+  </tbody>
+</table>
+<p>v1's Tether-based <code>constraints</code> option and string <code>offset</code> format are gone.</p>
+<h3 id="methods" tabindex="-1">Methods <a class="header-anchor" href="#methods"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<p>All API methods are asynchronous and start a transition. They return to the caller as soon as the transition is started, but before it ends.</p>
+<table class="table table-bordered table-striped">
+  <thead>
+    <tr>
+      <th>Method</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>disable</code></td>
+      <td>Removes the ability for an element's tooltip to be shown. The tooltip will only be able to be shown if it is re-enabled.</td>
+    </tr>
+    <tr>
+      <td><code>dispose</code></td>
+      <td>Hides and destroys an element's tooltip (removes stored data on the DOM element). Tooltips that use delegation (which are created using the <code>selector</code> option) cannot be individually destroyed on descendant trigger elements.</td>
+    </tr>
+    <tr>
+      <td><code>enable</code></td>
+      <td>Gives an element's tooltip the ability to be shown. Tooltips are enabled by default.</td>
+    </tr>
+    <tr>
+      <td><code>getInstance</code></td>
+      <td>Static method which allows you to get the tooltip instance associated with a DOM element.</td>
+    </tr>
+    <tr>
+      <td><code>getOrCreateInstance</code></td>
+      <td>Static method which allows you to get the tooltip instance associated with a DOM element, or create a new one in case it wasn't initialized.</td>
+    </tr>
+    <tr>
+      <td><code>hide</code></td>
+      <td>Hides an element's tooltip. <strong>Returns to the caller before the tooltip has actually been hidden</strong> (before the <code>hidden.bs.tooltip</code> event occurs). This is considered a "manual" triggering of the tooltip.</td>
+    </tr>
+    <tr>
+      <td><code>setContent</code></td>
+      <td>Gives a way to change the tooltip's content after its initialization.</td>
+    </tr>
+    <tr>
+      <td><code>show</code></td>
+      <td>Reveals an element's tooltip. <strong>Returns to the caller before the tooltip has actually been shown</strong> (before the <code>shown.bs.tooltip</code> event occurs). This is considered a "manual" triggering of the tooltip. Tooltips with zero-length titles are never displayed.</td>
+    </tr>
+    <tr>
+      <td><code>toggle</code></td>
+      <td>Toggles an element's tooltip. <strong>Returns to the caller before the tooltip has actually been shown or hidden</strong> (before the <code>shown.bs.tooltip</code> or <code>hidden.bs.tooltip</code> event occurs). This is considered a "manual" triggering of the tooltip.</td>
+    </tr>
+    <tr>
+      <td><code>toggleEnabled</code></td>
+      <td>Toggles the ability for an element's tooltip to be shown or hidden.</td>
+    </tr>
+    <tr>
+      <td><code>update</code></td>
+      <td>Updates the position of an element's tooltip.</td>
+    </tr>
+  </tbody>
+</table>
+<div class="highlight"><pre tabindex="0"><code class="language-js">
+const tooltip = bootstrap.Tooltip.getOrCreateInstance('#example');
+&NewLine;
+// setContent example
+tooltip.setContent({ '.tooltip-inner': 'another title' });
+</code></pre></div>
+<h3 id="events" tabindex="-1">Events <a class="header-anchor" href="#events"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<table class="table table-bordered table-striped">
+  <thead>
+    <tr>
+      <th style="width: 150px;">Event type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>hide.bs.tooltip</code></td>
+      <td>This event is fired immediately when the <code>hide</code> instance method has been called.</td>
+    </tr>
+    <tr>
+      <td><code>hidden.bs.tooltip</code></td>
+      <td>This event is fired when the tooltip has finished being hidden from the user (will wait for CSS transitions to complete).</td>
+    </tr>
+    <tr>
+      <td><code>inserted.bs.tooltip</code></td>
+      <td>This event is fired after the <code>show.bs.tooltip</code> event when the tooltip template has been added to the DOM.</td>
+    </tr>
+    <tr>
+      <td><code>show.bs.tooltip</code></td>
+      <td>This event fires immediately when the <code>show</code> instance method is called.</td>
+    </tr>
+    <tr>
+      <td><code>shown.bs.tooltip</code></td>
+      <td>This event is fired when the tooltip has been made visible to the user (will wait for CSS transitions to complete).</td>
+    </tr>
+  </tbody>
+</table>
+<div class="highlight"><pre tabindex="0"><code class="language-js">
+const myTooltipEl = document.getElementById('myTooltip');
+const tooltip = bootstrap.Tooltip.getOrCreateInstance(myTooltipEl);
+&NewLine;
+myTooltipEl.addEventListener('hidden.bs.tooltip', () => {
+  // do something...
+});
+&NewLine;
+tooltip.hide();
+</code></pre></div>
+
+      </div>
+    </div>
+  </article>
+</main>
+
+
+    <footer class="py-5 mt-5 bg-secondary" data-bs-theme="dark">
+      <div class="container">
+        <div class="row d-flex justify-content-lg-between">
+          <div class="col-lg-7 col-xl-8">
+            <strong class="h6 heading-underline mb-4">Athena Framework</strong>
+            <ul class="nav flex-column align-items-start mb-5">
+              <li class="nav-item">
+                <a class="nav-link" href="https://github.com/UCF/" target="_blank">
+                  <span class="fa fa-github-alt fa-fw me-2 text-primary" aria-hidden="true"></span>UCF GitHub
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://teams.microsoft.com/l/channel/19%3a5eb5b17431324e00a04df904aca60eb9%40thread.skype/Athena%2520Framework?groupId=186c959e-ff92-42fe-85ad-e6a90f911fdd&tenantId=bb932f15-ef38-42ba-91fc-f3c59d5dd1f1" target="_blank">
+                  <span class="fa fa-users fa-fw me-2 text-primary" aria-hidden="true"></span>Athena Framework Teams Channel
+                </a>
+              </li>
+            </ul>
+            <p>
+              Current version: <strong>v2.0.0-alpha.1</strong>.
+            </p>
+            <p class="mb-0">
+              Code licensed <a href="https://github.com/UCF/Athena-Framework/blob/master/LICENSE">MIT</a>, docs <a href="https://github.com/UCF/Athena-Framework/blob/master/docs/LICENSE">CC BY 3.0</a>.
+            </p>
+          </div>
+          <div class="col-lg-5 col-xl-4 mt-5 mt-lg-0">
+            <div class="card card-outline-i-primary card-github">
+  <div class="card-body">
+    <h2 class="card-title h4">Want to contribute?</h2>
+    <p class="card-text">If you're interested in contributing to the Athena Framework, please read our <a href="https://github.com/UCF/Athena-Framework/blob/master/CONTRIBUTING.md">contributing guidelines</a>, then submit a new issue or pull request.</p>
+    <a href="https://github.com/UCF/Athena-Framework" class="btn btn-primary btn-sm" target="_blank">GitHub Page</a>
+  </div>
+</div>
+
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.1/highlight.min.js" integrity="sha256-eOgo0OtLL4cdq7RdwRUiGKLX9XsIJ7nGhWEKbohmVAQ=" crossorigin="anonymous"></script>
+
+    <script>
+      var SEARCH_INDEX_URL = '/Athena-Framework/v2/search-index.json';
+      var SEARCH_DATA_URL = '/Athena-Framework/v2/search-data.json';
+    </script>
+    <script src="/Athena-Framework/v2/static/js/framework.min.js?v=2.0.0-alpha.1"></script>
+    <script src="/Athena-Framework/v2/static/js/docs.min.js?v=2.0.0-alpha.1"></script>
+
+  </body>
+</html>
+
