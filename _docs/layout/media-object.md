@@ -1,11 +1,13 @@
 ---
 layout: docs
 title: Media object
-description: Documentation and examples for Athena's media object to construct highly repetitive components like blog comments, tweets, and the like.
+description: Bootstrap 5 removed the media object. Build the same pattern in Athena with flex utilities.
 tags: layout
 ---
 
-The [media object](http://www.stubbornella.org/content/2010/06/25/the-media-object-saves-hundreds-of-lines-of-code/) helps build complex and repetitive components where some media is positioned alongside content that doesn't wrap around said media. Plus, it does this with only two required classes thanks to flexbox.
+The [media object](http://www.stubbornella.org/content/2010/06/25/the-media-object-saves-hundreds-of-lines-of-code/) places media, such as an image or icon, alongside content that doesn't wrap around it. It's the pattern behind comment threads, staff listings, and news teasers.
+
+Bootstrap 5 removed the `.media` and `.media-body` classes, so Athena v2 no longer ships them. You can build the same layout with [flex utilities]({{ '/utilities/flexbox' | url }}) and [spacing utilities]({{ '/utilities/spacing' | url }}). The v1 class names are aliased in the opt-in compatibility stylesheet; see the [migration guide]({{ '/migration' | url }}).
 
 
 ## Contents
@@ -15,45 +17,49 @@ The [media object](http://www.stubbornella.org/content/2010/06/25/the-media-obje
 
 ## Example
 
-Below is an example of a single media object. Only two classes are required—the wrapping `.media` and the `.media-body` around your content. Optional padding and margin can be controlled through [spacing utilities](/utilities/spacing/).
+Replace `.media` with `.d-flex`, wrap the media in `.flex-shrink-0` so it keeps its size, and replace `.media-body` with `.flex-grow-1 .ms-3`.
 
-{% example html %}
-<div class="media">
-  <img class="d-flex mr-3" data-src="holder.js/64x64" alt="Generic placeholder image">
-  <div class="media-body">
+{% example %}
+<div class="d-flex">
+  <div class="flex-shrink-0">
+    <img data-src="holder.js/64x64" alt="">
+  </div>
+  <div class="flex-grow-1 ms-3">
     <h5 class="mt-0">Media heading</h5>
     Cras sit amet nibh libero, in gravida nulla. Nulla vel metus scelerisque ante sollicitudin. Cras purus odio, vestibulum in vulputate at, tempus viverra turpis. Fusce condimentum nunc ac nisi vulputate fringilla. Donec lacinia congue felis in faucibus.
   </div>
 </div>
 {% endexample %}
 
-{% callout 'warning' %}
-##### Flexbug #12: Inline elements aren't treated as flex items
+| v1 | v2 |
+| --- | --- |
+| `.media` | `.d-flex` |
+| Media element (`.d-flex .mr-3`) | Wrapper with `.flex-shrink-0` |
+| `.media-body` | `.flex-grow-1 .ms-3` |
 
-Internet Explorer 11 does not render inline elements like links or images (or `::before` and `::after` pseudo-elements) as flex items. The only workaround is to set a non-inline `display` value (e.g., `block`, `inline-block`, or `flex`). We suggest using `.d-flex`, one of our [display utilities](/utilities/display-property/), as seen above for an easy fix.
-
-**Source:** [Flexbugs on GitHub](https://github.com/philipwalton/flexbugs#12-inline-elements-are-not-treated-as-flex-items)
-{% endcallout %}
+Use an empty `alt` when the image is decorative, as in these examples. If the image carries information the text doesn't, describe it.
 
 
 ## Nesting
 
-Media objects can be infinitely nested, though we suggest you stop at some point. Place nested `.media` within the `.media-body` of a parent media object.
+Nest a second flex layout inside the content of the first.
 
-{% example html %}
-<div class="media">
-  <img class="d-flex mr-3" data-src="holder.js/64x64" alt="Generic placeholder image">
-  <div class="media-body">
+{% example %}
+<div class="d-flex">
+  <div class="flex-shrink-0">
+    <img data-src="holder.js/64x64" alt="">
+  </div>
+  <div class="flex-grow-1 ms-3">
     <h5 class="mt-0">Media heading</h5>
     <p>Cras sit amet nibh libero, in gravida nulla. Nulla vel metus scelerisque ante sollicitudin. Cras purus odio, vestibulum in vulputate at, tempus viverra turpis. Fusce condimentum nunc ac nisi vulputate fringilla. Donec lacinia congue felis in faucibus.</p>
 
-    <div class="media mt-3">
-      <a class="d-flex pr-3" href="#">
-        <img data-src="holder.js/64x64" alt="Generic placeholder image">
-      </a>
-      <div class="media-body">
-        <h5 class="mt-0">Media heading</h5>
-        <p>Cras sit amet nibh libero, in gravida nulla. Nulla vel metus scelerisque ante sollicitudin. Cras purus odio, vestibulum in vulputate at, tempus viverra turpis. Fusce condimentum nunc ac nisi vulputate fringilla. Donec lacinia congue felis in faucibus.</p>
+    <div class="d-flex mt-3">
+      <div class="flex-shrink-0">
+        <img data-src="holder.js/64x64" alt="">
+      </div>
+      <div class="flex-grow-1 ms-3">
+        <h5 class="mt-0">Nested media heading</h5>
+        <p>Cras sit amet nibh libero, in gravida nulla. Nulla vel metus scelerisque ante sollicitudin. Cras purus odio, vestibulum in vulputate at, tempus viverra turpis. Fusce condimentum nunc ac nisi vulputate fringilla.</p>
       </div>
     </div>
   </div>
@@ -63,23 +69,14 @@ Media objects can be infinitely nested, though we suggest you stop at some point
 
 ## Alignment
 
-Media in a media object can be aligned with flexbox utilities to the top (default), middle, or end of your `.media-body` content.
+Media aligns to the top by default. Add `.align-items-center` or `.align-items-end` to the flex container to center it or align it to the bottom of the content.
 
-{% example html %}
-<div class="media">
-  <img class="d-flex align-self-start mr-3" data-src="holder.js/64x64" alt="Generic placeholder image">
-  <div class="media-body">
-    <h5 class="mt-0">Top-aligned media</h5>
-    <p>Cras sit amet nibh libero, in gravida nulla. Nulla vel metus scelerisque ante sollicitudin. Cras purus odio, vestibulum in vulputate at, tempus viverra turpis. Fusce condimentum nunc ac nisi vulputate fringilla. Donec lacinia congue felis in faucibus.</p>
-    <p>Donec sed odio dui. Nullam quis risus eget urna mollis ornare vel eu leo. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus.</p>
+{% example %}
+<div class="d-flex align-items-center">
+  <div class="flex-shrink-0">
+    <img data-src="holder.js/64x64" alt="">
   </div>
-</div>
-{% endexample %}
-
-{% example html %}
-<div class="media">
-  <img class="d-flex align-self-center mr-3" data-src="holder.js/64x64" alt="Generic placeholder image">
-  <div class="media-body">
+  <div class="flex-grow-1 ms-3">
     <h5 class="mt-0">Center-aligned media</h5>
     <p>Cras sit amet nibh libero, in gravida nulla. Nulla vel metus scelerisque ante sollicitudin. Cras purus odio, vestibulum in vulputate at, tempus viverra turpis. Fusce condimentum nunc ac nisi vulputate fringilla. Donec lacinia congue felis in faucibus.</p>
     <p class="mb-0">Donec sed odio dui. Nullam quis risus eget urna mollis ornare vel eu leo. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus.</p>
@@ -87,10 +84,12 @@ Media in a media object can be aligned with flexbox utilities to the top (defaul
 </div>
 {% endexample %}
 
-{% example html %}
-<div class="media">
-  <img class="d-flex align-self-end mr-3" data-src="holder.js/64x64" alt="Generic placeholder image">
-  <div class="media-body">
+{% example %}
+<div class="d-flex align-items-end">
+  <div class="flex-shrink-0">
+    <img data-src="holder.js/64x64" alt="">
+  </div>
+  <div class="flex-grow-1 ms-3">
     <h5 class="mt-0">Bottom-aligned media</h5>
     <p>Cras sit amet nibh libero, in gravida nulla. Nulla vel metus scelerisque ante sollicitudin. Cras purus odio, vestibulum in vulputate at, tempus viverra turpis. Fusce condimentum nunc ac nisi vulputate fringilla. Donec lacinia congue felis in faucibus.</p>
     <p class="mb-0">Donec sed odio dui. Nullam quis risus eget urna mollis ornare vel eu leo. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus.</p>
@@ -101,44 +100,52 @@ Media in a media object can be aligned with flexbox utilities to the top (defaul
 
 ## Order
 
-Change the order of content in media objects by modifying the HTML itself, or by adding some custom flexbox CSS to set the `order` property (to an integer of your choosing).
+To put the media after the content, change the order in the HTML and swap `.ms-3` for `.me-3` on the content.
 
-{% example html %}
-<div class="media">
-  <div class="media-body">
+{% example %}
+<div class="d-flex">
+  <div class="flex-grow-1 me-3">
     <h5 class="mt-0 mb-1">Media object</h5>
     Cras sit amet nibh libero, in gravida nulla. Nulla vel metus scelerisque ante sollicitudin. Cras purus odio, vestibulum in vulputate at, tempus viverra turpis. Fusce condimentum nunc ac nisi vulputate fringilla. Donec lacinia congue felis in faucibus.
   </div>
-  <img class="d-flex ml-3" data-src="holder.js/64x64" alt="Generic placeholder image">
+  <div class="flex-shrink-0">
+    <img data-src="holder.js/64x64" alt="">
+  </div>
 </div>
 {% endexample %}
 
 
 ## Media list
 
-Because the media object has so few structural requirements, you can also use these classes on list HTML elements. On your `<ul>` or `<ol>`, add the `.list-unstyled` to remove any browser default list styles, and then apply `.media` to your `<li>`s. As always, use spacing utilities wherever needed to fine tune.
+The same classes work on list items. Add `.list-unstyled` to the `<ul>` or `<ol>` to remove the bullets, then add `.d-flex` to each `<li>`.
 
-{% example html %}
+{% example %}
 <ul class="list-unstyled">
-  <li class="media">
-    <img class="d-flex mr-3" data-src="holder.js/64x64" alt="Generic placeholder image">
-    <div class="media-body">
+  <li class="d-flex">
+    <div class="flex-shrink-0">
+      <img data-src="holder.js/64x64" alt="">
+    </div>
+    <div class="flex-grow-1 ms-3">
       <h5 class="mt-0 mb-1">List-based media object</h5>
-      Cras sit amet nibh libero, in gravida nulla. Nulla vel metus scelerisque ante sollicitudin. Cras purus odio, vestibulum in vulputate at, tempus viverra turpis. Fusce condimentum nunc ac nisi vulputate fringilla. Donec lacinia congue felis in faucibus.
+      Cras sit amet nibh libero, in gravida nulla. Nulla vel metus scelerisque ante sollicitudin. Cras purus odio, vestibulum in vulputate at, tempus viverra turpis. Fusce condimentum nunc ac nisi vulputate fringilla.
     </div>
   </li>
-  <li class="media my-4">
-    <img class="d-flex mr-3" data-src="holder.js/64x64" alt="Generic placeholder image">
-    <div class="media-body">
+  <li class="d-flex my-4">
+    <div class="flex-shrink-0">
+      <img data-src="holder.js/64x64" alt="">
+    </div>
+    <div class="flex-grow-1 ms-3">
       <h5 class="mt-0 mb-1">List-based media object</h5>
-      Cras sit amet nibh libero, in gravida nulla. Nulla vel metus scelerisque ante sollicitudin. Cras purus odio, vestibulum in vulputate at, tempus viverra turpis. Fusce condimentum nunc ac nisi vulputate fringilla. Donec lacinia congue felis in faucibus.
+      Cras sit amet nibh libero, in gravida nulla. Nulla vel metus scelerisque ante sollicitudin. Cras purus odio, vestibulum in vulputate at, tempus viverra turpis. Fusce condimentum nunc ac nisi vulputate fringilla.
     </div>
   </li>
-  <li class="media">
-    <img class="d-flex mr-3" data-src="holder.js/64x64" alt="Generic placeholder image">
-    <div class="media-body">
+  <li class="d-flex">
+    <div class="flex-shrink-0">
+      <img data-src="holder.js/64x64" alt="">
+    </div>
+    <div class="flex-grow-1 ms-3">
       <h5 class="mt-0 mb-1">List-based media object</h5>
-      Cras sit amet nibh libero, in gravida nulla. Nulla vel metus scelerisque ante sollicitudin. Cras purus odio, vestibulum in vulputate at, tempus viverra turpis. Fusce condimentum nunc ac nisi vulputate fringilla. Donec lacinia congue felis in faucibus.
+      Cras sit amet nibh libero, in gravida nulla. Nulla vel metus scelerisque ante sollicitudin. Cras purus odio, vestibulum in vulputate at, tempus viverra turpis. Fusce condimentum nunc ac nisi vulputate fringilla.
     </div>
   </li>
 </ul>

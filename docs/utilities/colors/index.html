@@ -17,20 +17,20 @@
     
 
     <link href="/Athena-Framework/favicon.ico" rel="shortcut icon" type="image/x-icon">
-    <link rel="stylesheet" href="/Athena-Framework/static/css/docs.min.css?v=1.3.2">
+    <link rel="stylesheet" href="/Athena-Framework/static/css/docs.min.css?v=2.0.0-alpha.1">
     <link rel="canonical" href="https://ucf.github.io/Athena-Framework/utilities/colors/">
   </head>
 
   <body class="docs">
-    <nav class="navbar navbar-toggleable-md navbar-inverse bg-inverse">
+    <nav class="navbar navbar-expand-lg bg-secondary" data-bs-theme="dark">
       <div class="container">
         <a class="navbar-brand" href="/Athena-Framework/">Athena Framework</a>
-        <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
+        <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-text">Menu</span>
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="main-nav">
-          <nav class="navbar-nav ml-auto mb-2 mb-lg-0">
+          <nav class="navbar-nav ms-auto mb-2 mb-lg-0">
             <a class="nav-link active" href="/Athena-Framework/getting-started/quick-start">
               Documentation
             </a>
@@ -41,22 +41,24 @@
               Migration
             </a>
           </nav>
-          <form class="afd-search form-inline ml-lg-4">
-            <label for="afd-search-input" class="sr-only">Search the Athena Framework documentation</label>
-            <input type="search" class="form-control form-control-search" id="afd-search-input" placeholder="Search..." autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-owns="afd-search-results">
-            <div class="dropdown-menu" id="afd-search-results"></div>
+          <form class="afd-search d-flex ms-lg-4" role="search">
+            <label for="afd-search-input" class="visually-hidden">Search the Athena Framework documentation</label>
+            <input type="search" class="form-control form-control-search" id="afd-search-input" placeholder="Search..." autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="afd-search-results" aria-expanded="false">
+            <div class="dropdown-menu" id="afd-search-results" role="listbox" aria-label="Search results"></div>
           </form>
         </div>
       </div>
     </nav>
 
 
-<header class="header bg-inverse">
+<header class="header" data-bs-theme="dark">
   <div class="container">
     <h1 class="display-4 heading-underline mb-4">Colors</h1>
     <div class="row">
       <div class="col-xl-10">
-        <span class="lead font-slab-serif">
+        <span class="lead">
+          
+            Apply the UCF brand palette to text and backgrounds with Athena's color utilities, and check which combinations meet contrast requirements.
           
         </span>
       </div>
@@ -65,17 +67,17 @@
 </header>
 
 <main>
-  <div class="navbar-light bg-primary hidden-md-up">
+  <div class="navbar bg-primary d-md-none">
     <div class="container d-flex flex-column align-items-end">
-      <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#afd-toc" aria-controls="afd-toc" aria-expanded="false" aria-label="Toggle documentation navigation">
-        <span class="navbar-toggler-text">Documentation<span class="sr-only"> Menu</span></span>
+      <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#afd-toc" aria-controls="afd-toc" aria-expanded="false" aria-label="Toggle documentation navigation">
+        <span class="navbar-toggler-text">Documentation<span class="visually-hidden"> Menu</span></span>
         <span class="navbar-toggler-icon"></span>
       </button>
     </div>
   </div>
   <article class="container">
     <div class="row">
-      <div class="col-md-4 push-md-8 pt-3 pt-md-5 pl-lg-5">
+      <div class="col-md-4 order-md-last pt-3 pt-md-5 ps-lg-5">
         <div id="afd-toc" class="collapse d-md-block mb-4">
   <nav class="afd-links">
     
@@ -88,14 +90,14 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link " href="#sidenav-getting-started" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-getting-started">
+            <a class="afd-toc-link " href="#sidenav-getting-started" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-getting-started">
                 Getting Started
-                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
             </a>
 
             
 
-            <div class="ml-4 collapse afd-sidenav " id="sidenav-getting-started">
+            <div class="ms-4 collapse afd-sidenav " id="sidenav-getting-started">
                 <ul class="nav d-flex flex-column">
                     
                         
@@ -191,14 +193,14 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link " href="#sidenav-layout" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-layout">
+            <a class="afd-toc-link " href="#sidenav-layout" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-layout">
                 Layout
-                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
             </a>
 
             
 
-            <div class="ml-4 collapse afd-sidenav " id="sidenav-layout">
+            <div class="ms-4 collapse afd-sidenav " id="sidenav-layout">
                 <ul class="nav d-flex flex-column">
                     
                         
@@ -261,14 +263,14 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link " href="#sidenav-content" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-content">
+            <a class="afd-toc-link " href="#sidenav-content" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-content">
                 Content
-                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
             </a>
 
             
 
-            <div class="ml-4 collapse afd-sidenav " id="sidenav-content">
+            <div class="ms-4 collapse afd-sidenav " id="sidenav-content">
                 <ul class="nav d-flex flex-column">
                     
                         
@@ -364,19 +366,30 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link " href="#sidenav-components" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-components">
+            <a class="afd-toc-link " href="#sidenav-components" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-components">
                 Components
-                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
             </a>
 
             
 
-            <div class="ml-4 collapse afd-sidenav " id="sidenav-components">
+            <div class="ms-4 collapse afd-sidenav " id="sidenav-components">
                 <ul class="nav d-flex flex-column">
                     
                         
                     
 
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/components/accordion/">
+                                Accordion
+                            </a>
+                        </li>
                     
                         
                         
@@ -539,7 +552,18 @@
 
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/components/navs/">
-                                Navs
+                                Navs and tabs
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/components/offcanvas/">
+                                Offcanvas
                             </a>
                         </li>
                     
@@ -551,6 +575,17 @@
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/components/pagination/">
                                 Pagination
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/components/placeholders/">
+                                Placeholders
                             </a>
                         </li>
                     
@@ -593,6 +628,28 @@
                         
 
                         <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/components/spinners/">
+                                Spinners
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/components/toasts/">
+                                Toasts
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/components/tooltips/">
                                 Tooltips
                             </a>
@@ -613,16 +670,16 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link active" href="#sidenav-utilities" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-utilities">
+            <a class="afd-toc-link active" href="#sidenav-utilities" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-utilities">
                 Utilities
-                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
             </a>
 
             
                 
             
 
-            <div class="ml-4 collapse afd-sidenav show" id="sidenav-utilities">
+            <div class="ms-4 collapse afd-sidenav show" id="sidenav-utilities">
                 <ul class="nav d-flex flex-column">
                     
                         
@@ -658,7 +715,7 @@
 
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/close-icon/">
-                                Close icon
+                                Close button
                             </a>
                         </li>
                     
@@ -683,17 +740,6 @@
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/display-property/">
                                 Display property
-                            </a>
-                        </li>
-                    
-                        
-                        
-
-                        
-
-                        <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/utilities/embeds/">
-                                Embeds
                             </a>
                         </li>
                     
@@ -747,6 +793,17 @@
                         
 
                         <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/utilities/link-utilities/">
+                                Link utilities
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/media-backgrounds/">
                                 Media Backgrounds
                             </a>
@@ -758,8 +815,19 @@
                         
 
                         <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/utilities/opacity/">
+                                Opacity
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/pointer-events/">
-                                Pointer Events
+                                Pointer events
                             </a>
                         </li>
                     
@@ -780,8 +848,8 @@
                         
 
                         <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/utilities/screenreaders/">
-                                Screenreaders
+                            <a class="nav-link " href="/Athena-Framework/utilities/embeds/">
+                                Ratios
                             </a>
                         </li>
                     
@@ -804,6 +872,17 @@
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/spacing/">
                                 Spacing
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/utilities/stacks/">
+                                Stacks
                             </a>
                         </li>
                     
@@ -862,6 +941,28 @@
                             </a>
                         </li>
                     
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/utilities/screenreaders/">
+                                Visually hidden content
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/utilities/z-index/">
+                                Z-index
+                            </a>
+                        </li>
+                    
                 </ul>
             </div>
         </div>
@@ -872,321 +973,272 @@
 </div>
 
       </div>
-      <div class="col-md-8 pull-md-4 pt-3 pt-md-5 afd-content">
-        <h2 id="contents" tabindex="-1">Contents <a class="header-anchor" href="#contents"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
-<nav class="table-of-contents"><ul><li><a href="#contents">Contents </a></li><li><a href="#text-colors">Text colors </a><ul><li><a href="#extended-brand-colors">Extended brand colors </a></li><li><a href="#accessible-over-white-colors">Accessible-over-white colors </a></li><li><a href="#on-links">On links </a></li></ul></li><li><a href="#background-colors">Background colors </a><ul><li><a href="#extended-colors">Extended colors </a></li><li><a href="#transparent-variants">Transparent variants </a></li></ul></li></ul></nav><h2 id="text-colors" tabindex="-1">Text colors <a class="header-anchor" href="#text-colors"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
-<p>Style text with brand-specific colors with a handful of emphasis utility classes. These may also be applied to links and will darken on hover just like our default link styles.</p>
-<div class="afd-callout afd-callout-warning"><h3 id="color-contrast" tabindex="-1">Color contrast <a class="header-anchor" href="#color-contrast"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
-<p>Keep in mind that most of Athena's text utilities do <em>not</em> meet WCAG 2.0 AA color contrast requirements against white or other light backgrounds.  If you're looking to apply color to text against a white background, please use our <a href="#accessible-over-white-colors">accessible-over-white utility classes</a>.</p>
+      <div class="col-md-8 pt-3 pt-md-5 afd-content">
+        <p>Athena's color utilities are built on Bootstrap 5's, with the 2026 UCF brand palette in place of Bootstrap's defaults and a few Athena additions.</p>
+<h2 id="contents" tabindex="-1">Contents <a class="header-anchor" href="#contents"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<nav class="table-of-contents"><ul><li><a href="#contents">Contents </a></li><li><a href="#theme-colors">Theme colors </a></li><li><a href="#text-colors">Text colors </a><ul><li><a href="#emphasis-colors">Emphasis colors </a></li><li><a href="#extended-brand-colors">Extended brand colors </a></li><li><a href="#on-links">On links </a></li></ul></li><li><a href="#background-colors">Background colors </a><ul><li><a href="#extended-colors">Extended colors </a></li><li><a href="#transparent-variants">Transparent variants </a></li></ul></li><li><a href="#dark-sections">Dark sections </a></li></ul></nav><h2 id="theme-colors" tabindex="-1">Theme colors <a class="header-anchor" href="#theme-colors"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<p>Each theme color has matching <code>.text-*</code>, <code>.bg-*</code>, <code>.text-bg-*</code>, <code>.border-*</code>, <code>.link-*</code>, and component classes (such as <code>.btn-*</code> and <code>.alert-*</code>).</p>
+<div class="row row-cols-2 row-cols-md-3 g-3 mb-4">
+  <div class="col"><div class="bg-primary p-3"><strong class="d-block">Primary</strong>Bold Gold<br><code class="text-reset">#EDB80D</code></div></div>
+  <div class="col"><div class="bg-secondary p-3"><strong class="d-block">Secondary</strong>Black<br><code class="text-reset">#000000</code></div></div>
+  <div class="col"><div class="bg-default p-3"><strong class="d-block">Default</strong>Gray<br><code class="text-reset">#767676</code></div></div>
+  <div class="col"><div class="bg-success p-3"><strong class="d-block">Success</strong>Functional<br><code class="text-reset">#2ECC71</code></div></div>
+  <div class="col"><div class="bg-info p-3"><strong class="d-block">Info</strong>Functional<br><code class="text-reset">#81CFE0</code></div></div>
+  <div class="col"><div class="bg-warning p-3"><strong class="d-block">Warning</strong>Functional<br><code class="text-reset">#F4B350</code></div></div>
+  <div class="col"><div class="bg-danger p-3"><strong class="d-block">Danger</strong>Functional<br><code class="text-reset">#FF6445</code></div></div>
+  <div class="col"><div class="bg-light border p-3"><strong class="d-block">Light</strong>Light gray<br><code class="text-reset">#F7F7F9</code></div></div>
+  <div class="col"><div class="bg-dark p-3"><strong class="d-block">Dark</strong>Dark gray<br><code class="text-reset">#292B2C</code></div></div>
+</div>
+<p>Bold Gold and black are the brand's primary colors. <code>default</code> is an Athena addition with no Bootstrap equivalent. Success, info, warning, and danger are functional colors for status and feedback, not decoration. All four are light enough to take black text.</p>
+<p>Horizon Blue (<code>#4A8FBA</code>) is not a theme color. The brand reserves it for links, so it has no <code>.text-*</code> or <code>.bg-*</code> class. Athena uses a darker Horizon Blue (<code>#376D91</code>) for links on light surfaces and Horizon Blue itself on dark ones. See <a href="/Athena-Framework/utilities/link-utilities">link utilities</a>.</p>
+<div class="afd-callout afd-callout-info"><h4 id="retired-colors" tabindex="-1">Retired colors <a class="header-anchor" href="#retired-colors"><span class="fa fa-link" aria-label="Anchor"></span></a></h4>
+<p>The <code>complementary</code> theme color and the metallic gold colors (<code>.text-metallic</code>, <code>.bg-metallic-*</code>, and the rest) are retired with the 2026 brand. They have no v2 classes or compatibility aliases. See the <a href="/Athena-Framework/migration">migration guide</a>.</p>
+</div>
+<h2 id="text-colors" tabindex="-1">Text colors <a class="header-anchor" href="#text-colors"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<p>Color text with <code>.text-{color}</code>. These classes set color only, so check contrast against the background you put them on.</p>
+<div class="afd-callout afd-callout-warning"><h4 id="bold-gold-text-fails-on-white" tabindex="-1">Bold Gold text fails on white <a class="header-anchor" href="#bold-gold-text-fails-on-white"><span class="fa fa-link" aria-label="Anchor"></span></a></h4>
+<p><code>.text-primary</code> is about 1.8:1 against white, well short of the 4.5:1 that WCAG 2.1 AA requires for body text. The functional colors fail on white too. <strong>On light backgrounds, use the <code>.text-{color}-emphasis</code> classes below.</strong> Keep <code>.text-primary</code> for dark backgrounds.</p>
 </div>
 <div class="afd-example">
-<p class="text-default">Etiam porta sem malesuada ultricies vehicula.</p>
-<p class="text-primary">Nullam id dolor id nibh ultricies vehicula ut id elit.</p>
-<p class="text-secondary">Etiam porta sem malesuada magna mollis euismod.</p>
-<p class="text-complementary">Etiam porta sem malesuada ultricies vehicula.</p>
-<p class="text-success">Duis mollis, est non commodo luctus, nisi erat porttitor ligula.</p>
-<p class="text-info">Maecenas sed diam eget risus varius blandit sit amet non magna.</p>
-<p class="text-warning">Etiam porta sem malesuada magna mollis euismod.</p>
-<p class="text-danger">Donec ullamcorper nulla non metus auctor fringilla.</p>
-<p class="text-inverse">Etiam porta sem malesuada magna mollis euismod.</p>
-<p class="text-muted">Etiam porta sem malesuada ultricies vehicula.</p>
-<p class="text-white">Etiam porta sem malesuada magna mollis euismod.</p>
-</div><div class="highlight"><pre><code class="nohighlight">
-<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-default&quot;</span>&gt;</span>Etiam porta sem malesuada ultricies vehicula.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-primary&quot;</span>&gt;</span>Nullam id dolor id nibh ultricies vehicula ut id elit.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-secondary&quot;</span>&gt;</span>Etiam porta sem malesuada magna mollis euismod.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-complementary&quot;</span>&gt;</span>Etiam porta sem malesuada ultricies vehicula.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-success&quot;</span>&gt;</span>Duis mollis, est non commodo luctus, nisi erat porttitor ligula.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-info&quot;</span>&gt;</span>Maecenas sed diam eget risus varius blandit sit amet non magna.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-warning&quot;</span>&gt;</span>Etiam porta sem malesuada magna mollis euismod.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-danger&quot;</span>&gt;</span>Donec ullamcorper nulla non metus auctor fringilla.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-inverse&quot;</span>&gt;</span>Etiam porta sem malesuada magna mollis euismod.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-muted&quot;</span>&gt;</span>Etiam porta sem malesuada ultricies vehicula.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-white&quot;</span>&gt;</span>Etiam porta sem malesuada magna mollis euismod.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<p class="text-default">Default gray text. Passes on white.</p>
+<p class="text-body-secondary">Secondary body text (replaces <code>.text-muted</code>).</p>
+<div class="bg-secondary p-3">
+  <p class="text-primary">Bold Gold text on black.</p>
+  <p class="text-success">Success text on black.</p>
+  <p class="text-info">Info text on black.</p>
+  <p class="text-warning">Warning text on black.</p>
+  <p class="text-danger">Danger text on black.</p>
+  <p class="text-white mb-0">White text on black.</p>
+</div>
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-default&quot;</span>&gt;</span>Default gray text. Passes on white.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-body-secondary&quot;</span>&gt;</span>Secondary body text (replaces <span class="hljs-tag">&lt;<span class="hljs-name">code</span>&gt;</span>.text-muted<span class="hljs-tag">&lt;/<span class="hljs-name">code</span>&gt;</span>).<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-secondary p-3&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-primary&quot;</span>&gt;</span>Bold Gold text on black.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-success&quot;</span>&gt;</span>Success text on black.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-info&quot;</span>&gt;</span>Info text on black.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-warning&quot;</span>&gt;</span>Warning text on black.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-danger&quot;</span>&gt;</span>Danger text on black.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-white mb-0&quot;</span>&gt;</span>White text on black.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 </code></pre></div>
+<h3 id="emphasis-colors" tabindex="-1">Emphasis colors <a class="header-anchor" href="#emphasis-colors"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<p><code>.text-{color}-emphasis</code> gives a darker version of each theme color that meets 4.5:1 on white and on the light grays. These replace v1's <code>-aw</code> (&quot;accessible over white&quot;) classes: <code>.text-primary-aw</code> is now <code>.text-primary-emphasis</code>, and so on.</p>
+<p>Emphasis colors follow the color mode. Inside a <code>data-bs-theme=&quot;dark&quot;</code> section they switch to light versions, and <code>.text-primary-emphasis</code> becomes Bold Gold.</p>
+<div class="afd-example">
+<p class="text-primary-emphasis">Primary emphasis text.</p>
+<p class="text-secondary-emphasis">Secondary emphasis text.</p>
+<p class="text-success-emphasis">Success emphasis text.</p>
+<p class="text-info-emphasis">Info emphasis text.</p>
+<p class="text-warning-emphasis">Warning emphasis text.</p>
+<p class="text-danger-emphasis">Danger emphasis text.</p>
+<p class="text-default-emphasis">Default emphasis text.</p>
+<p class="text-body-emphasis">Body emphasis text.</p>
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-primary-emphasis&quot;</span>&gt;</span>Primary emphasis text.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-secondary-emphasis&quot;</span>&gt;</span>Secondary emphasis text.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-success-emphasis&quot;</span>&gt;</span>Success emphasis text.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-info-emphasis&quot;</span>&gt;</span>Info emphasis text.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-warning-emphasis&quot;</span>&gt;</span>Warning emphasis text.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-danger-emphasis&quot;</span>&gt;</span>Danger emphasis text.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-default-emphasis&quot;</span>&gt;</span>Default emphasis text.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-body-emphasis&quot;</span>&gt;</span>Body emphasis text.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+</code></pre></div>
+<p><code>.text-default</code> passes on white (4.54:1) but not on light gray backgrounds; use <code>.text-default-emphasis</code> there.</p>
 <h3 id="extended-brand-colors" tabindex="-1">Extended brand colors <a class="header-anchor" href="#extended-brand-colors"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
-<p>Athena provides an extended set of color utility classes, listed below:</p>
+<p>Athena adds four tints and shades of Bold Gold. Only <code>.text-primary-darkest</code> passes on white (6.36:1). Use the other three on dark backgrounds.</p>
 <div class="afd-example">
-<p class="text-primary-darkest">Fusce dapibus, tellus ac cursus commodo, tortor mauris nibh.</p>
-<p class="text-primary-darker">Etiam porta sem malesuada ultricies vehicula.</p>
-<p class="text-primary-lighter">Nullam id dolor id nibh ultricies vehicula ut id elit.</p>
-<p class="text-primary-lightest">Etiam porta sem malesuada magna mollis euismod.</p>
-<p class="text-metallic-darkest">Etiam porta sem malesuada ultricies vehicula.</p>
-<p class="text-metallic-darker">Duis mollis, est non commodo luctus, nisi erat porttitor ligula.</p>
-<p class="text-metallic">Maecenas sed diam eget risus varius blandit sit amet non magna.</p>
-<p class="text-metallic-lighter">Etiam porta sem malesuada magna mollis euismod.</p>
-<p class="text-metallic-lightest">Donec ullamcorper nulla non metus auctor fringilla.</p>
-</div><div class="highlight"><pre><code class="nohighlight">
-<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-primary-darkest&quot;</span>&gt;</span>Fusce dapibus, tellus ac cursus commodo, tortor mauris nibh.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-primary-darker&quot;</span>&gt;</span>Etiam porta sem malesuada ultricies vehicula.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-primary-lighter&quot;</span>&gt;</span>Nullam id dolor id nibh ultricies vehicula ut id elit.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-primary-lightest&quot;</span>&gt;</span>Etiam porta sem malesuada magna mollis euismod.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-metallic-darkest&quot;</span>&gt;</span>Etiam porta sem malesuada ultricies vehicula.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-metallic-darker&quot;</span>&gt;</span>Duis mollis, est non commodo luctus, nisi erat porttitor ligula.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-metallic&quot;</span>&gt;</span>Maecenas sed diam eget risus varius blandit sit amet non magna.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-metallic-lighter&quot;</span>&gt;</span>Etiam porta sem malesuada magna mollis euismod.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-metallic-lightest&quot;</span>&gt;</span>Donec ullamcorper nulla non metus auctor fringilla.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
-</code></pre></div>
-<h3 id="accessible-over-white-colors" tabindex="-1">Accessible-over-white colors <a class="header-anchor" href="#accessible-over-white-colors"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
-<p>Athena also provides a unique set of text color classes, using the <code>-aw</code> suffix, that are specifically intended for text used over white backgrounds for adequate contrast:</p>
-<div class="afd-example">
-<p class="text-default-aw">Etiam porta sem malesuada ultricies vehicula.</p>
-<p class="text-primary-aw">Nullam id dolor id nibh ultricies vehicula ut id elit.</p>
-<p class="text-secondary-aw">Etiam porta sem malesuada magna mollis euismod.</p>
-<p class="text-complementary-aw">Etiam porta sem malesuada ultricies vehicula.</p>
-<p class="text-success-aw">Duis mollis, est non commodo luctus, nisi erat porttitor ligula.</p>
-<p class="text-info-aw">Maecenas sed diam eget risus varius blandit sit amet non magna.</p>
-<p class="text-warning-aw">Etiam porta sem malesuada magna mollis euismod.</p>
-<p class="text-danger-aw">Donec ullamcorper nulla non metus auctor fringilla.</p>
-<p class="text-inverse-aw">Etiam porta sem malesuada magna mollis euismod.</p>
-</div><div class="highlight"><pre><code class="nohighlight">
-<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-default-aw&quot;</span>&gt;</span>Etiam porta sem malesuada ultricies vehicula.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-primary-aw&quot;</span>&gt;</span>Nullam id dolor id nibh ultricies vehicula ut id elit.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-secondary-aw&quot;</span>&gt;</span>Etiam porta sem malesuada magna mollis euismod.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-complementary-aw&quot;</span>&gt;</span>Etiam porta sem malesuada ultricies vehicula.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-success-aw&quot;</span>&gt;</span>Duis mollis, est non commodo luctus, nisi erat porttitor ligula.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-info-aw&quot;</span>&gt;</span>Maecenas sed diam eget risus varius blandit sit amet non magna.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-warning-aw&quot;</span>&gt;</span>Etiam porta sem malesuada magna mollis euismod.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-danger-aw&quot;</span>&gt;</span>Donec ullamcorper nulla non metus auctor fringilla.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-inverse-aw&quot;</span>&gt;</span>Etiam porta sem malesuada magna mollis euismod.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<p class="text-primary-darkest">Primary darkest text.</p>
+<div class="bg-secondary p-3">
+  <p class="text-primary-darker">Primary darker text on black.</p>
+  <p class="text-primary-lighter">Primary lighter text on black.</p>
+  <p class="text-primary-lightest mb-0">Primary lightest text on black.</p>
+</div>
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-primary-darkest&quot;</span>&gt;</span>Primary darkest text.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-secondary p-3&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-primary-darker&quot;</span>&gt;</span>Primary darker text on black.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-primary-lighter&quot;</span>&gt;</span>Primary lighter text on black.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-primary-lightest mb-0&quot;</span>&gt;</span>Primary lightest text on black.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 </code></pre></div>
 <h3 id="on-links" tabindex="-1">On links <a class="header-anchor" href="#on-links"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
-<p>Contextual text classes also work well on anchors with the provided hover and focus states.</p>
+<p>Don't put <code>.text-*</code> classes on links. Use Bootstrap's <code>.link-{color}</code> helpers instead, which include hover and focus colors. The same contrast rules apply: <code>.link-primary</code> fails on white. Most links should keep the default link color. See <a href="/Athena-Framework/utilities/link-utilities">link utilities</a>.</p>
 <div class="afd-example">
-<a href="#" class="text-default">Default color link</a>
-<a href="#" class="text-primary">Primary link</a>
-<a href="#" class="text-secondary">Secondary link</a>
-<a href="#" class="text-complementary">Complementary link</a>
-<a href="#" class="text-success">Success link</a>
-<a href="#" class="text-info">Info link</a>
-<a href="#" class="text-warning">Warning link</a>
-<a href="#" class="text-danger">Danger link</a>
-<a href="#" class="text-inverse">Inverse link</a>
-<a href="#" class="text-muted">Muted link</a>
-<a href="#" class="text-white">White link</a>
-</div><div class="highlight"><pre><code class="nohighlight">
-<span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-default&quot;</span>&gt;</span>Default color link<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-primary&quot;</span>&gt;</span>Primary link<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-secondary&quot;</span>&gt;</span>Secondary link<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-complementary&quot;</span>&gt;</span>Complementary link<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-success&quot;</span>&gt;</span>Success link<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-info&quot;</span>&gt;</span>Info link<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-warning&quot;</span>&gt;</span>Warning link<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-danger&quot;</span>&gt;</span>Danger link<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-inverse&quot;</span>&gt;</span>Inverse link<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-muted&quot;</span>&gt;</span>Muted link<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-white&quot;</span>&gt;</span>White link<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+<p><a href="#">Default link</a></p>
+<p><a href="#" class="link-body-emphasis">Body emphasis link</a></p>
+<p><a href="#" class="link-default">Default gray link</a></p>
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Default link<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;link-body-emphasis&quot;</span>&gt;</span>Body emphasis link<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;link-default&quot;</span>&gt;</span>Default gray link<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
 </code></pre></div>
 <h2 id="background-colors" tabindex="-1">Background colors <a class="header-anchor" href="#background-colors"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
-<p>Similar to the contextual text color classes, easily set the background of an element to any contextual class.</p>
-<p>Note that Athena's background utilities <strong>do set text <code>color</code></strong>, so <code>.text-*</code> utilities are not required for accessible text contrast out-of-the-box. However, link colors are still opt-in with <code>.bg-&lt;color&gt;-link</code> utilities, so that we don't override stylized link components (such as buttons) unintentionally.</p>
-<p>Note that <code>.bg-secondary</code> and <code>.bg-faded</code> do <em>not</em> have their own custom link color class.</p>
+<p>Set an element's background with <code>.bg-{color}</code>.</p>
+<p><strong>Unlike Bootstrap 5, Athena's <code>.bg-{color}</code> classes also set an accessible text color</strong>, so a background class alone gives you readable text. Bootstrap's <code>.text-bg-{color}</code> does the same and is also available. A <code>.text-*</code> class on the same element still wins.</p>
+<p>Link colors are opt-in. Add <code>.bg-{color}-link</code> to a link that sits on that background. Athena doesn't restyle every link inside the background, so buttons and other link-based components keep their own colors.</p>
 <div class="afd-example">
-<div class="bg-default">
-  Donec ullamcorper nulla non metus auctor fringilla.
-  <a class="bg-default-link" href="#">Styled link.</a>
+<div class="bg-primary p-3">
+  Bold Gold background with black text.
+  <a class="bg-primary-link" href="#">Styled link</a>
 </div>
-<div class="bg-primary">
-  Nullam id dolor id nibh ultricies vehicula ut id elit.
-  <a class="bg-primary-link" href="#">Styled link.</a>
+<div class="bg-secondary p-3">
+  Black background with white text.
+  <a class="bg-secondary-link" href="#">Styled link</a>
 </div>
-<div class="bg-secondary">
-  Donec ullamcorper nulla non metus auctor fringilla.
-  <a href="#">Unstyled link.</a>
+<div class="bg-default p-3">
+  Gray background with white text.
+  <a class="bg-default-link" href="#">Styled link</a>
 </div>
-<div class="bg-complementary">
-  Cras mattis consectetur purus sit amet fermentum.
-  <a class="bg-complementary-link" href="#">Styled link.</a>
+<div class="bg-success p-3">
+  Success background.
+  <a class="bg-success-link" href="#">Styled link</a>
 </div>
-<div class="bg-success">
-  Duis mollis, est non commodo luctus, nisi erat porttitor ligula.
-  <a class="bg-success-link" href="#">Styled link.</a>
+<div class="bg-info p-3">
+  Info background.
+  <a class="bg-info-link" href="#">Styled link</a>
 </div>
-<div class="bg-info">
-  Maecenas sed diam eget risus varius blandit sit amet non magna.
-  <a class="bg-info-link" href="#">Styled link.</a>
+<div class="bg-warning p-3">
+  Warning background.
+  <a class="bg-warning-link" href="#">Styled link</a>
 </div>
-<div class="bg-warning">
-  Etiam porta sem malesuada magna mollis euismod.
-  <a class="bg-warning-link" href="#">Styled link.</a>
+<div class="bg-danger p-3">
+  Danger background.
+  <a class="bg-danger-link" href="#">Styled link</a>
 </div>
-<div class="bg-danger">
-  Donec ullamcorper nulla non metus auctor fringilla.
-  <a class="bg-danger-link" href="#">Styled link.</a>
+<div class="bg-light p-3">
+  Light background.
+  <a class="bg-light-link" href="#">Styled link</a>
 </div>
-<div class="bg-inverse">
-  Cras mattis consectetur purus sit amet fermentum.
-  <a class="bg-inverse-link" href="#">Styled link.</a>
+<div class="bg-dark p-3">
+  Dark background.
+  <a class="bg-dark-link" href="#">Styled link</a>
 </div>
-<div class="bg-faded">
-  Cras mattis consectetur purus sit amet fermentum.
-  <a href="#">Unstyled link.</a>
-</div>
-</div><div class="highlight"><pre><code class="nohighlight">
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-default&quot;</span>&gt;</span>
-  Donec ullamcorper nulla non metus auctor fringilla.
-  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-default-link&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Styled link.<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-primary p-3&quot;</span>&gt;</span>
+  Bold Gold background with black text.
+  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-primary-link&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Styled link<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
 <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-primary&quot;</span>&gt;</span>
-  Nullam id dolor id nibh ultricies vehicula ut id elit.
-  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-primary-link&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Styled link.<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-secondary p-3&quot;</span>&gt;</span>
+  Black background with white text.
+  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-secondary-link&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Styled link<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
 <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-secondary&quot;</span>&gt;</span>
-  Donec ullamcorper nulla non metus auctor fringilla.
-  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Unstyled link.<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-default p-3&quot;</span>&gt;</span>
+  Gray background with white text.
+  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-default-link&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Styled link<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
 <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-complementary&quot;</span>&gt;</span>
-  Cras mattis consectetur purus sit amet fermentum.
-  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-complementary-link&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Styled link.<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-success p-3&quot;</span>&gt;</span>
+  Success background.
+  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-success-link&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Styled link<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
 <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-success&quot;</span>&gt;</span>
-  Duis mollis, est non commodo luctus, nisi erat porttitor ligula.
-  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-success-link&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Styled link.<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-info p-3&quot;</span>&gt;</span>
+  Info background.
+  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-info-link&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Styled link<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
 <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-info&quot;</span>&gt;</span>
-  Maecenas sed diam eget risus varius blandit sit amet non magna.
-  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-info-link&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Styled link.<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-warning p-3&quot;</span>&gt;</span>
+  Warning background.
+  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-warning-link&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Styled link<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
 <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-warning&quot;</span>&gt;</span>
-  Etiam porta sem malesuada magna mollis euismod.
-  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-warning-link&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Styled link.<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-danger p-3&quot;</span>&gt;</span>
+  Danger background.
+  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-danger-link&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Styled link<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
 <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-danger&quot;</span>&gt;</span>
-  Donec ullamcorper nulla non metus auctor fringilla.
-  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-danger-link&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Styled link.<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-light p-3&quot;</span>&gt;</span>
+  Light background.
+  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-light-link&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Styled link<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
 <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-inverse&quot;</span>&gt;</span>
-  Cras mattis consectetur purus sit amet fermentum.
-  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-inverse-link&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Styled link.<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
-<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-faded&quot;</span>&gt;</span>
-  Cras mattis consectetur purus sit amet fermentum.
-  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Unstyled link.<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-dark p-3&quot;</span>&gt;</span>
+  Dark background.
+  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-dark-link&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Styled link<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
 <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 </code></pre></div>
+<p>Bootstrap's neutral backgrounds are also available: <code>.bg-body</code>, <code>.bg-body-secondary</code>, <code>.bg-body-tertiary</code> (which replaces v1's <code>.bg-faded</code>), <code>.bg-white</code>, <code>.bg-black</code>, <code>.bg-transparent</code>, and the <code>.bg-{color}-subtle</code> classes. These don't set a text color and have no <code>-link</code> or <code>-t-*</code> variants.</p>
 <h3 id="extended-colors" tabindex="-1">Extended colors <a class="header-anchor" href="#extended-colors"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
-<p>Like with text colors, an extended set of background utility colors is available in Athena:</p>
+<p>The Bold Gold tints and shades also have background classes, with matching <code>-link</code> and <code>-t-*</code> variants.</p>
+<p>Each sets an accessible text color automatically: black on every shade except <code>.bg-primary-darkest</code>, which takes white.</p>
 <div class="afd-example">
-<div class="bg-primary-darkest">
-  Donec ullamcorper nulla non metus auctor fringilla.
-  <a class="bg-primary-darkest-link" href="#">Styled link.</a>
+<div class="bg-primary-darkest p-3">
+  Primary darkest background.
+  <a class="bg-primary-darkest-link" href="#">Styled link</a>
 </div>
-<div class="bg-primary-darker">
-  Nullam id dolor id nibh ultricies vehicula ut id elit.
-  <a class="bg-primary-darker-link" href="#">Styled link.</a>
+<div class="bg-primary-darker p-3">
+  Primary darker background.
+  <a class="bg-primary-darker-link" href="#">Styled link</a>
 </div>
-<div class="bg-primary-lighter">
-  Donec ullamcorper nulla non metus auctor fringilla.
-  <a class="bg-primary-lighter-link" href="#">Styled link.</a>
+<div class="bg-primary-lighter p-3">
+  Primary lighter background.
+  <a class="bg-primary-lighter-link" href="#">Styled link</a>
 </div>
-<div class="bg-primary-lightest">
-  Cras mattis consectetur purus sit amet fermentum.
-  <a class="bg-primary-lightest-link" href="#">Styled link.</a>
+<div class="bg-primary-lightest p-3">
+  Primary lightest background.
+  <a class="bg-primary-lightest-link" href="#">Styled link</a>
 </div>
-<div class="bg-metallic-darkest">
-  Duis mollis, est non commodo luctus, nisi erat porttitor ligula.
-  <a class="bg-metallic-darkest-link" href="#">Styled link.</a>
-</div>
-<div class="bg-metallic-darker">
-  Maecenas sed diam eget risus varius blandit sit amet non magna.
-  <a class="bg-metallic-darker-link" href="#">Styled link.</a>
-</div>
-<div class="bg-metallic">
-  Etiam porta sem malesuada magna mollis euismod.
-  <a class="bg-metallic-link" href="#">Styled link.</a>
-</div>
-<div class="bg-metallic-lighter">
-  Donec ullamcorper nulla non metus auctor fringilla.
-  <a class="bg-metallic-lighter-link" href="#">Styled link.</a>
-</div>
-<div class="bg-metallic-lightest">
-  Cras mattis consectetur purus sit amet fermentum.
-  <a class="bg-metallic-lightest-link" href="#">Styled link.</a>
-</div>
-</div><div class="highlight"><pre><code class="nohighlight">
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-primary-darkest&quot;</span>&gt;</span>
-  Donec ullamcorper nulla non metus auctor fringilla.
-  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-primary-darkest-link&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Styled link.<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-primary-darkest p-3&quot;</span>&gt;</span>
+  Primary darkest background.
+  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-primary-darkest-link&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Styled link<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
 <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-primary-darker&quot;</span>&gt;</span>
-  Nullam id dolor id nibh ultricies vehicula ut id elit.
-  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-primary-darker-link&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Styled link.<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-primary-darker p-3&quot;</span>&gt;</span>
+  Primary darker background.
+  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-primary-darker-link&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Styled link<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
 <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-primary-lighter&quot;</span>&gt;</span>
-  Donec ullamcorper nulla non metus auctor fringilla.
-  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-primary-lighter-link&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Styled link.<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-primary-lighter p-3&quot;</span>&gt;</span>
+  Primary lighter background.
+  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-primary-lighter-link&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Styled link<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
 <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-primary-lightest&quot;</span>&gt;</span>
-  Cras mattis consectetur purus sit amet fermentum.
-  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-primary-lightest-link&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Styled link.<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
-<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-metallic-darkest&quot;</span>&gt;</span>
-  Duis mollis, est non commodo luctus, nisi erat porttitor ligula.
-  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-metallic-darkest-link&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Styled link.<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
-<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-metallic-darker&quot;</span>&gt;</span>
-  Maecenas sed diam eget risus varius blandit sit amet non magna.
-  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-metallic-darker-link&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Styled link.<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
-<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-metallic&quot;</span>&gt;</span>
-  Etiam porta sem malesuada magna mollis euismod.
-  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-metallic-link&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Styled link.<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
-<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-metallic-lighter&quot;</span>&gt;</span>
-  Donec ullamcorper nulla non metus auctor fringilla.
-  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-metallic-lighter-link&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Styled link.<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
-<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-metallic-lightest&quot;</span>&gt;</span>
-  Cras mattis consectetur purus sit amet fermentum.
-  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-metallic-lightest-link&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Styled link.<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-primary-lightest p-3&quot;</span>&gt;</span>
+  Primary lightest background.
+  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-primary-lightest-link&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Styled link<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
 <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 </code></pre></div>
 <h3 id="transparent-variants" tabindex="-1">Transparent variants <a class="header-anchor" href="#transparent-variants"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
-<p>Add the <code>-t-&lt;level&gt;</code> suffix to pretty much any background utility class to create a semi-transparent version of that background color.</p>
-<p>The available transparency levels are adjustable via the <code>$bg-transparencies</code> Sass variable; by default, <code>-t-1</code>, <code>-t-2</code>, and <code>-t-3</code> suffixes are available.</p>
-<p>Note that transparent variants are not available for <code>.bg-faded</code>.</p>
-<div class="bg-inverse p-4">
+<p>Add <code>-t-1</code>, <code>-t-2</code>, or <code>-t-3</code> to an Athena background class for 90%, 85%, or 75% opacity. The levels come from the <code>$bg-transparencies</code> Sass map. Use these over images or media backgrounds.</p>
+<p>The text color is the one chosen for the solid color. Over a busy or contrasting backdrop, contrast can drop below what the solid version gives, so check the result.</p>
+<div class="bg-secondary p-4">
   <div class="bg-primary p-2 mb-3">
-    Nullam id dolor id nibh ultricies vehicula ut id elit.
-    <a class="bg-primary-link" href="#">Styled Link.</a>
+    Solid Bold Gold. <a class="bg-primary-link" href="#">Styled link</a>
   </div>
   <div class="bg-primary-t-1 p-2 mb-3">
-    Nullam id dolor id nibh ultricies vehicula ut id elit.
-    <a class="bg-primary-link" href="#">Styled Link.</a>
+    90% Bold Gold. <a class="bg-primary-link" href="#">Styled link</a>
   </div>
   <div class="bg-primary-t-2 p-2 mb-3">
-    Nullam id dolor id nibh ultricies vehicula ut id elit.
-    <a class="bg-primary-link" href="#">Styled Link.</a>
+    85% Bold Gold. <a class="bg-primary-link" href="#">Styled link</a>
   </div>
   <div class="bg-primary-t-3 p-2">
-    Nullam id dolor id nibh ultricies vehicula ut id elit.
-    <a class="bg-primary-link" href="#">Styled Link.</a>
+    75% Bold Gold. <a class="bg-primary-link" href="#">Styled link</a>
   </div>
 </div>
-<div class="highlight"><pre><code class="nohighlight">
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-primary&quot;</span>&gt;</span>
-  Nullam id dolor id nibh ultricies vehicula ut id elit.
-  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-primary-link&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Styled Link.<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
-<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-primary-t-1&quot;</span>&gt;</span>
-  Nullam id dolor id nibh ultricies vehicula ut id elit.
-  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-primary-link&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Styled Link.<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
-<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-primary-t-2&quot;</span>&gt;</span>
-  Nullam id dolor id nibh ultricies vehicula ut id elit.
-  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-primary-link&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Styled Link.<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
-<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-primary-t-3&quot;</span>&gt;</span>
-  Nullam id dolor id nibh ultricies vehicula ut id elit.
-  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-primary-link&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Styled Link.<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+<div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-primary&quot;</span>&gt;</span>...<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-primary-t-1&quot;</span>&gt;</span>...<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-primary-t-2&quot;</span>&gt;</span>...<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-primary-t-3&quot;</span>&gt;</span>...<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+</code></pre></div>
+<p>Bootstrap's <code>.bg-opacity-{10,25,50,75}</code> classes also work with <code>.bg-{color}</code>, but they don't adjust the text color either.</p>
+<h2 id="dark-sections" tabindex="-1">Dark sections <a class="header-anchor" href="#dark-sections"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<p>For a dark section, set <code>data-bs-theme=&quot;dark&quot;</code> on its container. Components, emphasis colors, focus rings, and link colors inside it all switch to their dark-mode values, and links become Horizon Blue. The attribute changes colors but doesn't paint a background, so add <code>.bg-body</code> (black in dark mode) or another background class.</p>
+<div class="afd-example">
+<div class="bg-body p-4" data-bs-theme="dark">
+  <p>Text in a dark section, with an <a href="#">inline link</a>.</p>
+  <p class="text-primary-emphasis">Primary emphasis text is Bold Gold here.</p>
+  <button type="button" class="btn btn-primary">Button</button>
+</div>
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-body p-4&quot;</span> <span class="hljs-attr">data-bs-theme</span>=<span class="hljs-string">&quot;dark&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Text in a dark section, with an <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>inline link<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-primary-emphasis&quot;</span>&gt;</span>Primary emphasis text is Bold Gold here.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-primary&quot;</span>&gt;</span>Button<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
 <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 </code></pre></div>
+<p><code>.bg-secondary</code> and <code>.bg-dark</code> also give white text, but they don't change link colors. Use <code>data-bs-theme=&quot;dark&quot;</code> when the section contains links or components.</p>
+<p>v1's <code>.bg-inverse</code> and <code>.text-inverse</code> are retired. Use <code>data-bs-theme=&quot;dark&quot;</code>, <code>.bg-secondary</code>, or <code>.text-bg-dark</code>.</p>
 <div class="afd-callout afd-callout-info"><h4 id="dealing-with-specificity" tabindex="-1">Dealing with specificity <a class="header-anchor" href="#dealing-with-specificity"><span class="fa fa-link" aria-label="Anchor"></span></a></h4>
-<p>Sometimes contextual classes cannot be applied due to the specificity of another selector. In some cases, a sufficient workaround is to wrap your element's content in a <code>&lt;div&gt;</code> with the class.</p>
+<p>Sometimes a color class can't override another selector. Wrapping the content in a <code>&lt;div&gt;</code> with the class is often enough.</p>
 </div>
 <div class="afd-callout afd-callout-warning"><h4 id="conveying-meaning-to-assistive-technologies" tabindex="-1">Conveying meaning to assistive technologies <a class="header-anchor" href="#conveying-meaning-to-assistive-technologies"><span class="fa fa-link" aria-label="Anchor"></span></a></h4>
-<p>Using color to add meaning only provides a visual indication, which will not be conveyed to users of assistive technologies – such as screen readers. Ensure that information denoted by the color is either obvious from the content itself (e.g. the visible text), or is included through alternative means, such as additional text hidden with the <code>.sr-only</code> class.</p>
+<p>Using color to add meaning only provides a visual indication, which will not be conveyed to users of assistive technologies, such as screen readers. Ensure that information denoted by the color is either obvious from the content itself (e.g. the visible text), or is included through alternative means, such as additional text hidden with the <code>.visually-hidden</code> class.</p>
 </div>
+<p>Use emphasis colors on light backgrounds, keep Bold Gold text for dark ones, and use <code>data-bs-theme=&quot;dark&quot;</code> for dark sections. See <a href="/Athena-Framework/components/buttons">buttons</a> and <a href="/Athena-Framework/utilities/link-utilities">link utilities</a> for how those components apply the same palette.</p>
 
       </div>
     </div>
@@ -1194,35 +1246,35 @@
 </main>
 
 
-    <footer class="py-5 mt-5 bg-inverse">
+    <footer class="py-5 mt-5 bg-secondary" data-bs-theme="dark">
       <div class="container">
         <div class="row d-flex justify-content-lg-between">
           <div class="col-lg-7 col-xl-8">
             <strong class="h6 heading-underline mb-4">Athena Framework</strong>
             <ul class="nav flex-column align-items-start mb-5">
               <li class="nav-item">
-                <a class="nav-link bg-inverse-link" href="https://github.com/UCF/" target="_blank">
-                  <span class="fa fa-github-alt fa-fw mr-2 text-primary" aria-hidden="true"></span>UCF GitHub
+                <a class="nav-link" href="https://github.com/UCF/" target="_blank">
+                  <span class="fa fa-github-alt fa-fw me-2 text-primary" aria-hidden="true"></span>UCF GitHub
                 </a>
               </li>
               <li class="nav-item">
-                <a class="nav-link bg-inverse-link" href="https://teams.microsoft.com/l/channel/19%3a5eb5b17431324e00a04df904aca60eb9%40thread.skype/Athena%2520Framework?groupId=186c959e-ff92-42fe-85ad-e6a90f911fdd&tenantId=bb932f15-ef38-42ba-91fc-f3c59d5dd1f1" target="_blank">
-                  <span class="fa fa-users fa-fw mr-2 text-primary" aria-hidden="true"></span>Athena Framework Teams Channel
+                <a class="nav-link" href="https://teams.microsoft.com/l/channel/19%3a5eb5b17431324e00a04df904aca60eb9%40thread.skype/Athena%2520Framework?groupId=186c959e-ff92-42fe-85ad-e6a90f911fdd&tenantId=bb932f15-ef38-42ba-91fc-f3c59d5dd1f1" target="_blank">
+                  <span class="fa fa-users fa-fw me-2 text-primary" aria-hidden="true"></span>Athena Framework Teams Channel
                 </a>
               </li>
             </ul>
             <p>
-              Current version: <strong>v1.3.2</strong>.
+              Current version: <strong>v2.0.0-alpha.1</strong>.
             </p>
             <p class="mb-0">
-              Code licensed <a class="bg-inverse-link" href="https://github.com/UCF/Athena-Framework/blob/master/LICENSE">MIT</a>, docs <a class="bg-inverse-link" href="https://github.com/UCF/Athena-Framework/blob/master/docs/LICENSE">CC BY 3.0</a>.
+              Code licensed <a href="https://github.com/UCF/Athena-Framework/blob/master/LICENSE">MIT</a>, docs <a href="https://github.com/UCF/Athena-Framework/blob/master/docs/LICENSE">CC BY 3.0</a>.
             </p>
           </div>
           <div class="col-lg-5 col-xl-4 mt-5 mt-lg-0">
-            <div class="card card-outline-inverse card-github">
-  <div class="card-block">
+            <div class="card card-outline-i-primary card-github">
+  <div class="card-body">
     <h2 class="card-title h4">Want to contribute?</h2>
-    <p class="card-text">If you're interested in contributing to the Athena Framework, please read our <a class="bg-inverse-link" href="https://github.com/UCF/Athena-Framework/blob/master/CONTRIBUTING.md">contributing guidelines</a>, then submit a new issue or pull request.</p>
+    <p class="card-text">If you're interested in contributing to the Athena Framework, please read our <a href="https://github.com/UCF/Athena-Framework/blob/master/CONTRIBUTING.md">contributing guidelines</a>, then submit a new issue or pull request.</p>
     <a href="https://github.com/UCF/Athena-Framework" class="btn btn-primary btn-sm" target="_blank">GitHub Page</a>
   </div>
 </div>
@@ -1232,16 +1284,14 @@
       </div>
     </footer>
 
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js" integrity="sha384-vtXRMe3mGCbOeY7l30aIg8H9p3GdeSe4IFlP6G8JMa7o7lXvnz3GFKzPxzJdPfGK" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tether/1.4.7/js/tether.min.js" integrity="sha384-CPFFlrdhp9pDDCqRqdTKNZ5oAHsnfnvHGt0CsRIeL5Gc7V/OkP1Y4w8zTxlV3mat" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/corejs-typeahead/1.2.1/typeahead.bundle.min.js" integrity="sha256-VCsWOz+0GuHdS/sIICtQNTFJdbaDI80rxvoB7BXabrU=" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.1/highlight.min.js" integrity="sha256-eOgo0OtLL4cdq7RdwRUiGKLX9XsIJ7nGhWEKbohmVAQ=" crossorigin="anonymous"></script>
 
     <script>
       var SEARCH_INDEX_URL = '/Athena-Framework/search-index.json';
       var SEARCH_DATA_URL = '/Athena-Framework/search-data.json';
     </script>
-    <script src="/Athena-Framework/static/js/docs.min.js?v=1.3.2"></script>
+    <script src="/Athena-Framework/static/js/framework.min.js?v=2.0.0-alpha.1"></script>
+    <script src="/Athena-Framework/static/js/docs.min.js?v=2.0.0-alpha.1"></script>
 
   </body>
 </html>

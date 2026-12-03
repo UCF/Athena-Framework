@@ -1,21 +1,10 @@
-    <script type="text/javascript" id="ucfhb-script" src="https://universityheader.ucf.edu/bar/js/university-header.js?use-1200-breakpoint=1"></script>
-    {{ site.jquery_script }}
-    {{ site.tether_script }}
     <script src="{% if page.url != '/' %}../{% endif %}../dist/js/framework.min.js"></script>
-
-    {% if config.cloud_typography_key and config.cloud_typography_key.size > 1 %}
-    <script>
-      $('#js-webfont-toggle').on('change', function() {
-        var $toggle = $(this),
-            $stylesheet = $('#js-webfont-link'),
-            href = $toggle.prop('checked') ? $stylesheet.attr('data-href-premium') : $stylesheet.attr('data-href-fallback');
-
-        $stylesheet.attr('href', href);
-      });
-
-      $('[data-toggle="popover"]').popover();
-      $('[data-toggle="tooltip"]').tooltip();
-    </script>
+    {% if page.url == '/v1-compat/' %}
+    <script src="../../dist/js/framework-v1-compat.min.js"></script>
     {% endif %}
+    <script>
+      document.querySelectorAll('[data-bs-toggle="popover"], [data-toggle="popover"]').forEach(function (el) { new bootstrap.Popover(el); });
+      document.querySelectorAll('[data-bs-toggle="tooltip"], [data-toggle="tooltip"]').forEach(function (el) { new bootstrap.Tooltip(el); });
+    </script>
   </body>
 </html>

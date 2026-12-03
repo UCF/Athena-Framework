@@ -1,24 +1,20 @@
 /* eslint no-sync: "off", no-console: "off" */
 
 const exec         = require('child_process').exec;
+const esbuild      = require('esbuild');
 const fs           = require('fs');
 const gulp         = require('gulp');
 const autoprefixer = require('gulp-autoprefixer');
-const babel        = require('gulp-babel');
 const cleanCSS     = require('gulp-clean-css');
 const eslint       = require('gulp-eslint-new');
 const isFixed      = require('gulp-eslint-if-fixed');
 const header       = require('gulp-header');
 const gulpif       = require('gulp-if');
-const include      = require('gulp-include');
 const rename       = require('gulp-rename');
 const replace      = require('gulp-replace');
 const sass         = require('gulp-sass')(require('sass'));
-const sassLint     = require('gulp-sass-lint');
-const uglify       = require('gulp-uglify');
 const lunr         = require('lunr');
 const merge        = require('merge');
-const path         = require('path');
 
 
 let config = {
@@ -58,11 +54,11 @@ let config = {
   },
   sync: false,
   syncOptions: {},
-  examplesCSSKey: '',
   examplesBaseURL: '/examples',
   docSync: false,
   docSyncOptions: {},
-  docBaseURL: '/docs-local'
+  docBaseURL: '/docs-local',
+  docNoIndex: false
 };
 
 if (fs.existsSync('./gulp-config.json')) {
@@ -76,12 +72,21 @@ if (fs.existsSync('./gulp-config.json')) {
 //
 
 // Base scss linting function
-// NOTE: see global linter rules and excluded files in .sass-lint.yml
-function lintSCSS(src) {
-  return gulp.src(src)
-    .pipe(sassLint())
-    .pipe(sassLint.format())
-    .pipe(sassLint.failOnError());
+// NOTE: see global linter rules and excluded files in .stylelintrc.json
+async function lintSCSS(src) {
+  const stylelint = (await import('stylelint')).default;
+  const result = await stylelint.lint({
+    files: src,
+    formatter: 'string'
+  });
+
+  if (result.report) {
+    console.log(result.report);
+  }
+
+  if (result.errored) {
+    throw new Error('Stylelint found errors in SCSS files.');
+  }
 }
 
 // Compile scss files
@@ -91,9 +96,17 @@ function buildCSS(src, filename, dest, applyHeader) {
 
   return gulp.src(src)
     .pipe(sass({
-      includePaths: [config.src.scssPath, config.packagesPath]
+      loadPaths: [config.src.scssPath, config.packagesPath],
+      // Bootstrap 5.3 still uses `@import` and Sass's global functions, so
+      // Athena must too until Bootstrap 6 (Athena v3). Silence only these
+      // known deprecations; any other warning still prints.
+      quietDeps: true,
+      silenceDeprecations: ['import', 'global-builtin', 'color-functions', 'if-function']
     })
-      .on('error', sass.logError))
+      .on('error', function (error) {
+        sass.logError.call(this, error);
+        process.exitCode = 1;
+      }))
     .pipe(cleanCSS())
     .pipe(autoprefixer({
       // Supported browsers added in package.json ("browserslist")
@@ -122,39 +135,6 @@ function lintJS(src, dest) {
     }))
     .pipe(eslint.format())
     .pipe(isFixed(dest));
-}
-
-// Concat and uglify js files through babel
-function buildJS(src, filename, dest, applyHeader, forceIncludePaths) {
-  dest = dest || config.dist.jsPath;
-  applyHeader = applyHeader || false;
-  forceIncludePaths = forceIncludePaths || false;
-
-  return gulp.src(src)
-    .pipe(gulpif(
-      forceIncludePaths,
-      include({
-        includePaths: [
-          path.dirname(src),
-          __dirname,
-          config.packagesPath
-        ]
-      }),
-      include()
-    ))
-    .on('error', console.log) // eslint-disable-line no-console
-    .pipe(babel())
-    .pipe(uglify({
-      output: {
-        // try to preserve non-standard headers (e.g. from objectFitPolyfill)
-        comments: /^(!|---)/
-      }
-    }))
-    .pipe(gulpif(applyHeader, header(config.prj.header, {
-      config: config
-    })))
-    .pipe(rename(filename))
-    .pipe(gulp.dest(dest));
 }
 
 // Generates a search index for the documentation.
@@ -217,36 +197,11 @@ function getAthenaHeader() {
 // Installation of components/dependencies
 //
 
-// Web font processing
-gulp.task('move-components-font-sans-serif', () => {
-  return gulp.src([
-    `${config.src.fontPath}/ucf-sans-serif-alt/*`,
-    `!${config.src.fontPath}/ucf-sans-serif-alt/generator_config.txt`
-  ])
-    .pipe(gulp.dest(`${config.dist.fontPath}/ucf-sans-serif-alt`));
+// Web font processing: copy brand font files (and their licenses) to dist
+gulp.task('move-components-fonts', () => {
+  return gulp.src(`${config.src.fontPath}/**/*`, { encoding: false })
+    .pipe(gulp.dest(config.dist.fontPath));
 });
-
-gulp.task('move-components-font-condensed', () => {
-  return gulp.src([
-    `${config.src.fontPath}/ucf-condensed-alt/*`,
-    `!${config.src.fontPath}/ucf-condensed-alt/generator_config.txt`
-  ])
-    .pipe(gulp.dest(`${config.dist.fontPath}/ucf-condensed-alt`));
-});
-
-gulp.task('move-components-font-slab-serif', () => {
-  return gulp.src([
-    `${config.src.fontPath}/tulia/*`,
-    `!${config.src.fontPath}/tulia/generator_config.txt`
-  ])
-    .pipe(gulp.dest(`${config.dist.fontPath}/tulia`));
-});
-
-gulp.task('move-components-fonts', gulp.parallel(
-  'move-components-font-sans-serif',
-  'move-components-font-condensed',
-  'move-components-font-slab-serif'
-));
 
 // Run all component-related tasks
 gulp.task('components', gulp.parallel('move-components-fonts'));
@@ -258,7 +213,10 @@ gulp.task('components', gulp.parallel('move-components-fonts'));
 
 // Lint scss files. Do not perform linting on vendor scss files.
 gulp.task('scss-lint', () => {
-  return lintSCSS(`${config.src.scssPath}/**/*.scss`);
+  return lintSCSS([
+    `${config.src.scssPath}/**/*.scss`,
+    `!${config.src.scssPath}/bootstrap/**/*.scss`
+  ]);
 });
 
 // Compile framework scss files
@@ -266,8 +224,13 @@ gulp.task('scss-build', () => {
   return buildCSS(`${config.src.scssPath}/framework.scss`, 'framework.min.css', config.dist.cssPath, true);
 });
 
+// Compile the opt-in v1 compatibility stylesheet
+gulp.task('scss-build-compat', () => {
+  return buildCSS(`${config.src.scssPath}/framework-v1-compat.scss`, 'framework-v1-compat.min.css', config.dist.cssPath, true);
+});
+
 // All css-related tasks
-gulp.task('css', gulp.series('scss-lint', 'scss-build'));
+gulp.task('css', gulp.series('scss-lint', gulp.parallel('scss-build', 'scss-build-compat')));
 
 
 //
@@ -277,16 +240,51 @@ gulp.task('css', gulp.series('scss-lint', 'scss-build'));
 // Run eslint on js files in src.jsPath. Do not perform linting
 // on vendor js files. See .eslintignore for globally ignored files.
 gulp.task('es-lint', () => {
-  return lintJS(`${config.src.jsPath}/*.js`, config.src.jsPath);
+  return lintJS(`${config.src.jsPath}/**/*.js`, config.src.jsPath);
 });
 
-// Concat and uglify framework js files through babel
+// Bundle framework js with esbuild. Bootstrap's plugins and Athena's modules
+// are ES modules; the output is a single minified IIFE that exposes them on
+// `window.bootstrap`.
 gulp.task('js-build', () => {
-  return buildJS(`${config.src.jsPath}/framework.js`, 'framework.min.js', config.dist.jsPath, true, true);
+  const banner = config.prj.header
+    .replace('<%= config.pkg.version %>', config.pkg.version)
+    .replace('<%= config.pkg.homepage %>', config.pkg.homepage)
+    .replace('<%= config.prj.yearRange %>', config.prj.yearRange)
+    .replace('<%= config.pkg.author.name %>', config.pkg.author.name)
+    .replace('<%= config.pkg.license %>', config.pkg.license);
+
+  return esbuild.build({
+    entryPoints: [`${config.src.jsPath}/framework.js`],
+    outfile: `${config.dist.jsPath}/framework.min.js`,
+    bundle: true,
+    format: 'iife',
+    globalName: 'bootstrap',
+    minify: true,
+    sourcemap: false,
+    legalComments: 'inline',
+    // ES2019 is the lowest syntax level Bootstrap 5's source can be lowered
+    // to; it covers the browsers in package.json's browserslist.
+    target: 'es2019',
+    banner: { js: banner.trim() }
+  });
+});
+
+// Bundle the opt-in v1 compatibility shim
+gulp.task('js-build-compat', () => {
+  return esbuild.build({
+    entryPoints: [`${config.src.jsPath}/framework-v1-compat.js`],
+    outfile: `${config.dist.jsPath}/framework-v1-compat.min.js`,
+    bundle: true,
+    format: 'iife',
+    minify: true,
+    legalComments: 'inline',
+    target: 'es2019'
+  });
 });
 
 // All js-related tasks
-gulp.task('js', gulp.series('es-lint', 'js-build'));
+gulp.task('js', gulp.series('es-lint', gulp.parallel('js-build', 'js-build-compat')));
 
 
 //
@@ -304,7 +302,7 @@ gulp.task('docs-config', () => {
 
 // Web font processing
 gulp.task('docs-move-components-athena-fonts', () => {
-  return gulp.src(`${config.dist.fontPath}/**/*`)
+  return gulp.src(`${config.dist.fontPath}/**/*`, { encoding: false })
     .pipe(gulp.dest(config.docs.dist.fontPath));
 });
 
@@ -316,10 +314,24 @@ gulp.task('docs-scss', () => {
   return buildCSS(`${config.docs.src.scssPath}/docs.scss`, 'docs.min.css', config.docs.dist.cssPath, true);
 });
 
-// Concat and uglify js files through babel
-gulp.task('docs-js', () => {
-  return buildJS(`${config.docs.src.jsPath}/docs.js`, 'docs.min.js', config.docs.dist.jsPath, false, true);
-});
+// Bundle docs js with esbuild, and copy the framework bundle alongside it
+gulp.task('docs-js', gulp.parallel(
+  () => {
+    return esbuild.build({
+      entryPoints: [`${config.docs.src.jsPath}/docs.js`],
+      outfile: `${config.docs.dist.jsPath}/docs.min.js`,
+      bundle: true,
+      format: 'iife',
+      minify: true,
+      legalComments: 'inline',
+      target: 'es2019'
+    });
+  },
+  () => {
+    return gulp.src(`${config.dist.jsPath}/*.js`)
+      .pipe(gulp.dest(config.docs.dist.jsPath));
+  }
+));
 
 // Default task for docs.  Runs all preliminary docs-related tasks that do not
 // actually build the docs.
@@ -386,7 +398,11 @@ gulp.task('gh-pages-build', gulp.series(
     exec(
       'ELEVENTY_ENV=production npx @11ty/eleventy',
       {
-        cwd: `${__dirname}/_docs`
+        cwd: `${__dirname}/_docs`,
+        env: {
+          ...process.env,
+          DOCS_NOINDEX: config.docNoIndex ? 'true' : ''
+        }
       },
       (error, stdout, stderr) => {
         console.log(stdout);
@@ -410,18 +426,6 @@ gulp.task('gh-pages', gulp.series('gh-pages-build', 'gh-pages-index'));
 // Local examples build
 //
 
-// Generates a custom local config file for the example files.
-gulp.task('examples-config', (done) => {
-  const localConfig = [
-    '{',
-    `"cloud_typography_key": "${config.examplesCSSKey}"`,
-    '}'
-  ].join('\n');
-
-  fs.writeFileSync(`${config.examplesPath}/_data/config.json`, localConfig);
-  done();
-});
-
 // Generates a new local build of example files.
 gulp.task('examples-build', (done) => {
   exec(
@@ -437,7 +441,7 @@ gulp.task('examples-build', (done) => {
 });
 
 // All examples-related tasks.
-gulp.task('examples', gulp.series('examples-config', 'examples-build'));
+gulp.task('examples', gulp.series('examples-build'));
 
 
 //

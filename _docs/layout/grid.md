@@ -1,11 +1,13 @@
 ---
 layout: docs
 title: Grid system
-description: Use our powerful mobile-first flexbox grid to build layouts of all shapes and sizes thanks to a twelve column system, five default responsive tiers, Sass variables and mixins, and dozens of predefined classes.
+description: Use Athena's mobile-first flexbox grid to build layouts of all shapes and sizes with a twelve column system, five responsive tiers, gutter utilities, Sass variables and mixins, and dozens of predefined classes.
 tags: layout
 ---
 
-Athena includes a powerful mobile-first flexbox grid system for building layouts of all shapes and sizes. It's based on a 12 column layout and has multiple tiers, one for each [media query range]({{ '/layout/overview' | url }}#responsive-breakpoints). You can use it with Sass mixins or our predefined classes.
+Athena's grid is Bootstrap 5's mobile-first flexbox grid. It's based on a 12 column layout and has five tiers, one for each [responsive breakpoint]({{ '/layout/overview' | url }}#responsive-breakpoints). You can use it with predefined classes or with Sass mixins.
+
+Athena differs from Bootstrap 5 in two ways: there is no `xxl` tier, and the default gutter is 30px instead of 1.5rem.
 
 
 ## Contents
@@ -15,7 +17,7 @@ Athena includes a powerful mobile-first flexbox grid system for building layouts
 
 ## How it works
 
-Athena's grid system uses a series of containers, rows, and columns to layout and align content. It's built with flexbox and is fully responsive. Below is an example and an in-depth look at how the grid comes together.
+The grid uses a series of containers, rows, and columns to lay out and align content. Below is an example, followed by a breakdown of how it comes together.
 
 <div class="afd-example afd-example-row">
 <div class="container">
@@ -33,64 +35,49 @@ Athena's grid system uses a series of containers, rows, and columns to layout an
 </div>
 </div>
 
-The above example creates three equal-width columns on small, medium, large, and extra large devices using our predefined grid classes. Those columns are centered in the page with the parent `.container`.
+The example creates three equal-width columns on small, medium, large, and extra large viewports. The columns are centered on the page by the parent `.container`.
 
-Breaking it down, here's how it works:
-
-- Containers provide a means to center your site's contents. Use `.container` for fixed width or `.container-fluid` for full width.
-- Rows are horizontal groups of columns that ensure your columns are lined up properly. We use the negative margin method on `.row` to ensure all your content is aligned properly down the left side.
-- Content should be placed within columns, and only columns may be immediate children of rows.
-- Thanks to flexbox, grid columns without a set width will automatically layout with equal widths. For example, four instances of `.col-sm` will each automatically be 25% wide for small breakpoints.
-- Column classes indicate the number of columns you'd like to use out of the possible 12 per row. So, if you want three equal-width columns, you can use `.col-sm-4`.
-- Column `width`s are set in percentages, so they're always fluid and sized relative to their parent element.
-- Columns have horizontal `padding` to create the gutters between individual columns, however, you can remove the `margin` from rows and `padding` from columns with `.no-gutters` on the `.row`.
-- There are five grid tiers, one for each [responsive breakpoint]({{ '/layout/overview' | url }}#responsive-breakpoints): all breakpoints (extra small), small, medium, large, and extra large.
-- Grid tiers are based on minimum widths, meaning they apply to that one tier and all those above it (e.g., `.col-sm-4` applies to small, medium, large, and extra large devices).
-- You can use predefined grid classes or Sass mixins for more semantic markup.
-
-Be aware of the limitations and [bugs around flexbox](https://github.com/philipwalton/flexbugs), like the [inability to use some HTML elements as flex containers](https://github.com/philipwalton/flexbugs#9-some-html-elements-cant-be-flex-containers).
-
-Sounds good? Great, let's move on to seeing all that in an example.
+- **Containers center and pad your content.** Use `.container` for a responsive fixed width, `.container-fluid` for full width, or `.container-{breakpoint}` for full width until a breakpoint. See [containers]({{ '/layout/overview' | url }}#containers).
+- **Rows wrap columns.** Each column has horizontal `padding` (the gutter), and rows use negative margins to line the content of the first and last columns up with the container edge. Gutter width is controlled by the `--bs-gutter-x` and `--bs-gutter-y` custom properties on the row.
+- **Columns are the only immediate children of rows.** Place content inside columns.
+- **Columns without a set width share the row equally.** Four `.col-sm` columns are each 25% wide from the small breakpoint up.
+- **Numbered column classes span part of the 12 columns.** Three equal columns are `.col-sm-4` each. Column widths are percentages, so they stay fluid relative to their parent.
+- **Gutters are adjustable.** Use the [gutter utilities](#gutters) (`.g-*`, `.gx-*`, `.gy-*`) on a row, or `.g-0` to remove gutters.
+- **Tiers are min-width based.** `.col-sm-4` applies at small and every tier above it.
 
 
 ## Grid options
 
-While Athena uses `em`s or `rem`s for defining most sizes, `px`s are used for grid breakpoints and container widths. This is because the viewport width is in pixels and does not change with the [font size](https://drafts.csswg.org/mediaqueries-3/#units).
+Grid breakpoints and container widths are set in pixels, because the viewport width is in pixels and doesn't change with the font size.
 
-See how aspects of the Athena grid system work across multiple devices with a handy table.
-
-<table class="table table-bordered table-striped table-responsive">
+<div class="table-responsive">
+<table class="table table-bordered table-striped">
   <thead>
     <tr>
       <th></th>
-      <th class="text-center">
+      <th class="text-center" scope="col">
         Extra small<br>
         <small>&lt;576px</small>
       </th>
-      <th class="text-center">
+      <th class="text-center" scope="col">
         Small<br>
         <small>&ge;576px</small>
       </th>
-      <th class="text-center">
+      <th class="text-center" scope="col">
         Medium<br>
         <small>&ge;768px</small>
       </th>
-      <th class="text-center">
+      <th class="text-center" scope="col">
         Large<br>
         <small>&ge;992px</small>
       </th>
-      <th class="text-center">
+      <th class="text-center" scope="col">
         Extra large<br>
         <small>&ge;1200px</small>
       </th>
     </tr>
   </thead>
   <tbody>
-    <tr>
-      <th class="text-nowrap" scope="row">Grid behavior</th>
-      <td>Horizontal at all times</td>
-      <td colspan="4">Collapsed to start, horizontal above breakpoints</td>
-    </tr>
     <tr>
       <th class="text-nowrap" scope="row">Max container width</th>
       <td>None (auto)</td>
@@ -116,11 +103,11 @@ See how aspects of the Athena grid system work across multiple devices with a ha
       <td colspan="5">30px (15px on each side of a column)</td>
     </tr>
     <tr>
-      <th class="text-nowrap" scope="row">Nestable</th>
+      <th class="text-nowrap" scope="row">Custom gutters</th>
       <td colspan="5">Yes</td>
     </tr>
     <tr>
-      <th class="text-nowrap" scope="row">Offsets</th>
+      <th class="text-nowrap" scope="row">Nestable</th>
       <td colspan="5">Yes</td>
     </tr>
     <tr>
@@ -129,18 +116,19 @@ See how aspects of the Athena grid system work across multiple devices with a ha
     </tr>
   </tbody>
 </table>
+</div>
 
 
 ## Auto-layout columns
 
-Utilize breakpoint-specific column classes for easy column sizing without an explicit numbered class like `.col-sm-6`.
+Use breakpoint-specific column classes for column sizing without an explicit numbered class like `.col-sm-6`.
 
 ### Equal-width
 
-For example, here are two grid layouts that apply to every device and viewport, from `xs` to `xl`. Add any number of unit-less classes for each breakpoint you need and every column will be the same width.
+These two grid layouts apply to every viewport, from `xs` to `xl`. Add any number of unit-less classes for each breakpoint you need and every column will be the same width.
 
 <div class="afd-example-row">
-{% example html %}
+{% example %}
 <div class="container">
   <div class="row">
     <div class="col">
@@ -165,30 +153,12 @@ For example, here are two grid layouts that apply to every device and viewport, 
 {% endexample %}
 </div>
 
-Equal-width columns can be broken into multiple lines, but there is a [flexbox bug in Safari < 10.1](https://github.com/philipwalton/flexbugs#11-min-and-max-size-declarations-are-ignored-when-wrapping-flex-items) that prevents this from working without an explicit `flex-basis` or `border`. Our example works thanks to the `border` being set; you can do the same with `.col { border: 1px solid transparent; }`. Alternatively, you can set the flex-basis to the width of the column (e.g., `.col { flex: 1 0 50%; }`).
-
-Both these fixes have been documented in a [reduced test case outside Bootstrap](https://output.jsbin.com/micohor).
-
-<div class="afd-example-row">
-{% example html %}
-<div class="container">
-  <div class="row">
-    <div class="col">Column</div>
-    <div class="col">Column</div>
-    <div class="w-100"></div>
-    <div class="col">Column</div>
-    <div class="col">Column</div>
-  </div>
-</div>
-{% endexample %}
-</div>
-
 ### Setting one column width
 
-Auto-layout for flexbox grid columns also means you can set the width of one column and have the sibling columns automatically resize around it. You may use predefined grid classes (as shown below), grid mixins, or inline widths. Note that the other columns will resize no matter the width of the center column.
+Set the width of one column and the sibling columns resize around it. You can use predefined grid classes (as shown below), grid mixins, or inline widths.
 
 <div class="afd-example-row">
-{% example html %}
+{% example %}
 <div class="container">
   <div class="row">
     <div class="col">
@@ -218,10 +188,10 @@ Auto-layout for flexbox grid columns also means you can set the width of one col
 
 ### Variable width content
 
-Use `col-{breakpoint}-auto` classes to size columns based on the natural width of their content. `col-{breakpoint}-auto` columns will never exceed the width of their parent container.
+Use `.col-{breakpoint}-auto` classes to size columns based on the natural width of their content.
 
 <div class="afd-example-row">
-{% example html %}
+{% example %}
 <div class="container">
   <div class="row justify-content-md-center">
     <div class="col col-lg-2">
@@ -229,17 +199,6 @@ Use `col-{breakpoint}-auto` classes to size columns based on the natural width o
     </div>
     <div class="col-md-auto">
       Variable width content
-    </div>
-    <div class="col col-lg-2">
-      3 of 3
-    </div>
-  </div>
-  <div class="row justify-content-md-center">
-    <div class="col col-lg-2">
-      1 of 3
-    </div>
-    <div class="col-md-auto">
-      Variable width content Variable width content Variable width content Variable width content Variable width content Variable width content Variable width content Variable width content Variable width content Variable width content Variable width content Variable width content
     </div>
     <div class="col col-lg-2">
       3 of 3
@@ -260,18 +219,20 @@ Use `col-{breakpoint}-auto` classes to size columns based on the natural width o
 {% endexample %}
 </div>
 
-### Equal-width multi-row
+### Equal-width multi-line
 
-Create equal-width columns that span multiple rows by inserting a `.w-100` where you want the columns to break to a new line. Make the breaks responsive by mixing the `.w-100` with some [responsive display utilities]({{ '/utilities/display-property' | url }}).
+Create equal-width columns that span multiple lines by inserting a `.w-100` where you want the columns to break to a new line. Make the breaks responsive by mixing `.w-100` with [display utilities]({{ '/utilities/display-property' | url }}).
 
 <div class="afd-example-row">
-{% example html %}
-<div class="row">
-  <div class="col">col</div>
-  <div class="col">col</div>
-  <div class="w-100"></div>
-  <div class="col">col</div>
-  <div class="col">col</div>
+{% example %}
+<div class="container">
+  <div class="row">
+    <div class="col">col</div>
+    <div class="col">col</div>
+    <div class="w-100"></div>
+    <div class="col">col</div>
+    <div class="col">col</div>
+  </div>
 </div>
 {% endexample %}
 </div>
@@ -279,68 +240,173 @@ Create equal-width columns that span multiple rows by inserting a `.w-100` where
 
 ## Responsive classes
 
-Athena's grid includes five tiers of predefined classes for building complex responsive layouts. Customize the size of your columns on extra small, small, medium, large, or extra large devices however you see fit.
+The grid has five tiers of predefined classes: extra small, small, medium, large, and extra large.
 
 ### All breakpoints
 
-For grids that are the same from the smallest of devices to the largest, use the `.col` and `.col-*` classes. Specify a numbered class when you need a particularly sized column; otherwise, feel free to stick to `.col`.
+For grids that are the same on every viewport, use the `.col` and `.col-*` classes. Use a numbered class when you need a particular width; otherwise use `.col`.
 
 <div class="afd-example-row">
-{% example html %}
-<div class="row">
-  <div class="col">col</div>
-  <div class="col">col</div>
-  <div class="col">col</div>
-  <div class="col">col</div>
-</div>
-<div class="row">
-  <div class="col-8">col-8</div>
-  <div class="col-4">col-4</div>
+{% example %}
+<div class="container">
+  <div class="row">
+    <div class="col">col</div>
+    <div class="col">col</div>
+    <div class="col">col</div>
+    <div class="col">col</div>
+  </div>
+  <div class="row">
+    <div class="col-8">col-8</div>
+    <div class="col-4">col-4</div>
+  </div>
 </div>
 {% endexample %}
 </div>
 
 ### Stacked to horizontal
 
-Using a single set of `.col-sm-*` classes, you can create a basic grid system that starts out stacked on extra small devices before becoming horizontal at the small breakpoint (sm).
+A single set of `.col-sm-*` classes creates a grid that starts stacked on extra small viewports and becomes horizontal at the small breakpoint.
 
 <div class="afd-example-row">
-{% example html %}
-<div class="row">
-  <div class="col-sm-8">col-sm-8</div>
-  <div class="col-sm-4">col-sm-4</div>
-</div>
-<div class="row">
-  <div class="col-sm">col-sm</div>
-  <div class="col-sm">col-sm</div>
-  <div class="col-sm">col-sm</div>
+{% example %}
+<div class="container">
+  <div class="row">
+    <div class="col-sm-8">col-sm-8</div>
+    <div class="col-sm-4">col-sm-4</div>
+  </div>
+  <div class="row">
+    <div class="col-sm">col-sm</div>
+    <div class="col-sm">col-sm</div>
+    <div class="col-sm">col-sm</div>
+  </div>
 </div>
 {% endexample %}
 </div>
 
 ### Mix and match
 
-Don't want your columns to simply stack in some grid tiers? Use a combination of different classes for each tier as needed. See the example below for a better idea of how it all works.
+Combine classes for different tiers as needed.
 
 <div class="afd-example-row">
-{% example html %}
-<!-- Stack the columns on mobile by making one full-width and the other half-width -->
-<div class="row">
-  <div class="col-12 col-md-8">.col-12 .col-md-8</div>
-  <div class="col-6 col-md-4">.col-6 .col-md-4</div>
+{% example %}
+<div class="container">
+  <!-- Stack the columns on mobile by making one full-width and the other half-width -->
+  <div class="row">
+    <div class="col-12 col-md-8">.col-12 .col-md-8</div>
+    <div class="col-6 col-md-4">.col-6 .col-md-4</div>
+  </div>
+
+  <!-- Columns start at 50% wide on mobile and bump up to 33.3% wide on desktop -->
+  <div class="row">
+    <div class="col-6 col-md-4">.col-6 .col-md-4</div>
+    <div class="col-6 col-md-4">.col-6 .col-md-4</div>
+    <div class="col-6 col-md-4">.col-6 .col-md-4</div>
+  </div>
+
+  <!-- Columns are always 50% wide, on mobile and desktop -->
+  <div class="row">
+    <div class="col-6">.col-6</div>
+    <div class="col-6">.col-6</div>
+  </div>
+</div>
+{% endexample %}
 </div>
 
-<!-- Columns start at 50% wide on mobile and bump up to 33.3% wide on desktop -->
-<div class="row">
-  <div class="col-6 col-md-4">.col-6 .col-md-4</div>
-  <div class="col-6 col-md-4">.col-6 .col-md-4</div>
-  <div class="col-6 col-md-4">.col-6 .col-md-4</div>
+### Row columns
+
+Use the responsive `.row-cols-*` classes on a row to set how many columns appear per line, without adding classes to each column. Use `.row-cols-auto` to give each column its natural width. This is the v2 replacement for v1's card decks and card columns.
+
+<div class="afd-example-row">
+{% example %}
+<div class="container">
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4">
+    <div class="col">Column</div>
+    <div class="col">Column</div>
+    <div class="col">Column</div>
+    <div class="col">Column</div>
+  </div>
+</div>
+{% endexample %}
 </div>
 
-<!-- Columns are always 50% wide, on mobile and desktop -->
-<div class="row">
-  <div class="col-6">.col-6</div>
-  <div class="col-6">.col-6</div>
+You can still set a width on an individual column; it overrides the row setting.
+
+<div class="afd-example-row">
+{% example %}
+<div class="container">
+  <div class="row row-cols-4">
+    <div class="col">Column</div>
+    <div class="col">Column</div>
+    <div class="col-6">Column</div>
+    <div class="col">Column</div>
+  </div>
+</div>
+{% endexample %}
+</div>
+
+
+## Gutters
+
+Gutters are the padding between columns. Athena's default gutter is 30px: 15px on each side of a column. Change gutters with responsive classes on the `.row`. The values follow the [spacing scale]({{ '/utilities/spacing' | url }}): `0` through `5`.
+
+| Class | Effect |
+| --- | --- |
+| `.gx-*` | Horizontal gutter width |
+| `.gy-*` | Vertical gutter between wrapped rows of columns |
+| `.g-*` | Both horizontal and vertical gutters |
+| `.g-0` | Removes gutters (replaces v1's `.no-gutters`) |
+
+All of these have responsive variants, such as `.g-md-0` or `.gx-lg-5`.
+
+### Horizontal gutters
+
+Gutters are column padding, so a background on the column itself hides them. The examples below put the background on an inner element instead. Wide horizontal gutters can overflow the viewport on small screens; wrap the row in a `.container` or add `.overflow-hidden` to the parent.
+
+{% example %}
+<div class="container overflow-hidden">
+  <div class="row gx-5">
+    <div class="col">
+      <div class="p-3 border bg-light">Custom column padding</div>
+    </div>
+    <div class="col">
+      <div class="p-3 border bg-light">Custom column padding</div>
+    </div>
+  </div>
+</div>
+{% endexample %}
+
+### Vertical gutters
+
+`.gy-*` adds space between columns that wrap onto new lines.
+
+{% example %}
+<div class="container overflow-hidden">
+  <div class="row gy-4">
+    <div class="col-6">
+      <div class="p-3 border bg-light">Custom column padding</div>
+    </div>
+    <div class="col-6">
+      <div class="p-3 border bg-light">Custom column padding</div>
+    </div>
+    <div class="col-6">
+      <div class="p-3 border bg-light">Custom column padding</div>
+    </div>
+    <div class="col-6">
+      <div class="p-3 border bg-light">Custom column padding</div>
+    </div>
+  </div>
+</div>
+{% endexample %}
+
+### No gutters
+
+`.g-0` removes the negative margins from the row and the horizontal padding from its immediate child columns. For edge-to-edge layouts, drop the `.container` or use `.container-fluid` as well.
+
+<div class="afd-example-row">
+{% example %}
+<div class="row g-0">
+  <div class="col-sm-6 col-md-8">.col-sm-6 .col-md-8</div>
+  <div class="col-6 col-md-4">.col-6 .col-md-4</div>
 </div>
 {% endexample %}
 </div>
@@ -348,12 +414,12 @@ Don't want your columns to simply stack in some grid tiers? Use a combination of
 
 ## Alignment
 
-Use flexbox alignment utilities to vertically and horizontally align columns.
+Use [flexbox utilities]({{ '/utilities/flexbox' | url }}) to align columns vertically and horizontally.
 
 ### Vertical alignment
 
 <div class="afd-example-row afd-example-row-flex-cols">
-{% example html %}
+{% example %}
 <div class="container">
   <div class="row align-items-start">
     <div class="col">
@@ -393,7 +459,7 @@ Use flexbox alignment utilities to vertically and horizontally align columns.
 </div>
 
 <div class="afd-example-row afd-example-row-flex-cols">
-{% example html %}
+{% example %}
 <div class="container">
   <div class="row">
     <div class="col align-self-start">
@@ -413,7 +479,7 @@ Use flexbox alignment utilities to vertically and horizontally align columns.
 ### Horizontal alignment
 
 <div class="afd-example-row">
-{% example html %}
+{% example %}
 <div class="container">
   <div class="row justify-content-start">
     <div class="col-4">
@@ -455,86 +521,70 @@ Use flexbox alignment utilities to vertically and horizontally align columns.
       One of two columns
     </div>
   </div>
-</div>
-{% endexample %}
-</div>
-
-### No gutters
-
-The gutters between columns in our predefined grid classes can be removed with `.no-gutters`. This removes the negative `margin`s from `.row` and the horizontal `padding` from all immediate children columns.
-
-Here's the source code for creating these styles. Note that column overrides are scoped to only the first children columns and are targeted via [attribute selector](https://developer.mozilla.org/en-US/docs/Web/CSS/Attribute_selectors). While this generates a more specific selector, column padding can still be further customized with [spacing utilities]({{ '/utilities/spacing' | url }}).
-
-{% highlight 'scss' %}
-.no-gutters {
-  margin-right: 0;
-  margin-left: 0;
-
-  > .col,
-  > [class*="col-"] {
-    padding-right: 0;
-    padding-left: 0;
-  }
-}
-{% endhighlight %}
-
-In practice, here's how it looks. Note you can continue to use this with all other predefined grid classes (including column widths, responsive tiers, reorders, and more).
-
-<div class="afd-example-row">
-{% example html %}
-<div class="row no-gutters">
-  <div class="col-12 col-sm-6 col-md-8">.col-12 .col-sm-6 .col-md-8</div>
-  <div class="col-6 col-md-4">.col-6 .col-md-4</div>
+  <div class="row justify-content-evenly">
+    <div class="col-4">
+      One of two columns
+    </div>
+    <div class="col-4">
+      One of two columns
+    </div>
+  </div>
 </div>
 {% endexample %}
 </div>
 
 ### Column wrapping
 
-If more than 12 columns are placed within a single row, each group of extra columns will, as one unit, wrap onto a new line.
+If more than 12 columns are placed within a single row, each group of extra columns wraps onto a new line as one unit.
 
 <div class="afd-example-row">
-{% example html %}
-<div class="row">
-  <div class="col-9">.col-9</div>
-  <div class="col-4">.col-4<br>Since 9 + 4 = 13 &gt; 12, this 4-column-wide div gets wrapped onto a new line as one contiguous unit.</div>
-  <div class="col-6">.col-6<br>Subsequent columns continue along the new line.</div>
+{% example %}
+<div class="container">
+  <div class="row">
+    <div class="col-9">.col-9</div>
+    <div class="col-4">.col-4<br>Since 9 + 4 = 13 &gt; 12, this 4-column-wide div gets wrapped onto a new line as one contiguous unit.</div>
+    <div class="col-6">.col-6<br>Subsequent columns continue along the new line.</div>
+  </div>
 </div>
 {% endexample %}
 </div>
 
 ### Column breaks
 
-Breaking columns to a new line in flexbox requires a small hack: add an element with `width: 100%` wherever you want to wrap your columns to a new line. Normally this is accomplished with multiple `.row`s, but not every implementation method can account for this.
+To break columns to a new line without a new `.row`, add an element with `.w-100` where you want the break.
 
 <div class="afd-example-row">
-{% example html %}
-<div class="row">
-  <div class="col-6 col-sm-3">.col-6 .col-sm-3</div>
-  <div class="col-6 col-sm-3">.col-6 .col-sm-3</div>
+{% example %}
+<div class="container">
+  <div class="row">
+    <div class="col-6 col-sm-3">.col-6 .col-sm-3</div>
+    <div class="col-6 col-sm-3">.col-6 .col-sm-3</div>
 
-  <!-- Force next columns to break to new line -->
-  <div class="w-100"></div>
+    <!-- Force next columns to break to new line -->
+    <div class="w-100"></div>
 
-  <div class="col-6 col-sm-3">.col-6 .col-sm-3</div>
-  <div class="col-6 col-sm-3">.col-6 .col-sm-3</div>
+    <div class="col-6 col-sm-3">.col-6 .col-sm-3</div>
+    <div class="col-6 col-sm-3">.col-6 .col-sm-3</div>
+  </div>
 </div>
 {% endexample %}
 </div>
 
-You may also apply this break at specific breakpoints with our [responsive display utilities]({{ '/utilities/display-property' | url }}).
+Apply the break at specific breakpoints with [display utilities]({{ '/utilities/display-property' | url }}).
 
 <div class="afd-example-row">
-{% example html %}
-<div class="row">
-  <div class="col-6 col-sm-4">.col-6 .col-sm-4</div>
-  <div class="col-6 col-sm-4">.col-6 .col-sm-4</div>
+{% example %}
+<div class="container">
+  <div class="row">
+    <div class="col-6 col-sm-4">.col-6 .col-sm-4</div>
+    <div class="col-6 col-sm-4">.col-6 .col-sm-4</div>
 
-  <!-- Force next columns to break to new line at md breakpoint and up -->
-  <div class="w-100 d-none d-md-block"></div>
+    <!-- Force next columns to break to new line at md breakpoint and up -->
+    <div class="w-100 d-none d-md-block"></div>
 
-  <div class="col-6 col-sm-4">.col-6 .col-sm-4</div>
-  <div class="col-6 col-sm-4">.col-6 .col-sm-4</div>
+    <div class="col-6 col-sm-4">.col-6 .col-sm-4</div>
+    <div class="col-6 col-sm-4">.col-6 .col-sm-4</div>
+  </div>
 </div>
 {% endexample %}
 </div>
@@ -542,22 +592,42 @@ You may also apply this break at specific breakpoints with our [responsive displ
 
 ## Reordering
 
-### Flex order
+v1's `.push-*` and `.pull-*` classes are gone. Use the order and offset classes below instead.
 
-Use flexbox utilities for controlling the **visual order** of your content.
+### Order classes
+
+Use `.order-*` to control the **visual order** of columns. The classes are responsive and run from `.order-0` through `.order-5`, plus `.order-first` and `.order-last`. Visual order doesn't change the reading or tab order for keyboard and screen reader users, so keep the source order meaningful.
 
 <div class="afd-example-row">
-{% example html %}
+{% example %}
 <div class="container">
   <div class="row">
-    <div class="col flex-unordered">
-      First, but unordered
+    <div class="col">
+      First in DOM, no order applied
     </div>
-    <div class="col flex-last">
-      Second, but last
+    <div class="col order-5">
+      Second in DOM, with a larger order
     </div>
-    <div class="col flex-first">
-      Third, but first
+    <div class="col order-1">
+      Third in DOM, with an order of 1
+    </div>
+  </div>
+</div>
+{% endexample %}
+</div>
+
+<div class="afd-example-row">
+{% example %}
+<div class="container">
+  <div class="row">
+    <div class="col order-last">
+      First in DOM, ordered last
+    </div>
+    <div class="col">
+      Second in DOM, unordered
+    </div>
+    <div class="col order-first">
+      Third in DOM, ordered first
     </div>
   </div>
 </div>
@@ -566,49 +636,58 @@ Use flexbox utilities for controlling the **visual order** of your content.
 
 ### Offsetting columns
 
-Move columns to the right using `.offset-md-*` classes. These classes increase the left margin of a column by `*` columns. For example, `.offset-md-4` moves `.col-md-4` over four columns.
+Move columns to the right with responsive `.offset-*` classes. These increase the left margin of a column by `*` columns. For example, `.offset-md-4` moves `.col-md-4` over four columns.
 
 <div class="afd-example-row">
-{% example html %}
-<div class="row">
-  <div class="col-md-4">.col-md-4</div>
-  <div class="col-md-4 offset-md-4">.col-md-4 .offset-md-4</div>
-</div>
-<div class="row">
-  <div class="col-md-3 offset-md-3">.col-md-3 .offset-md-3</div>
-  <div class="col-md-3 offset-md-3">.col-md-3 .offset-md-3</div>
-</div>
-<div class="row">
-  <div class="col-md-6 offset-md-3">.col-md-6 .offset-md-3</div>
+{% example %}
+<div class="container">
+  <div class="row">
+    <div class="col-md-4">.col-md-4</div>
+    <div class="col-md-4 offset-md-4">.col-md-4 .offset-md-4</div>
+  </div>
+  <div class="row">
+    <div class="col-md-3 offset-md-3">.col-md-3 .offset-md-3</div>
+    <div class="col-md-3 offset-md-3">.col-md-3 .offset-md-3</div>
+  </div>
+  <div class="row">
+    <div class="col-md-6 offset-md-3">.col-md-6 .offset-md-3</div>
+  </div>
 </div>
 {% endexample %}
 </div>
 
-### Push and pull
-
-Easily change the order of our built-in grid columns with `.push-md-*` and `.pull-md-*` modifier classes.
+Reset an offset at a larger breakpoint with `.offset-{breakpoint}-0`.
 
 <div class="afd-example-row">
-{% example html %}
-<div class="row">
-  <div class="col-md-9 push-md-3">.col-md-9 .push-md-3</div>
-  <div class="col-md-3 pull-md-9">.col-md-3 .pull-md-9</div>
+{% example %}
+<div class="container">
+  <div class="row">
+    <div class="col-sm-5 col-md-6">.col-sm-5 .col-md-6</div>
+    <div class="col-sm-5 offset-sm-2 col-md-6 offset-md-0">.col-sm-5 .offset-sm-2 .col-md-6 .offset-md-0</div>
+  </div>
+  <div class="row">
+    <div class="col-sm-6 col-md-5 col-lg-6">.col-sm-6 .col-md-5 .col-lg-6</div>
+    <div class="col-sm-6 col-md-5 offset-md-2 col-lg-6 offset-lg-0">.col-sm-6 .col-md-5 .offset-md-2 .col-lg-6 .offset-lg-0</div>
+  </div>
 </div>
 {% endexample %}
 </div>
 
-In addition to column clearing at responsive breakpoints, you may need to reset offsets, pushes, or pulls:
+### Margin utilities
+
+Flex columns can also be pushed apart with margin utilities such as `.ms-auto` and `.me-auto`.
 
 <div class="afd-example-row">
-{% example html %}
-<div class="row">
-  <div class="col-sm-5 col-md-6">.col-sm-5 .col-md-6</div>
-  <div class="col-sm-5 offset-sm-2 col-md-6 offset-md-0">.col-sm-5 .offset-sm-2 .col-md-6 .offset-md-0</div>
-</div>
-
-<div class="row">
-  <div class="col-sm-6 col-md-5 col-lg-6">.col.col-sm-6.col-md-5.col-lg-6</div>
-  <div class="col-sm-6 col-md-5 offset-md-2 col-lg-6 offset-lg-0">.col-sm-6 .col-md-5 .offset-md-2 .col-lg-6 .offset-lg-0</div>
+{% example %}
+<div class="container">
+  <div class="row">
+    <div class="col-md-4">.col-md-4</div>
+    <div class="col-md-4 ms-auto">.col-md-4 .ms-auto</div>
+  </div>
+  <div class="row">
+    <div class="col-auto me-auto">.col-auto .me-auto</div>
+    <div class="col-auto">.col-auto</div>
+  </div>
 </div>
 {% endexample %}
 </div>
@@ -616,19 +695,21 @@ In addition to column clearing at responsive breakpoints, you may need to reset 
 
 ## Nesting
 
-To nest your content with the default grid, add a new `.row` and set of `.col-sm-*` columns within an existing `.col-sm-*` column. Nested rows should include a set of columns that add up to 12 or fewer (it is not required that you use all 12 available columns).
+To nest content, add a new `.row` and set of columns inside an existing column. Nested rows should include columns that add up to 12 or fewer.
 
 <div class="afd-example-row">
-{% example html %}
-<div class="row">
-  <div class="col-sm-9">
-    Level 1: .col-sm-9
-    <div class="row">
-      <div class="col-8 col-sm-6">
-        Level 2: .col-8 .col-sm-6
-      </div>
-      <div class="col-4 col-sm-6">
-        Level 2: .col-4 .col-sm-6
+{% example %}
+<div class="container">
+  <div class="row">
+    <div class="col-sm-9">
+      Level 1: .col-sm-9
+      <div class="row">
+        <div class="col-8 col-sm-6">
+          Level 2: .col-8 .col-sm-6
+        </div>
+        <div class="col-4 col-sm-6">
+          Level 2: .col-4 .col-sm-6
+        </div>
       </div>
     </div>
   </div>
@@ -637,36 +718,23 @@ To nest your content with the default grid, add a new `.row` and set of `.col-sm
 </div>
 
 
-## Sass mixins
+## Sass
 
-When using Athena's source Sass files, you have the option of using Sass variables and mixins to create custom, semantic, and responsive page layouts. Our predefined grid classes use these same variables and mixins to provide a whole suite of ready-to-use classes for fast responsive layouts.
+When you compile Athena's Sass source, you can use its variables and mixins to build semantic layouts. The predefined grid classes are generated from the same variables and mixins.
 
 ### Variables
 
-Variables and maps determine the number of columns, the gutter width, and the media query point at which to begin floating columns. We use these to generate the predefined grid classes documented above, as well as for the custom mixins listed below.
+These are Athena's values. They override Bootstrap's defaults, which add an `xxl` tier and use a 1.5rem gutter.
 
 {% highlight 'scss' %}
 $grid-columns:      12;
-$grid-gutter-width-base: 30px;
-
-$grid-gutter-widths: (
-  xs: $grid-gutter-width-base, // 30px
-  sm: $grid-gutter-width-base, // 30px
-  md: $grid-gutter-width-base, // 30px
-  lg: $grid-gutter-width-base, // 30px
-  xl: $grid-gutter-width-base  // 30px
-)
+$grid-gutter-width: 30px;
 
 $grid-breakpoints: (
-  // Extra small screen / phone
   xs: 0,
-  // Small screen / phone
   sm: 576px,
-  // Medium screen / tablet
   md: 768px,
-  // Large screen / desktop
   lg: 992px,
-  // Extra large screen / wide desktop
   xl: 1200px
 );
 
@@ -680,30 +748,28 @@ $container-max-widths: (
 
 ### Mixins
 
-Mixins are used in conjunction with the grid variables to generate semantic CSS for individual grid columns.
-
 {% highlight 'scss' %}
 // Creates a wrapper for a series of columns
-@include make-row($gutters: $grid-gutter-widths);
+@include make-row();
 
 // Make the element grid-ready (applying everything but the width)
-@include make-col-ready($gutters: $grid-gutter-widths);
+@include make-col-ready();
+
+// Set a column width, optionally out of a custom number of columns
 @include make-col($size, $columns: $grid-columns);
 
-// Get fancy by offsetting, or changing the sort order
+// Offset with margins
 @include make-col-offset($size, $columns: $grid-columns);
-@include make-col-push($size, $columns: $grid-columns);
-@include make-col-pull($size, $columns: $grid-columns);
 {% endhighlight %}
 
 ### Example usage
 
-You can modify the variables to your own custom values, or just use the mixins with their default values. Here's an example of using the default settings to create a two-column layout with a gap between.
+This creates a two-column layout with a gutter between the columns.
 
 {% highlight 'scss' %}
 .example-container {
-  width: 800px;
   @include make-container();
+  width: 800px;
 }
 
 .example-row {
@@ -733,44 +799,12 @@ You can modify the variables to your own custom values, or just use the mixins w
 }
 {% endhighlight %}
 
+### Customizing the grid
 
-## Customizing the grid
+Change `$grid-columns`, `$grid-gutter-width`, `$grid-breakpoints`, or `$container-max-widths` before importing Athena's source, then recompile. Doing so generates a new set of column, offset, order, gutter, and responsive utility classes.
 
-Using our built-in grid Sass variables and maps, it's possible to completely customize the predefined grid classes. Change the number of tiers, the media query dimensions, and the container widths—then recompile.
+{% callout 'warning' %}
+#### Keep Athena's breakpoints on UCF sites
 
-### Columns and gutters
-
-The number of grid columns and their horizontal padding (aka, gutters) can be modified via Sass variables. `$grid-columns` is used to generate the widths (in percent) of each individual column while `$grid-gutter-widths` allows breakpoint-specific widths that are divided evenly across `padding-left` and `padding-right` for the column gutters.
-
-{% highlight 'scss' %}
-$grid-columns:               12 !default;
-$grid-gutter-width-base:     30px !default;
-$grid-gutter-widths: (
-  xs: $grid-gutter-width-base,
-  sm: $grid-gutter-width-base,
-  md: $grid-gutter-width-base,
-  lg: $grid-gutter-width-base,
-  xl: $grid-gutter-width-base
-) !default;
-{% endhighlight %}
-
-### Grid tiers
-
-Moving beyond the columns themselves, you may also customize the number of grid tiers. If you wanted just four grid tiers, you'd update the `$grid-breakpoints` and `$container-max-widths` to something like this:
-
-{% highlight 'scss' %}
-$grid-breakpoints: (
-  xs: 0,
-  sm: 480px,
-  md: 768px,
-  lg: 1024px
-);
-
-$container-max-widths: (
-  sm: 420px,
-  md: 720px,
-  lg: 960px
-);
-{% endhighlight %}
-
-When making any changes to the Sass variables or maps, you'll need to save your changes and recompile. Doing so will output a brand new set of predefined grid classes for column widths, offsets, pushes, and pulls. Responsive visibility utilities will also be updated to use the custom breakpoints.
+We left out Bootstrap's `xxl` tier on purpose. Adding it widens `.container` to 1320px at 1400px and up, which changes the layout of every UCF site built on Athena.
+{% endcallout %}

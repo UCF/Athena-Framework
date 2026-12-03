@@ -4,17 +4,17 @@ title: Navbar | fixed-bottom
 permalink: /navbar-fixed-bottom/
 ---
 
-<nav class="navbar fixed-bottom navbar-toggleable-md navbar-light bg-primary">
+<nav class="navbar fixed-bottom navbar-expand-lg bg-primary">
   <div class="container">
     <a class="navbar-brand" href="#">Navbar</a>
-    <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarColor02" aria-controls="navbarColor02" aria-expanded="false" aria-label="Toggle navigation">
+    <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbarColor02" aria-controls="navbarColor02" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
 
     <div class="collapse navbar-collapse" id="navbarColor02">
-      <ul class="navbar-nav mr-auto">
+      <ul class="navbar-nav me-auto">
         <li class="nav-item active">
-          <a class="nav-link" href="#">Home <span class="sr-only">(current)</span></a>
+          <a class="nav-link" href="#">Home <span class="visually-hidden">(current)</span></a>
         </li>
         <li class="nav-item">
           <a class="nav-link" href="#">Features</a>
@@ -23,7 +23,7 @@ permalink: /navbar-fixed-bottom/
           <a class="nav-link" href="#">Pricing</a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="http://example.com" id="navbarDropdownMenuLink3" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-link dropdown-toggle" href="http://example.com" id="navbarDropdownMenuLink3" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             Dropdown link
           </a>
           <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink3">
@@ -42,12 +42,10 @@ permalink: /navbar-fixed-bottom/
           </div>
         </li>
       </ul>
-      <form class="form-inline">
+      <form class="d-flex flex-wrap align-items-center gap-2">
         <div class="input-group">
           <input type="text" class="form-control" placeholder="Product name">
-          <span class="input-group-btn">
-            <button class="btn btn-secondary" type="button">Search</button>
-          </span>
+          <button class="btn btn-secondary" type="button">Search</button>
         </div>
       </form>
     </div>

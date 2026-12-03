@@ -5,7 +5,7 @@ description: Toggle the visibility of content across your project with a few cla
 tags: components
 ---
 
-The Athena collapse component allows you to toggle content on your pages with a few classes thanks to some helpful JavaScript.
+The collapse component toggles the visibility of content on your pages with a few classes and Athena's JavaScript.
 
 
 ## Contents
@@ -13,204 +13,169 @@ The Athena collapse component allows you to toggle content on your pages with a 
 {:toc}
 
 
-## Example
+## How it works
 
-Click the buttons below to show and hide another element via class changes:
+The collapse plugin shows and hides content with a few classes:
 
 - `.collapse` hides content
 - `.collapsing` is applied during transitions
 - `.collapse.show` shows content
 
-You can use a link with the `href` attribute, or a button with the `data-target` attribute. In both cases, the `data-toggle="collapse"` is required.
+Collapsing an element animates its `height` from its current value to `0`. Because of how CSS handles animations, you cannot use `padding` on a `.collapse` element. Use the class as an independent wrapping element instead. The animation is turned off for users who have reduced motion enabled.
 
-{% example html %}
-<p>
-  <a class="btn btn-primary" data-toggle="collapse" href="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
+
+## Example
+
+Click the buttons below to show and hide another element.
+
+You can use a link with the `href` attribute, or a button with the `data-bs-target` attribute. In both cases, `data-bs-toggle="collapse"` is required.
+
+{% example %}
+<p class="d-flex gap-1">
+  <a class="btn btn-primary" data-bs-toggle="collapse" href="#collapseExample" role="button" aria-expanded="false" aria-controls="collapseExample">
     Link with href
   </a>
-  <button class="btn btn-primary" type="button" data-toggle="collapse" data-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
-    Button with data-target
+  <button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
+    Button with data-bs-target
   </button>
 </p>
 <div class="collapse" id="collapseExample">
-  <div class="card card-block">
-    Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred nesciunt sapiente ea proident.
+  <div class="card card-body">
+    Some placeholder content for the collapse component. This panel is hidden by default but revealed when the user activates the relevant trigger.
   </div>
 </div>
 {% endexample %}
 
 
-## Accordion example
+## Horizontal
 
-Using the [card]({{ '/components/card' | url }}) component, you can extend the default collapse behavior to create an accordion.
+Add `.collapse-horizontal` to the collapsible element to animate its `width` instead of its `height`. Set a `width` on the immediate child element.
 
-{% example html %}
-<div id="accordion" role="tablist">
-  <div class="card">
-    <div class="card-header" role="tab" id="headingOne">
-      <h5 class="mb-0">
-        <a data-toggle="collapse" href="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-          Collapsible Group Item #1
-        </a>
-      </h5>
+{% example %}
+<p>
+  <button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseWidthExample" aria-expanded="false" aria-controls="collapseWidthExample">
+    Toggle width collapse
+  </button>
+</p>
+<div style="min-height: 120px;">
+  <div class="collapse collapse-horizontal" id="collapseWidthExample">
+    <div class="card card-body" style="width: 300px;">
+      This is some placeholder content for a horizontal collapse. It's hidden by default and shown when triggered.
     </div>
-    <div id="collapseOne" class="collapse show" role="tabpanel" aria-labelledby="headingOne" data-parent="#accordion">
-      <div class="card-block">
-        Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3 wolf moon officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod. Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla assumenda shoreditch et. Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred nesciunt sapiente ea proident. Ad vegan excepteur butcher vice lomo. Leggings occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt you probably haven't heard of them accusamus labore sustainable VHS.
+  </div>
+</div>
+{% endexample %}
+
+
+## Multiple toggles and targets
+
+A `<button>` or `<a>` can show and hide multiple elements by referencing them with a selector in its `data-bs-target` or `href` attribute. Multiple toggles can also show and hide the same element.
+
+{% example %}
+<p class="d-flex gap-1">
+  <a class="btn btn-primary" data-bs-toggle="collapse" href="#multiCollapseExample1" role="button" aria-expanded="false" aria-controls="multiCollapseExample1">Toggle first element</a>
+  <button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#multiCollapseExample2" aria-expanded="false" aria-controls="multiCollapseExample2">Toggle second element</button>
+  <button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target=".multi-collapse" aria-expanded="false" aria-controls="multiCollapseExample1 multiCollapseExample2">Toggle both elements</button>
+</p>
+<div class="row">
+  <div class="col">
+    <div class="collapse multi-collapse" id="multiCollapseExample1">
+      <div class="card card-body">
+        Some placeholder content for the first collapse component of this multi-collapse example.
       </div>
     </div>
   </div>
-  <div class="card">
-    <div class="card-header" role="tab" id="headingTwo">
-      <h5 class="mb-0">
-        <a class="collapsed" data-toggle="collapse" href="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
-          Collapsible Group Item #2
-        </a>
-      </h5>
-    </div>
-    <div id="collapseTwo" class="collapse" role="tabpanel" aria-labelledby="headingTwo" data-parent="#accordion">
-      <div class="card-block">
-        Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3 wolf moon officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod. Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla assumenda shoreditch et. Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred nesciunt sapiente ea proident. Ad vegan excepteur butcher vice lomo. Leggings occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt you probably haven't heard of them accusamus labore sustainable VHS.
-      </div>
-    </div>
-  </div>
-  <div class="card">
-    <div class="card-header" role="tab" id="headingThree">
-      <h5 class="mb-0">
-        <a class="collapsed" data-toggle="collapse" href="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
-          Collapsible Group Item #3
-        </a>
-      </h5>
-    </div>
-    <div id="collapseThree" class="collapse" role="tabpanel" aria-labelledby="headingThree" data-parent="#accordion">
-      <div class="card-block">
-        Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3 wolf moon officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod. Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla assumenda shoreditch et. Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred nesciunt sapiente ea proident. Ad vegan excepteur butcher vice lomo. Leggings occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt you probably haven't heard of them accusamus labore sustainable VHS.
+  <div class="col">
+    <div class="collapse multi-collapse" id="multiCollapseExample2">
+      <div class="card card-body">
+        Some placeholder content for the second collapse component of this multi-collapse example.
       </div>
     </div>
   </div>
 </div>
 {% endexample %}
+
+
+## Accordion
+
+To build an accordion, use the [accordion component]({{ '/components/accordion' | url }}), which is built on collapse. In v1 we built accordions out of cards; that pattern is no longer needed.
 
 
 ## Accessibility
 
-Be sure to add `aria-expanded` to the control element. This attribute explicitly conveys the current state of the collapsible element tied to the control to screen readers and similar assistive technologies. If the collapsible element is closed by default, the attribute on the control element should have a value of `aria-expanded="false"`. If you've set the collapsible element to be open by default using the `show` class, set `aria-expanded="true"` on the control instead. The plugin will automatically toggle this attribute on the control based on whether or not the collapsible element has been opened or closed (via JavaScript, or because the user triggered another control element also tied to the same collapsbile element).
+Add `aria-expanded` to the control element. This attribute conveys the current state of the collapsible element to screen readers and similar assistive technologies. If the collapsible element is closed by default, use `aria-expanded="false"`. If you've set it to be open by default with the `show` class, use `aria-expanded="true"` instead. The plugin toggles this attribute on the control automatically when the collapsible element opens or closes, whether through JavaScript or because the user triggered another control tied to the same element. If the control is not a `<button>`, add `role="button"` to it.
 
-Additionally, if your control element is targeting a single collapsible element – i.e. the `data-target` attribute is pointing to an `id` selector – you may add an additional `aria-controls` attribute to the control element, containing the `id` of the collapsible element. Modern screen readers and similar assistive technologies make use of this attribute to provide users with additional shortcuts to navigate directly to the collapsible element itself.
+If your control targets a single collapsible element (its `data-bs-target` points to an `id` selector), add `aria-controls` with the `id` of the collapsible element. Modern screen readers use this attribute to give users a shortcut to the collapsible element itself.
 
-Note that Athena's current implementation does not cover the various keyboard interactions described in the [WAI-ARIA Authoring Practices 1.1 accordion pattern](https://www.w3.org/TR/wai-aria-practices-1.1/#accordion) - you will need to include these yourself with custom JavaScript.
+### Keyboard navigation
+
+Athena adds keyboard support that Bootstrap does not provide. For a group of collapse toggles whose targets share the same `data-bs-parent` (as in an accordion), and that sit inside that parent element:
+
+- **Up Arrow and Down Arrow** move focus to the previous or next toggle in the group.
+- **Home and End** move focus to the first or last toggle in the group.
+- **Space** activates link-based toggles (`<a>` elements). Buttons already respond to Space natively.
+
+This behavior is included in Athena's JavaScript and needs no setup.
 
 
 ## Usage
 
-The collapse plugin utilizes a few classes to handle the heavy lifting:
-
-- `.collapse` hides the content
-- `.collapse.show` shows the content
-- `.collapsing` is added when the transition starts, and removed when it finishes
-
-These classes can be found in `_transitions.scss`.
-
 ### Via data attributes
 
-Just add `data-toggle="collapse"` and a `data-target` to the element to automatically assign control of a collapsible element. The `data-target` attribute accepts a CSS selector to apply the collapse to. Be sure to add the class `collapse` to the collapsible element. If you'd like it to default open, add the additional class `show`.
+Add `data-bs-toggle="collapse"` and a `data-bs-target` to the element to automatically assign control of one or more collapsible elements. The `data-bs-target` attribute accepts a CSS selector. Add the class `collapse` to the collapsible element. If you'd like it to default open, add the class `show` too.
 
-To add accordion-like group management to a collapsible area, add the data attribute `data-parent="#selector"`. Refer to the demo to see this in action.
+To add accordion-like group management to a collapsible area, add `data-bs-parent="#selector"` to each collapsible element.
 
 ### Via JavaScript
 
 Enable manually with:
 
 {% highlight 'js' %}
-$('.collapse').collapse()
+const collapseElementList = document.querySelectorAll('.collapse');
+const collapseList = [...collapseElementList].map((el) => new bootstrap.Collapse(el));
 {% endhighlight %}
 
 ### Options
 
-Options can be passed via data attributes or JavaScript. For data attributes, append the option name to `data-`, as in `data-parent=""`.
+Options can be passed as data attributes or in JavaScript. For data attributes, append the option name to `data-bs-`, as in `data-bs-parent=""`.
 
-<table class="table table-bordered table-striped table-responsive">
-  <thead>
-    <tr>
-      <th style="width: 100px;">Name</th>
-      <th style="width: 50px;">Type</th>
-      <th style="width: 50px;">Default</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>parent</td>
-      <td>selector</td>
-      <td>false</td>
-      <td>If a selector is provided, then all collapsible elements under the specified parent will be closed when this collapsible item is shown (similar to traditional accordion behavior - this is dependent on the <code>card</code> class). The attribute has to be set on the target collapsible area.</td>
-    </tr>
-    <tr>
-      <td>toggle</td>
-      <td>boolean</td>
-      <td>true</td>
-      <td>Toggles the collapsible element on invocation</td>
-    </tr>
-  </tbody>
-</table>
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `parent` | selector, DOM element | `null` | If a parent is provided, all collapsible elements under that parent close when this one is shown, like a traditional accordion. Set this on the collapsible element, not the toggle. |
+| `toggle` | boolean | `true` | Toggles the collapsible element on invocation. |
 
 ### Methods
 
-#### `.collapse(options)`
-
-Activates your content as a collapsible element. Accepts an optional options `object`.
+Create a collapse instance with the constructor:
 
 {% highlight 'js' %}
-$('#myCollapsible').collapse({
+const bsCollapse = new bootstrap.Collapse('#myCollapse', {
   toggle: false
-})
+});
 {% endhighlight %}
 
-#### `.collapse('toggle')`
-
-Toggles a collapsible element to shown or hidden.
-
-#### `.collapse('show')`
-
-Shows a collapsible element.
-
-#### `.collapse('hide')`
-
-Hides a collapsible element.
+| Method | Description |
+| --- | --- |
+| `toggle()` | Toggles a collapsible element to shown or hidden. Returns to the caller before the element has actually been shown or hidden (before `shown.bs.collapse` or `hidden.bs.collapse` fires). |
+| `show()` | Shows a collapsible element. Returns before the element has actually been shown. |
+| `hide()` | Hides a collapsible element. Returns before the element has actually been hidden. |
+| `dispose()` | Destroys the collapse instance. |
+| `bootstrap.Collapse.getInstance(element)` | Returns the collapse instance associated with an element, or `null`. |
+| `bootstrap.Collapse.getOrCreateInstance(element, options)` | Returns the collapse instance associated with an element, or creates one. |
 
 ### Events
 
-Athena's collapse class exposes a few events for hooking into collapse functionality.
-
-<table class="table table-bordered table-striped table-responsive">
-  <thead>
-    <tr>
-      <th style="width: 150px;">Event Type</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>show.bs.collapse</td>
-      <td>This event fires immediately when the <code>show</code> instance method is called.</td>
-    </tr>
-    <tr>
-      <td>shown.bs.collapse</td>
-      <td>This event is fired when a collapse element has been made visible to the user (will wait for CSS transitions to complete).</td>
-    </tr>
-    <tr>
-      <td>hide.bs.collapse</td>
-      <td>This event is fired immediately when the <code>hide</code> method has been called.</td>
-    </tr>
-    <tr>
-      <td>hidden.bs.collapse</td>
-      <td>This event is fired when a collapse element has been hidden from the user (will wait for CSS transitions to complete).</td>
-    </tr>
-  </tbody>
-</table>
+| Event type | Description |
+| --- | --- |
+| `show.bs.collapse` | Fires immediately when the `show()` method is called. |
+| `shown.bs.collapse` | Fires when a collapse element has been made visible and CSS transitions have finished. |
+| `hide.bs.collapse` | Fires immediately when the `hide()` method has been called. |
+| `hidden.bs.collapse` | Fires when a collapse element has been hidden and CSS transitions have finished. |
 
 {% highlight 'js' %}
-$('#myCollapsible').on('hidden.bs.collapse', function () {
+const myCollapsible = document.getElementById('myCollapsible');
+
+myCollapsible.addEventListener('hidden.bs.collapse', () => {
   // do something…
-})
+});
 {% endhighlight %}

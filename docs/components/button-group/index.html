@@ -17,20 +17,20 @@
     
 
     <link href="/Athena-Framework/favicon.ico" rel="shortcut icon" type="image/x-icon">
-    <link rel="stylesheet" href="/Athena-Framework/static/css/docs.min.css?v=1.3.2">
+    <link rel="stylesheet" href="/Athena-Framework/static/css/docs.min.css?v=2.0.0-alpha.1">
     <link rel="canonical" href="https://ucf.github.io/Athena-Framework/components/button-group/">
   </head>
 
   <body class="docs">
-    <nav class="navbar navbar-toggleable-md navbar-inverse bg-inverse">
+    <nav class="navbar navbar-expand-lg bg-secondary" data-bs-theme="dark">
       <div class="container">
         <a class="navbar-brand" href="/Athena-Framework/">Athena Framework</a>
-        <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
+        <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-text">Menu</span>
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="main-nav">
-          <nav class="navbar-nav ml-auto mb-2 mb-lg-0">
+          <nav class="navbar-nav ms-auto mb-2 mb-lg-0">
             <a class="nav-link active" href="/Athena-Framework/getting-started/quick-start">
               Documentation
             </a>
@@ -41,22 +41,22 @@
               Migration
             </a>
           </nav>
-          <form class="afd-search form-inline ml-lg-4">
-            <label for="afd-search-input" class="sr-only">Search the Athena Framework documentation</label>
-            <input type="search" class="form-control form-control-search" id="afd-search-input" placeholder="Search..." autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-owns="afd-search-results">
-            <div class="dropdown-menu" id="afd-search-results"></div>
+          <form class="afd-search d-flex ms-lg-4" role="search">
+            <label for="afd-search-input" class="visually-hidden">Search the Athena Framework documentation</label>
+            <input type="search" class="form-control form-control-search" id="afd-search-input" placeholder="Search..." autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="afd-search-results" aria-expanded="false">
+            <div class="dropdown-menu" id="afd-search-results" role="listbox" aria-label="Search results"></div>
           </form>
         </div>
       </div>
     </nav>
 
 
-<header class="header bg-inverse">
+<header class="header" data-bs-theme="dark">
   <div class="container">
     <h1 class="display-4 heading-underline mb-4">Button group</h1>
     <div class="row">
       <div class="col-xl-10">
-        <span class="lead font-slab-serif">
+        <span class="lead">
           
             Group a series of buttons together on a single line with the button group, and super-power them with JavaScript.
           
@@ -67,17 +67,17 @@
 </header>
 
 <main>
-  <div class="navbar-light bg-primary hidden-md-up">
+  <div class="navbar bg-primary d-md-none">
     <div class="container d-flex flex-column align-items-end">
-      <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#afd-toc" aria-controls="afd-toc" aria-expanded="false" aria-label="Toggle documentation navigation">
-        <span class="navbar-toggler-text">Documentation<span class="sr-only"> Menu</span></span>
+      <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#afd-toc" aria-controls="afd-toc" aria-expanded="false" aria-label="Toggle documentation navigation">
+        <span class="navbar-toggler-text">Documentation<span class="visually-hidden"> Menu</span></span>
         <span class="navbar-toggler-icon"></span>
       </button>
     </div>
   </div>
   <article class="container">
     <div class="row">
-      <div class="col-md-4 push-md-8 pt-3 pt-md-5 pl-lg-5">
+      <div class="col-md-4 order-md-last pt-3 pt-md-5 ps-lg-5">
         <div id="afd-toc" class="collapse d-md-block mb-4">
   <nav class="afd-links">
     
@@ -90,14 +90,14 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link " href="#sidenav-getting-started" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-getting-started">
+            <a class="afd-toc-link " href="#sidenav-getting-started" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-getting-started">
                 Getting Started
-                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
             </a>
 
             
 
-            <div class="ml-4 collapse afd-sidenav " id="sidenav-getting-started">
+            <div class="ms-4 collapse afd-sidenav " id="sidenav-getting-started">
                 <ul class="nav d-flex flex-column">
                     
                         
@@ -193,14 +193,14 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link " href="#sidenav-layout" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-layout">
+            <a class="afd-toc-link " href="#sidenav-layout" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-layout">
                 Layout
-                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
             </a>
 
             
 
-            <div class="ml-4 collapse afd-sidenav " id="sidenav-layout">
+            <div class="ms-4 collapse afd-sidenav " id="sidenav-layout">
                 <ul class="nav d-flex flex-column">
                     
                         
@@ -263,14 +263,14 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link " href="#sidenav-content" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-content">
+            <a class="afd-toc-link " href="#sidenav-content" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-content">
                 Content
-                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
             </a>
 
             
 
-            <div class="ml-4 collapse afd-sidenav " id="sidenav-content">
+            <div class="ms-4 collapse afd-sidenav " id="sidenav-content">
                 <ul class="nav d-flex flex-column">
                     
                         
@@ -369,21 +369,32 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link active" href="#sidenav-components" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-components">
+            <a class="afd-toc-link active" href="#sidenav-components" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-components">
                 Components
-                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
             </a>
 
             
                 
             
 
-            <div class="ml-4 collapse afd-sidenav show" id="sidenav-components">
+            <div class="ms-4 collapse afd-sidenav show" id="sidenav-components">
                 <ul class="nav d-flex flex-column">
                     
                         
                     
 
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/components/accordion/">
+                                Accordion
+                            </a>
+                        </li>
                     
                         
                         
@@ -548,7 +559,18 @@
 
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/components/navs/">
-                                Navs
+                                Navs and tabs
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/components/offcanvas/">
+                                Offcanvas
                             </a>
                         </li>
                     
@@ -560,6 +582,17 @@
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/components/pagination/">
                                 Pagination
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/components/placeholders/">
+                                Placeholders
                             </a>
                         </li>
                     
@@ -602,6 +635,28 @@
                         
 
                         <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/components/spinners/">
+                                Spinners
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/components/toasts/">
+                                Toasts
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/components/tooltips/">
                                 Tooltips
                             </a>
@@ -619,14 +674,14 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link " href="#sidenav-utilities" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-utilities">
+            <a class="afd-toc-link " href="#sidenav-utilities" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-utilities">
                 Utilities
-                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
             </a>
 
             
 
-            <div class="ml-4 collapse afd-sidenav " id="sidenav-utilities">
+            <div class="ms-4 collapse afd-sidenav " id="sidenav-utilities">
                 <ul class="nav d-flex flex-column">
                     
                         
@@ -662,7 +717,7 @@
 
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/close-icon/">
-                                Close icon
+                                Close button
                             </a>
                         </li>
                     
@@ -685,17 +740,6 @@
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/display-property/">
                                 Display property
-                            </a>
-                        </li>
-                    
-                        
-                        
-
-                        
-
-                        <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/utilities/embeds/">
-                                Embeds
                             </a>
                         </li>
                     
@@ -749,6 +793,17 @@
                         
 
                         <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/utilities/link-utilities/">
+                                Link utilities
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/media-backgrounds/">
                                 Media Backgrounds
                             </a>
@@ -760,8 +815,19 @@
                         
 
                         <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/utilities/opacity/">
+                                Opacity
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/pointer-events/">
-                                Pointer Events
+                                Pointer events
                             </a>
                         </li>
                     
@@ -782,8 +848,8 @@
                         
 
                         <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/utilities/screenreaders/">
-                                Screenreaders
+                            <a class="nav-link " href="/Athena-Framework/utilities/embeds/">
+                                Ratios
                             </a>
                         </li>
                     
@@ -806,6 +872,17 @@
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/spacing/">
                                 Spacing
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/utilities/stacks/">
+                                Stacks
                             </a>
                         </li>
                     
@@ -864,6 +941,28 @@
                             </a>
                         </li>
                     
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/utilities/screenreaders/">
+                                Visually hidden content
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/utilities/z-index/">
+                                Z-index
+                            </a>
+                        </li>
+                    
                 </ul>
             </div>
         </div>
@@ -874,10 +973,10 @@
 </div>
 
       </div>
-      <div class="col-md-8 pull-md-4 pt-3 pt-md-5 afd-content">
-        <p>Group a series of buttons together on a single line with the button group. Add on optional JavaScript radio and checkbox style behavior with <a href="/Athena-Framework/components/buttons#button-plugin">Athena's included JavaScript for buttons</a>.</p>
+      <div class="col-md-8 pt-3 pt-md-5 afd-content">
+        <p>Group a series of buttons together on a single line with the button group. Combine them with <a href="/Athena-Framework/components/buttons#checkbox-and-radio-buttons">checkbox and radio toggle buttons</a> for grouped toggles.</p>
 <h2 id="contents" tabindex="-1">Contents <a class="header-anchor" href="#contents"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
-<nav class="table-of-contents"><ul><li><a href="#contents">Contents </a></li><li><a href="#basic-example">Basic example </a></li><li><a href="#button-toolbar">Button toolbar </a></li><li><a href="#sizing">Sizing </a></li><li><a href="#nesting">Nesting </a></li><li><a href="#vertical-variation">Vertical variation </a></li><li><a href="#tooltips-and-popovers">Tooltips and popovers </a></li></ul></nav><div class="afd-callout afd-callout-warning"><h2 id="ensure-correct-role-and-provide-a-label" tabindex="-1">Ensure correct <code>role</code> and provide a label <a class="header-anchor" href="#ensure-correct-role-and-provide-a-label"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<nav class="table-of-contents"><ul><li><a href="#contents">Contents </a></li><li><a href="#basic-example">Basic example </a></li><li><a href="#checkbox-and-radio-button-groups">Checkbox and radio button groups </a></li><li><a href="#button-toolbar">Button toolbar </a></li><li><a href="#sizing">Sizing </a></li><li><a href="#nesting">Nesting </a></li><li><a href="#vertical-variation">Vertical variation </a></li><li><a href="#tooltips-and-popovers">Tooltips and popovers </a></li></ul></nav><div class="afd-callout afd-callout-warning"><h2 id="ensure-correct-role-and-provide-a-label" tabindex="-1">Ensure correct <code>role</code> and provide a label <a class="header-anchor" href="#ensure-correct-role-and-provide-a-label"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
 <p>In order for assistive technologies (such as screen readers) to convey that a series of buttons is grouped, an appropriate <code>role</code> attribute needs to be provided. For button groups, this would be <code>role=&quot;group&quot;</code>, while toolbars should have a <code>role=&quot;toolbar&quot;</code>.</p>
 <p>In addition, groups and toolbars should be given an explicit label, as most assistive technologies will otherwise not announce them, despite the presence of the correct role attribute. In the examples provided here, we use <code>aria-label</code>, but alternatives such as <code>aria-labelledby</code> can also be used.</p>
 </div>
@@ -889,24 +988,61 @@
   <button type="button" class="btn btn-default">Middle</button>
   <button type="button" class="btn btn-default">Right</button>
 </div>
-</div><div class="highlight"><pre><code class="nohighlight">
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
 <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn-group&quot;</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;group&quot;</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;Basic example&quot;</span>&gt;</span>
   <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-default&quot;</span>&gt;</span>Left<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
   <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-default&quot;</span>&gt;</span>Middle<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
   <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-default&quot;</span>&gt;</span>Right<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
 <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 </code></pre></div>
+<p>Button groups work with any button style, including outline buttons.</p>
+<div class="afd-example">
+<div class="btn-group" role="group" aria-label="Outlined example">
+  <button type="button" class="btn btn-outline-secondary">Left</button>
+  <button type="button" class="btn btn-outline-secondary">Middle</button>
+  <button type="button" class="btn btn-outline-secondary">Right</button>
+</div>
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn-group&quot;</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;group&quot;</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;Outlined example&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-outline-secondary&quot;</span>&gt;</span>Left<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-outline-secondary&quot;</span>&gt;</span>Middle<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-outline-secondary&quot;</span>&gt;</span>Right<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+</code></pre></div>
+<h2 id="checkbox-and-radio-button-groups" tabindex="-1">Checkbox and radio button groups <a class="header-anchor" href="#checkbox-and-radio-button-groups"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<p>Combine button-like checkboxes and radios into a group. These use <code>.btn-check</code> on the input and need no JavaScript.</p>
+<div class="afd-example">
+<div class="btn-group" role="group" aria-label="Radio toggle button group">
+  <input type="radio" class="btn-check" name="btngroupradio" id="btngroupradio1" autocomplete="off" checked>
+  <label class="btn btn-outline-secondary" for="btngroupradio1">Radio 1</label>
+  <input type="radio" class="btn-check" name="btngroupradio" id="btngroupradio2" autocomplete="off">
+  <label class="btn btn-outline-secondary" for="btngroupradio2">Radio 2</label>
+  <input type="radio" class="btn-check" name="btngroupradio" id="btngroupradio3" autocomplete="off">
+  <label class="btn btn-outline-secondary" for="btngroupradio3">Radio 3</label>
+</div>
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn-group&quot;</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;group&quot;</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;Radio toggle button group&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;radio&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn-check&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;btngroupradio&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;btngroupradio1&quot;</span> <span class="hljs-attr">autocomplete</span>=<span class="hljs-string">&quot;off&quot;</span> <span class="hljs-attr">checked</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-outline-secondary&quot;</span> <span class="hljs-attr">for</span>=<span class="hljs-string">&quot;btngroupradio1&quot;</span>&gt;</span>Radio 1<span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+<span class="hljs-symbol"></span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;radio&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn-check&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;btngroupradio&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;btngroupradio2&quot;</span> <span class="hljs-attr">autocomplete</span>=<span class="hljs-string">&quot;off&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-outline-secondary&quot;</span> <span class="hljs-attr">for</span>=<span class="hljs-string">&quot;btngroupradio2&quot;</span>&gt;</span>Radio 2<span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+<span class="hljs-symbol"></span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;radio&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn-check&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;btngroupradio&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;btngroupradio3&quot;</span> <span class="hljs-attr">autocomplete</span>=<span class="hljs-string">&quot;off&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-outline-secondary&quot;</span> <span class="hljs-attr">for</span>=<span class="hljs-string">&quot;btngroupradio3&quot;</span>&gt;</span>Radio 3<span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+</code></pre></div>
 <h2 id="button-toolbar" tabindex="-1">Button toolbar <a class="header-anchor" href="#button-toolbar"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
 <p>Combine sets of button groups into button toolbars for more complex components. Use utility classes as needed to space out groups, buttons, and more.</p>
 <div class="afd-example">
 <div class="btn-toolbar" role="toolbar" aria-label="Toolbar with button groups">
-  <div class="btn-group mr-2" role="group" aria-label="First group">
+  <div class="btn-group me-2" role="group" aria-label="First group">
     <button type="button" class="btn btn-default">1</button>
     <button type="button" class="btn btn-default">2</button>
     <button type="button" class="btn btn-default">3</button>
     <button type="button" class="btn btn-default">4</button>
   </div>
-  <div class="btn-group mr-2" role="group" aria-label="Second group">
+  <div class="btn-group me-2" role="group" aria-label="Second group">
     <button type="button" class="btn btn-default">5</button>
     <button type="button" class="btn btn-default">6</button>
     <button type="button" class="btn btn-default">7</button>
@@ -915,15 +1051,15 @@
     <button type="button" class="btn btn-default">8</button>
   </div>
 </div>
-</div><div class="highlight"><pre><code class="nohighlight">
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
 <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn-toolbar&quot;</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;toolbar&quot;</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;Toolbar with button groups&quot;</span>&gt;</span>
-  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn-group mr-2&quot;</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;group&quot;</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;First group&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn-group me-2&quot;</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;group&quot;</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;First group&quot;</span>&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-default&quot;</span>&gt;</span>1<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-default&quot;</span>&gt;</span>2<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-default&quot;</span>&gt;</span>3<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-default&quot;</span>&gt;</span>4<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
   <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn-group mr-2&quot;</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;group&quot;</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;Second group&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn-group me-2&quot;</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;group&quot;</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;Second group&quot;</span>&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-default&quot;</span>&gt;</span>5<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-default&quot;</span>&gt;</span>6<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-default&quot;</span>&gt;</span>7<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
@@ -936,14 +1072,14 @@
 <p>Feel free to mix input groups with button groups in your toolbars. Similar to the example above, you'll likely need some utilities though to space things properly.</p>
 <div class="afd-example">
 <div class="btn-toolbar mb-3" role="toolbar" aria-label="Toolbar with button groups">
-  <div class="btn-group mr-2" role="group" aria-label="First group">
+  <div class="btn-group me-2" role="group" aria-label="First group">
     <button type="button" class="btn btn-default">1</button>
     <button type="button" class="btn btn-default">2</button>
     <button type="button" class="btn btn-default">3</button>
     <button type="button" class="btn btn-default">4</button>
   </div>
   <div class="input-group">
-    <span class="input-group-addon" id="btnGroupAddon">@</span>
+    <span class="input-group-text" id="btnGroupAddon">@</span>
     <input type="text" class="form-control" placeholder="Input group example" aria-label="Input group example" aria-describedby="btnGroupAddon">
   </div>
 </div>
@@ -955,20 +1091,20 @@
     <button type="button" class="btn btn-default">4</button>
   </div>
   <div class="input-group">
-    <span class="input-group-addon" id="btnGroupAddon2">@</span>
+    <span class="input-group-text" id="btnGroupAddon2">@</span>
     <input type="text" class="form-control" placeholder="Input group example" aria-label="Input group example" aria-describedby="btnGroupAddon2">
   </div>
 </div>
-</div><div class="highlight"><pre><code class="nohighlight">
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
 <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn-toolbar mb-3&quot;</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;toolbar&quot;</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;Toolbar with button groups&quot;</span>&gt;</span>
-  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn-group mr-2&quot;</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;group&quot;</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;First group&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn-group me-2&quot;</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;group&quot;</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;First group&quot;</span>&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-default&quot;</span>&gt;</span>1<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-default&quot;</span>&gt;</span>2<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-default&quot;</span>&gt;</span>3<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-default&quot;</span>&gt;</span>4<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
   <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
   <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;input-group&quot;</span>&gt;</span>
-    <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;input-group-addon&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;btnGroupAddon&quot;</span>&gt;</span>@<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;input-group-text&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;btnGroupAddon&quot;</span>&gt;</span>@<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;text&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-control&quot;</span> <span class="hljs-attr">placeholder</span>=<span class="hljs-string">&quot;Input group example&quot;</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;Input group example&quot;</span> <span class="hljs-attr">aria-describedby</span>=<span class="hljs-string">&quot;btnGroupAddon&quot;</span>&gt;</span>
   <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
@@ -981,7 +1117,7 @@
     <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-default&quot;</span>&gt;</span>4<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
   <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
   <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;input-group&quot;</span>&gt;</span>
-    <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;input-group-addon&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;btnGroupAddon2&quot;</span>&gt;</span>@<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;input-group-text&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;btnGroupAddon2&quot;</span>&gt;</span>@<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;text&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-control&quot;</span> <span class="hljs-attr">placeholder</span>=<span class="hljs-string">&quot;Input group example&quot;</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;Input group example&quot;</span> <span class="hljs-attr">aria-describedby</span>=<span class="hljs-string">&quot;btnGroupAddon2&quot;</span>&gt;</span>
   <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
@@ -1007,7 +1143,7 @@
     <button type="button" class="btn btn-default">Right</button>
   </div>
 </div>
-<div class="highlight"><pre><code class="nohighlight">
+<div class="highlight"><pre tabindex="0"><code class="nohighlight">
 <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn-group btn-group-lg&quot;</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;group&quot;</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;...&quot;</span>&gt;</span>...<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn-group&quot;</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;group&quot;</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;...&quot;</span>&gt;</span>...<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn-group btn-group-sm&quot;</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;group&quot;</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;...&quot;</span>&gt;</span>...<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
@@ -1019,28 +1155,28 @@
   <button type="button" class="btn btn-default">1</button>
   <button type="button" class="btn btn-default">2</button>
   <div class="btn-group" role="group">
-    <button id="btnGroupDrop1" type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+    <button id="btnGroupDrop1" type="button" class="btn btn-default dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
       Dropdown
     </button>
-    <div class="dropdown-menu" aria-labelledby="btnGroupDrop1">
-      <a class="dropdown-item" href="#">Dropdown link</a>
-      <a class="dropdown-item" href="#">Dropdown link</a>
-    </div>
+    <ul class="dropdown-menu" aria-labelledby="btnGroupDrop1">
+      <li><a class="dropdown-item" href="#">Dropdown link</a></li>
+      <li><a class="dropdown-item" href="#">Dropdown link</a></li>
+    </ul>
   </div>
 </div>
-</div><div class="highlight"><pre><code class="nohighlight">
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
 <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn-group&quot;</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;group&quot;</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;Button group with nested dropdown&quot;</span>&gt;</span>
   <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-default&quot;</span>&gt;</span>1<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
   <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-default&quot;</span>&gt;</span>2<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
 <span class="hljs-symbol"></span>
   <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn-group&quot;</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;group&quot;</span>&gt;</span>
-    <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;btnGroupDrop1&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-default dropdown-toggle&quot;</span> <span class="hljs-attr">data-toggle</span>=<span class="hljs-string">&quot;dropdown&quot;</span> <span class="hljs-attr">aria-haspopup</span>=<span class="hljs-string">&quot;true&quot;</span> <span class="hljs-attr">aria-expanded</span>=<span class="hljs-string">&quot;false&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;btnGroupDrop1&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-default dropdown-toggle&quot;</span> <span class="hljs-attr">data-bs-toggle</span>=<span class="hljs-string">&quot;dropdown&quot;</span> <span class="hljs-attr">aria-expanded</span>=<span class="hljs-string">&quot;false&quot;</span>&gt;</span>
       Dropdown
     <span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
-    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;dropdown-menu&quot;</span> <span class="hljs-attr">aria-labelledby</span>=<span class="hljs-string">&quot;btnGroupDrop1&quot;</span>&gt;</span>
-      <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;dropdown-item&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Dropdown link<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
-      <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;dropdown-item&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Dropdown link<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
-    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">ul</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;dropdown-menu&quot;</span> <span class="hljs-attr">aria-labelledby</span>=<span class="hljs-string">&quot;btnGroupDrop1&quot;</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;dropdown-item&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Dropdown link<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;dropdown-item&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span>&gt;</span>Dropdown link<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
   <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 </code></pre></div>
@@ -1061,52 +1197,57 @@
     <button type="button" class="btn btn-default">Button</button>
     <button type="button" class="btn btn-default">Button</button>
     <div class="btn-group" role="group">
-      <button id="btnGroupVerticalDrop1" type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+      <button id="btnGroupVerticalDrop1" type="button" class="btn btn-default dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
         Dropdown
       </button>
-      <div class="dropdown-menu" aria-labelledby="btnGroupVerticalDrop1">
-        <a class="dropdown-item" href="#">Dropdown link</a>
-        <a class="dropdown-item" href="#">Dropdown link</a>
-      </div>
+      <ul class="dropdown-menu" aria-labelledby="btnGroupVerticalDrop1">
+        <li><a class="dropdown-item" href="#">Dropdown link</a></li>
+        <li><a class="dropdown-item" href="#">Dropdown link</a></li>
+      </ul>
     </div>
     <button type="button" class="btn btn-default">Button</button>
     <button type="button" class="btn btn-default">Button</button>
     <div class="btn-group" role="group">
-      <button id="btnGroupVerticalDrop2" type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+      <button id="btnGroupVerticalDrop2" type="button" class="btn btn-default dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
         Dropdown
       </button>
-      <div class="dropdown-menu" aria-labelledby="btnGroupVerticalDrop2">
-        <a class="dropdown-item" href="#">Dropdown link</a>
-        <a class="dropdown-item" href="#">Dropdown link</a>
-      </div>
+      <ul class="dropdown-menu" aria-labelledby="btnGroupVerticalDrop2">
+        <li><a class="dropdown-item" href="#">Dropdown link</a></li>
+        <li><a class="dropdown-item" href="#">Dropdown link</a></li>
+      </ul>
     </div>
     <div class="btn-group" role="group">
-      <button id="btnGroupVerticalDrop3" type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+      <button id="btnGroupVerticalDrop3" type="button" class="btn btn-default dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
         Dropdown
       </button>
-      <div class="dropdown-menu" aria-labelledby="btnGroupVerticalDrop3">
-        <a class="dropdown-item" href="#">Dropdown link</a>
-        <a class="dropdown-item" href="#">Dropdown link</a>
-      </div>
+      <ul class="dropdown-menu" aria-labelledby="btnGroupVerticalDrop3">
+        <li><a class="dropdown-item" href="#">Dropdown link</a></li>
+        <li><a class="dropdown-item" href="#">Dropdown link</a></li>
+      </ul>
     </div>
     <div class="btn-group" role="group">
-      <button id="btnGroupVerticalDrop4" type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+      <button id="btnGroupVerticalDrop4" type="button" class="btn btn-default dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
         Dropdown
       </button>
-      <div class="dropdown-menu" aria-labelledby="btnGroupVerticalDrop4">
-        <a class="dropdown-item" href="#">Dropdown link</a>
-        <a class="dropdown-item" href="#">Dropdown link</a>
-      </div>
+      <ul class="dropdown-menu" aria-labelledby="btnGroupVerticalDrop4">
+        <li><a class="dropdown-item" href="#">Dropdown link</a></li>
+        <li><a class="dropdown-item" href="#">Dropdown link</a></li>
+      </ul>
     </div>
   </div>
 </div>
-<div class="highlight"><pre><code class="nohighlight">
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn-group-vertical&quot;</span>&gt;</span>
+<div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn-group-vertical&quot;</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;group&quot;</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;...&quot;</span>&gt;</span>
   ...
 <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 </code></pre></div>
 <h2 id="tooltips-and-popovers" tabindex="-1">Tooltips and popovers <a class="header-anchor" href="#tooltips-and-popovers"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
-<p>Due to the specific implementation (and some other components), a bit of special casing is required for tooltips and popovers within button groups. <strong>You'll have to specify the option <code>container: 'body'</code></strong> to avoid unwanted side effects (such as the element growing wider and/or losing its rounded corners when the tooltip or popover is triggered).</p>
+<p>When you attach tooltips or popovers to buttons in a group, set the <code>container</code> option to <code>'body'</code> so the tooltip markup isn't inserted inside the group. Otherwise, the group's sibling selectors can style the buttons incorrectly when the tooltip appears.</p>
+<div class="highlight"><pre tabindex="0"><code class="language-js">
+document.querySelectorAll('.btn-group [data-bs-toggle="tooltip"]').forEach((el) => {
+  new bootstrap.Tooltip(el, { container: 'body' });
+});
+</code></pre></div>
 
       </div>
     </div>
@@ -1114,35 +1255,35 @@
 </main>
 
 
-    <footer class="py-5 mt-5 bg-inverse">
+    <footer class="py-5 mt-5 bg-secondary" data-bs-theme="dark">
       <div class="container">
         <div class="row d-flex justify-content-lg-between">
           <div class="col-lg-7 col-xl-8">
             <strong class="h6 heading-underline mb-4">Athena Framework</strong>
             <ul class="nav flex-column align-items-start mb-5">
               <li class="nav-item">
-                <a class="nav-link bg-inverse-link" href="https://github.com/UCF/" target="_blank">
-                  <span class="fa fa-github-alt fa-fw mr-2 text-primary" aria-hidden="true"></span>UCF GitHub
+                <a class="nav-link" href="https://github.com/UCF/" target="_blank">
+                  <span class="fa fa-github-alt fa-fw me-2 text-primary" aria-hidden="true"></span>UCF GitHub
                 </a>
               </li>
               <li class="nav-item">
-                <a class="nav-link bg-inverse-link" href="https://teams.microsoft.com/l/channel/19%3a5eb5b17431324e00a04df904aca60eb9%40thread.skype/Athena%2520Framework?groupId=186c959e-ff92-42fe-85ad-e6a90f911fdd&tenantId=bb932f15-ef38-42ba-91fc-f3c59d5dd1f1" target="_blank">
-                  <span class="fa fa-users fa-fw mr-2 text-primary" aria-hidden="true"></span>Athena Framework Teams Channel
+                <a class="nav-link" href="https://teams.microsoft.com/l/channel/19%3a5eb5b17431324e00a04df904aca60eb9%40thread.skype/Athena%2520Framework?groupId=186c959e-ff92-42fe-85ad-e6a90f911fdd&tenantId=bb932f15-ef38-42ba-91fc-f3c59d5dd1f1" target="_blank">
+                  <span class="fa fa-users fa-fw me-2 text-primary" aria-hidden="true"></span>Athena Framework Teams Channel
                 </a>
               </li>
             </ul>
             <p>
-              Current version: <strong>v1.3.2</strong>.
+              Current version: <strong>v2.0.0-alpha.1</strong>.
             </p>
             <p class="mb-0">
-              Code licensed <a class="bg-inverse-link" href="https://github.com/UCF/Athena-Framework/blob/master/LICENSE">MIT</a>, docs <a class="bg-inverse-link" href="https://github.com/UCF/Athena-Framework/blob/master/docs/LICENSE">CC BY 3.0</a>.
+              Code licensed <a href="https://github.com/UCF/Athena-Framework/blob/master/LICENSE">MIT</a>, docs <a href="https://github.com/UCF/Athena-Framework/blob/master/docs/LICENSE">CC BY 3.0</a>.
             </p>
           </div>
           <div class="col-lg-5 col-xl-4 mt-5 mt-lg-0">
-            <div class="card card-outline-inverse card-github">
-  <div class="card-block">
+            <div class="card card-outline-i-primary card-github">
+  <div class="card-body">
     <h2 class="card-title h4">Want to contribute?</h2>
-    <p class="card-text">If you're interested in contributing to the Athena Framework, please read our <a class="bg-inverse-link" href="https://github.com/UCF/Athena-Framework/blob/master/CONTRIBUTING.md">contributing guidelines</a>, then submit a new issue or pull request.</p>
+    <p class="card-text">If you're interested in contributing to the Athena Framework, please read our <a href="https://github.com/UCF/Athena-Framework/blob/master/CONTRIBUTING.md">contributing guidelines</a>, then submit a new issue or pull request.</p>
     <a href="https://github.com/UCF/Athena-Framework" class="btn btn-primary btn-sm" target="_blank">GitHub Page</a>
   </div>
 </div>
@@ -1152,16 +1293,14 @@
       </div>
     </footer>
 
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js" integrity="sha384-vtXRMe3mGCbOeY7l30aIg8H9p3GdeSe4IFlP6G8JMa7o7lXvnz3GFKzPxzJdPfGK" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tether/1.4.7/js/tether.min.js" integrity="sha384-CPFFlrdhp9pDDCqRqdTKNZ5oAHsnfnvHGt0CsRIeL5Gc7V/OkP1Y4w8zTxlV3mat" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/corejs-typeahead/1.2.1/typeahead.bundle.min.js" integrity="sha256-VCsWOz+0GuHdS/sIICtQNTFJdbaDI80rxvoB7BXabrU=" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.1/highlight.min.js" integrity="sha256-eOgo0OtLL4cdq7RdwRUiGKLX9XsIJ7nGhWEKbohmVAQ=" crossorigin="anonymous"></script>
 
     <script>
       var SEARCH_INDEX_URL = '/Athena-Framework/search-index.json';
       var SEARCH_DATA_URL = '/Athena-Framework/search-data.json';
     </script>
-    <script src="/Athena-Framework/static/js/docs.min.js?v=1.3.2"></script>
+    <script src="/Athena-Framework/static/js/framework.min.js?v=2.0.0-alpha.1"></script>
+    <script src="/Athena-Framework/static/js/docs.min.js?v=2.0.0-alpha.1"></script>
 
   </body>
 </html>

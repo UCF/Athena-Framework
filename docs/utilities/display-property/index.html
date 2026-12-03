@@ -17,20 +17,20 @@
     
 
     <link href="/Athena-Framework/favicon.ico" rel="shortcut icon" type="image/x-icon">
-    <link rel="stylesheet" href="/Athena-Framework/static/css/docs.min.css?v=1.3.2">
+    <link rel="stylesheet" href="/Athena-Framework/static/css/docs.min.css?v=2.0.0-alpha.1">
     <link rel="canonical" href="https://ucf.github.io/Athena-Framework/utilities/display-property/">
   </head>
 
   <body class="docs">
-    <nav class="navbar navbar-toggleable-md navbar-inverse bg-inverse">
+    <nav class="navbar navbar-expand-lg bg-secondary" data-bs-theme="dark">
       <div class="container">
         <a class="navbar-brand" href="/Athena-Framework/">Athena Framework</a>
-        <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
+        <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-text">Menu</span>
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="main-nav">
-          <nav class="navbar-nav ml-auto mb-2 mb-lg-0">
+          <nav class="navbar-nav ms-auto mb-2 mb-lg-0">
             <a class="nav-link active" href="/Athena-Framework/getting-started/quick-start">
               Documentation
             </a>
@@ -41,22 +41,24 @@
               Migration
             </a>
           </nav>
-          <form class="afd-search form-inline ml-lg-4">
-            <label for="afd-search-input" class="sr-only">Search the Athena Framework documentation</label>
-            <input type="search" class="form-control form-control-search" id="afd-search-input" placeholder="Search..." autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-owns="afd-search-results">
-            <div class="dropdown-menu" id="afd-search-results"></div>
+          <form class="afd-search d-flex ms-lg-4" role="search">
+            <label for="afd-search-input" class="visually-hidden">Search the Athena Framework documentation</label>
+            <input type="search" class="form-control form-control-search" id="afd-search-input" placeholder="Search..." autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="afd-search-results" aria-expanded="false">
+            <div class="dropdown-menu" id="afd-search-results" role="listbox" aria-label="Search results"></div>
           </form>
         </div>
       </div>
     </nav>
 
 
-<header class="header bg-inverse">
+<header class="header" data-bs-theme="dark">
   <div class="container">
     <h1 class="display-4 heading-underline mb-4">Display property</h1>
     <div class="row">
       <div class="col-xl-10">
-        <span class="lead font-slab-serif">
+        <span class="lead">
+          
+            Change the display value of an element, by breakpoint and for print, with responsive display utilities.
           
         </span>
       </div>
@@ -65,17 +67,17 @@
 </header>
 
 <main>
-  <div class="navbar-light bg-primary hidden-md-up">
+  <div class="navbar bg-primary d-md-none">
     <div class="container d-flex flex-column align-items-end">
-      <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#afd-toc" aria-controls="afd-toc" aria-expanded="false" aria-label="Toggle documentation navigation">
-        <span class="navbar-toggler-text">Documentation<span class="sr-only"> Menu</span></span>
+      <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#afd-toc" aria-controls="afd-toc" aria-expanded="false" aria-label="Toggle documentation navigation">
+        <span class="navbar-toggler-text">Documentation<span class="visually-hidden"> Menu</span></span>
         <span class="navbar-toggler-icon"></span>
       </button>
     </div>
   </div>
   <article class="container">
     <div class="row">
-      <div class="col-md-4 push-md-8 pt-3 pt-md-5 pl-lg-5">
+      <div class="col-md-4 order-md-last pt-3 pt-md-5 ps-lg-5">
         <div id="afd-toc" class="collapse d-md-block mb-4">
   <nav class="afd-links">
     
@@ -88,14 +90,14 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link " href="#sidenav-getting-started" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-getting-started">
+            <a class="afd-toc-link " href="#sidenav-getting-started" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-getting-started">
                 Getting Started
-                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
             </a>
 
             
 
-            <div class="ml-4 collapse afd-sidenav " id="sidenav-getting-started">
+            <div class="ms-4 collapse afd-sidenav " id="sidenav-getting-started">
                 <ul class="nav d-flex flex-column">
                     
                         
@@ -191,14 +193,14 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link " href="#sidenav-layout" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-layout">
+            <a class="afd-toc-link " href="#sidenav-layout" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-layout">
                 Layout
-                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
             </a>
 
             
 
-            <div class="ml-4 collapse afd-sidenav " id="sidenav-layout">
+            <div class="ms-4 collapse afd-sidenav " id="sidenav-layout">
                 <ul class="nav d-flex flex-column">
                     
                         
@@ -261,14 +263,14 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link " href="#sidenav-content" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-content">
+            <a class="afd-toc-link " href="#sidenav-content" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-content">
                 Content
-                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
             </a>
 
             
 
-            <div class="ml-4 collapse afd-sidenav " id="sidenav-content">
+            <div class="ms-4 collapse afd-sidenav " id="sidenav-content">
                 <ul class="nav d-flex flex-column">
                     
                         
@@ -364,19 +366,30 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link " href="#sidenav-components" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-components">
+            <a class="afd-toc-link " href="#sidenav-components" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-components">
                 Components
-                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
             </a>
 
             
 
-            <div class="ml-4 collapse afd-sidenav " id="sidenav-components">
+            <div class="ms-4 collapse afd-sidenav " id="sidenav-components">
                 <ul class="nav d-flex flex-column">
                     
                         
                     
 
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/components/accordion/">
+                                Accordion
+                            </a>
+                        </li>
                     
                         
                         
@@ -539,7 +552,18 @@
 
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/components/navs/">
-                                Navs
+                                Navs and tabs
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/components/offcanvas/">
+                                Offcanvas
                             </a>
                         </li>
                     
@@ -551,6 +575,17 @@
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/components/pagination/">
                                 Pagination
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/components/placeholders/">
+                                Placeholders
                             </a>
                         </li>
                     
@@ -593,6 +628,28 @@
                         
 
                         <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/components/spinners/">
+                                Spinners
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/components/toasts/">
+                                Toasts
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/components/tooltips/">
                                 Tooltips
                             </a>
@@ -613,16 +670,16 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link active" href="#sidenav-utilities" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-utilities">
+            <a class="afd-toc-link active" href="#sidenav-utilities" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-utilities">
                 Utilities
-                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
             </a>
 
             
                 
             
 
-            <div class="ml-4 collapse afd-sidenav show" id="sidenav-utilities">
+            <div class="ms-4 collapse afd-sidenav show" id="sidenav-utilities">
                 <ul class="nav d-flex flex-column">
                     
                         
@@ -658,7 +715,7 @@
 
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/close-icon/">
-                                Close icon
+                                Close button
                             </a>
                         </li>
                     
@@ -683,17 +740,6 @@
                         <li class="nav-item">
                             <a class="nav-link active afd-sidenav-active" href="/Athena-Framework/utilities/display-property/">
                                 Display property
-                            </a>
-                        </li>
-                    
-                        
-                        
-
-                        
-
-                        <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/utilities/embeds/">
-                                Embeds
                             </a>
                         </li>
                     
@@ -747,6 +793,17 @@
                         
 
                         <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/utilities/link-utilities/">
+                                Link utilities
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/media-backgrounds/">
                                 Media Backgrounds
                             </a>
@@ -758,8 +815,19 @@
                         
 
                         <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/utilities/opacity/">
+                                Opacity
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/pointer-events/">
-                                Pointer Events
+                                Pointer events
                             </a>
                         </li>
                     
@@ -780,8 +848,8 @@
                         
 
                         <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/utilities/screenreaders/">
-                                Screenreaders
+                            <a class="nav-link " href="/Athena-Framework/utilities/embeds/">
+                                Ratios
                             </a>
                         </li>
                     
@@ -804,6 +872,17 @@
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/spacing/">
                                 Spacing
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/utilities/stacks/">
+                                Stacks
                             </a>
                         </li>
                     
@@ -862,6 +941,28 @@
                             </a>
                         </li>
                     
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/utilities/screenreaders/">
+                                Visually hidden content
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/utilities/z-index/">
+                                Z-index
+                            </a>
+                        </li>
+                    
                 </ul>
             </div>
         </div>
@@ -872,16 +973,15 @@
 </div>
 
       </div>
-      <div class="col-md-8 pull-md-4 pt-3 pt-md-5 afd-content">
-        <p>Change the value of the <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/display"><code>display</code> property</a> with our responsive display utility classes. We purposely support only a subset of all possible values for <code>display</code>. Classes can be combined for various effects as you need.</p>
+      <div class="col-md-8 pt-3 pt-md-5 afd-content">
+        <p>Change the value of the <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/display"><code>display</code> property</a> with responsive display utility classes. Only a subset of <code>display</code> values is supported. Combine classes as needed.</p>
 <h2 id="contents" tabindex="-1">Contents <a class="header-anchor" href="#contents"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
-<nav class="table-of-contents"><ul><li><a href="#contents">Contents </a></li><li><a href="#display-classes">Display classes </a><ul><li><a href="#notation">Notation </a></li><li><a href="#examples">Examples </a></li></ul></li><li><a href="#responsive-hiding-classes">Responsive hiding classes </a><ul><li><a href="#available-classes">Available classes </a></li><li><a href="#test-cases">Test cases </a></li></ul></li><li><a href="#print-visibility-classes">Print visibility classes </a></li></ul></nav><h2 id="display-classes" tabindex="-1">Display classes <a class="header-anchor" href="#display-classes"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
-<h3 id="notation" tabindex="-1">Notation <a class="header-anchor" href="#notation"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
-<p>Display utility classes that apply to all <a href="/Athena-Framework/layout/overview#responsive-breakpoints">breakpoints</a>, from <code>xs</code> to <code>xl</code>, have no breakpoint abbreviation in them. This is because those classes are applied from <code>min-width: 0;</code> and up, and thus are not bound by a media query. The remaining breakpoints, however, do include a breakpoint abbreviation.</p>
-<p>As such, the classes are named using the format:</p>
+<nav class="table-of-contents"><ul><li><a href="#contents">Contents </a></li><li><a href="#notation">Notation </a></li><li><a href="#examples">Examples </a></li><li><a href="#hiding-elements">Hiding elements </a><ul><li><a href="#test-cases">Test cases </a></li></ul></li><li><a href="#display-in-print">Display in print </a></li></ul></nav><h2 id="notation" tabindex="-1">Notation <a class="header-anchor" href="#notation"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<p>Display classes that apply to all <a href="/Athena-Framework/layout/overview#responsive-breakpoints">breakpoints</a>, from <code>xs</code> to <code>xl</code>, have no breakpoint abbreviation, because they apply from <code>min-width: 0</code> up. The other breakpoints include an abbreviation.</p>
+<p>Classes are named using the format:</p>
 <ul>
 <li><code>.d-{value}</code> for <code>xs</code></li>
-<li><code>.d-{breakpoint}-{value}</code> for <code>sm</code>, <code>md</code>, <code>lg</code>, and <code>xl</code>.</li>
+<li><code>.d-{breakpoint}-{value}</code> for <code>sm</code>, <code>md</code>, <code>lg</code>, and <code>xl</code></li>
 </ul>
 <p>Where <em>value</em> is one of:</p>
 <ul>
@@ -889,243 +989,119 @@
 <li><code>inline</code></li>
 <li><code>inline-block</code></li>
 <li><code>block</code></li>
+<li><code>grid</code></li>
+<li><code>inline-grid</code></li>
 <li><code>table</code></li>
 <li><code>table-cell</code></li>
+<li><code>table-row</code></li>
 <li><code>flex</code></li>
 <li><code>inline-flex</code></li>
 </ul>
-<p>The media queries effect screen widths with the given breakpoint <em>or larger</em>. For example, <code>.d-lg-none</code> sets <code>display: none;</code> on both <code>lg</code> and <code>xl</code> screens.</p>
-<h3 id="examples" tabindex="-1">Examples <a class="header-anchor" href="#examples"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<p>Each class applies at its breakpoint <em>and wider</em>. For example, <code>.d-lg-none</code> sets <code>display: none;</code> on both <code>lg</code> and <code>xl</code> screens. Athena has no <code>xxl</code> breakpoint.</p>
+<h2 id="examples" tabindex="-1">Examples <a class="header-anchor" href="#examples"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
 <div class="afd-example">
 <div class="d-inline p-2 bg-primary">d-inline</div>
-<div class="d-inline p-2 bg-inverse">d-inline</div>
-</div><div class="highlight"><pre><code class="nohighlight">
+<div class="d-inline p-2 bg-secondary">d-inline</div>
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
 <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;d-inline p-2 bg-primary&quot;</span>&gt;</span>d-inline<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;d-inline p-2 bg-inverse&quot;</span>&gt;</span>d-inline<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;d-inline p-2 bg-secondary&quot;</span>&gt;</span>d-inline<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 </code></pre></div>
 <div class="afd-example">
 <span class="d-block p-2 bg-primary">d-block</span>
-<span class="d-block p-2 bg-inverse">d-block</span>
-</div><div class="highlight"><pre><code class="nohighlight">
+<span class="d-block p-2 bg-secondary">d-block</span>
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
 <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;d-block p-2 bg-primary&quot;</span>&gt;</span>d-block<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;d-block p-2 bg-inverse&quot;</span>&gt;</span>d-block<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;d-block p-2 bg-secondary&quot;</span>&gt;</span>d-block<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
 </code></pre></div>
-<h2 id="responsive-hiding-classes" tabindex="-1">Responsive hiding classes <a class="header-anchor" href="#responsive-hiding-classes"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
-<p>For convenience, you can use <code>.hidden-*-up</code> and <code>.hidden-*-down</code> classes for showing and hiding content by breakpoint, as an alternative to combining multiple <code>.d-*</code> classes.</p>
-<p>Try to use these on a limited basis and avoid creating entirely different versions of the same site. Instead, use them to complement each device's presentation.</p>
-<h3 id="available-classes" tabindex="-1">Available classes <a class="header-anchor" href="#available-classes"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
-<ul>
-<li>The <code>.hidden-*-up</code> classes hide the element when the viewport is at the given breakpoint or wider. For example, <code>.hidden-md-up</code> hides an element on medium, large, and extra-large viewports. They can be considered aliases to <code>.d-*-none</code> classes.</li>
-<li>The <code>.hidden-*-down</code> classes hide the element when the viewport is at the given breakpoint or smaller. For example, <code>.hidden-md-down</code> hides an element on extra-small, small, and medium viewports.</li>
-<li>You can combine one <code>.hidden-*-up</code> class with one <code>.hidden-*-down</code> class to show an element only on a given interval of screen sizes. For example, <code>.hidden-sm-down.hidden-xl-up</code> shows the element only on medium and large viewports. Using multiple <code>.hidden-*-up</code> classes or multiple <code>.hidden-*-down</code> classes is redundant and pointless.</li>
-</ul>
-<table class="table table-bordered table-striped responsive-utilities table-responsive">
+<h2 id="hiding-elements" tabindex="-1">Hiding elements <a class="header-anchor" href="#hiding-elements"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<p>Use <code>.d-none</code> with a responsive <code>.d-*</code> class to show or hide an element by breakpoint. These replace v1's <code>.hidden-*-up</code> and <code>.hidden-*-down</code> classes.</p>
+<p>To hide an element at a breakpoint and wider, add <code>.d-{breakpoint}-none</code>. To show it only at a breakpoint and wider, combine <code>.d-none</code> with <code>.d-{breakpoint}-block</code> (or another display value). To show it only within a range, combine both. For example, <code>.d-none .d-md-block .d-xl-none</code> shows an element on medium and large screens only.</p>
+<p>Use these sparingly. Don't build separate versions of the same content for each screen size.</p>
+<table class="table table-bordered table-striped responsive-utilities">
   <thead>
     <tr>
-      <th></th>
-      <th>
-        Extra small devices
-        <small>Portrait phones (&lt;544px)</small>
-      </th>
-      <th>
-        Small devices
-        <small>Landscape phones (&ge;544px - &lt;768px)</small>
-      </th>
-      <th>
-        Medium devices
-        <small>Tablets (&ge;768px - &lt;992px)</small>
-      </th>
-      <th>
-        Large devices
-        <small>Desktops (&ge;992px - &lt;1200px)</small>
-      </th>
-      <th>
-        Extra large devices
-        <small>Desktops (&ge;1200px)</small>
-      </th>
+      <th scope="col">Screen size</th>
+      <th scope="col">Class</th>
     </tr>
   </thead>
   <tbody>
-    <tr>
-      <th scope="row"><code>.hidden-xs-down</code></th>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-visible">Visible</td>
-      <td class="is-visible">Visible</td>
-      <td class="is-visible">Visible</td>
-      <td class="is-visible">Visible</td>
-    </tr>
-    <tr>
-      <th scope="row"><code>.hidden-sm-down</code></th>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-visible">Visible</td>
-      <td class="is-visible">Visible</td>
-      <td class="is-visible">Visible</td>
-    </tr>
-    <tr>
-      <th scope="row"><code>.hidden-md-down</code></th>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-visible">Visible</td>
-      <td class="is-visible">Visible</td>
-    </tr>
-    <tr>
-      <th scope="row"><code>.hidden-lg-down</code></th>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-visible">Visible</td>
-    </tr>
-    <tr>
-      <th scope="row"><code>.hidden-xl-down</code></th>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-    </tr>
-    <tr>
-      <th scope="row"><code>.hidden-xs-up</code></th>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-    </tr>
-    <tr>
-      <th scope="row"><code>.hidden-sm-up</code></th>
-      <td class="is-visible">Visible</td>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-    </tr>
-    <tr>
-      <th scope="row"><code>.hidden-md-up</code></th>
-      <td class="is-visible">Visible</td>
-      <td class="is-visible">Visible</td>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-    </tr>
-    <tr>
-      <th scope="row"><code>.hidden-lg-up</code></th>
-      <td class="is-visible">Visible</td>
-      <td class="is-visible">Visible</td>
-      <td class="is-visible">Visible</td>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-hidden">Hidden</td>
-    </tr>
-    <tr>
-      <th scope="row"><code>.hidden-xl-up</code></th>
-      <td class="is-visible">Visible</td>
-      <td class="is-visible">Visible</td>
-      <td class="is-visible">Visible</td>
-      <td class="is-visible">Visible</td>
-      <td class="is-hidden">Hidden</td>
-    </tr>
+    <tr><td>Hidden on all</td><td><code>.d-none</code></td></tr>
+    <tr><td>Hidden only on xs</td><td><code>.d-none .d-sm-block</code></td></tr>
+    <tr><td>Hidden only on sm</td><td><code>.d-sm-none .d-md-block</code></td></tr>
+    <tr><td>Hidden only on md</td><td><code>.d-md-none .d-lg-block</code></td></tr>
+    <tr><td>Hidden only on lg</td><td><code>.d-lg-none .d-xl-block</code></td></tr>
+    <tr><td>Hidden only on xl</td><td><code>.d-xl-none</code></td></tr>
+    <tr><td>Visible on all</td><td><code>.d-block</code></td></tr>
+    <tr><td>Visible only on xs</td><td><code>.d-block .d-sm-none</code></td></tr>
+    <tr><td>Visible only on sm</td><td><code>.d-none .d-sm-block .d-md-none</code></td></tr>
+    <tr><td>Visible only on md</td><td><code>.d-none .d-md-block .d-lg-none</code></td></tr>
+    <tr><td>Visible only on lg</td><td><code>.d-none .d-lg-block .d-xl-none</code></td></tr>
+    <tr><td>Visible only on xl</td><td><code>.d-none .d-xl-block</code></td></tr>
   </tbody>
 </table>
+<p>To map v1 classes: <code>.hidden-{bp}-up</code> is <code>.d-{bp}-none</code>, and <code>.hidden-{bp}-down</code> is <code>.d-none</code> plus <code>.d-{next bp}-block</code>. For example, <code>.hidden-sm-down</code> is <code>.d-none .d-md-block</code>.</p>
 <h3 id="test-cases" tabindex="-1">Test cases <a class="header-anchor" href="#test-cases"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
-<p>Resize your browser or load on different devices to test the responsive utility classes.</p>
-<p>Green checkmarks indicate the element <strong>is visible</strong> in your current viewport.</p>
+<p>Resize your browser or load the page on different devices to test these classes. Green checkmarks show what's visible at your current viewport.</p>
 <div class="row responsive-utilities-test visible-on">
   <div class="col-6 col-sm-3">
-    <span class="hidden-sm-up visible">&#10004; Visible on extra small</span>
-    <span class="hidden-xs-down not-visible">Extra small</span>
+    <span class="d-sm-none visible">&#10004; Visible on extra small</span>
+    <span class="d-none d-sm-block not-visible">Extra small</span>
   </div>
   <div class="col-6 col-sm-3">
-    <span class="hidden-md-up visible">&#10004; Visible on small or narrower</span>
-    <span class="hidden-sm-down not-visible">Small or narrower</span>
+    <span class="d-md-none visible">&#10004; Visible on small or narrower</span>
+    <span class="d-none d-md-block not-visible">Small or narrower</span>
   </div>
   <div class="col-6 col-sm-3">
-    <span class="hidden-lg-up visible">&#10004; Visible on medium or narrower</span>
-    <span class="hidden-md-down not-visible">Medium or narrower</span>
+    <span class="d-lg-none visible">&#10004; Visible on medium or narrower</span>
+    <span class="d-none d-lg-block not-visible">Medium or narrower</span>
   </div>
   <div class="col-6 col-sm-3">
-    <span class="hidden-xl-up visible">&#10004; Visible on large or narrower</span>
-    <span class="hidden-lg-down not-visible">Large or narrower</span>
+    <span class="d-xl-none visible">&#10004; Visible on large or narrower</span>
+    <span class="d-none d-xl-block not-visible">Large or narrower</span>
   </div>
 </div>
 <hr>
 <div class="row responsive-utilities-test visible-on">
   <div class="col-6 col-sm-3">
-    <span class="hidden-xs-down visible">&#10004; Visible on small or wider</span>
-    <span class="hidden-sm-up not-visible">Small or wider</span>
+    <span class="d-none d-sm-block visible">&#10004; Visible on small or wider</span>
+    <span class="d-sm-none not-visible">Small or wider</span>
   </div>
   <div class="col-6 col-sm-3">
-    <span class="hidden-sm-down visible">&#10004; Visible on medium or wider</span>
-    <span class="hidden-md-up not-visible">Medium or wider</span>
+    <span class="d-none d-md-block visible">&#10004; Visible on medium or wider</span>
+    <span class="d-md-none not-visible">Medium or wider</span>
   </div>
   <div class="col-6 col-sm-3">
-    <span class="hidden-md-down visible">&#10004; Visible on large or wider</span>
-    <span class="hidden-lg-up not-visible">Large or wider</span>
+    <span class="d-none d-lg-block visible">&#10004; Visible on large or wider</span>
+    <span class="d-lg-none not-visible">Large or wider</span>
   </div>
   <div class="col-6 col-sm-3">
-    <span class="hidden-lg-down visible">&#10004; Visible on extra large</span>
-    <span class="hidden-xl-up not-visible">Extra large</span>
+    <span class="d-none d-xl-block visible">&#10004; Visible on extra large</span>
+    <span class="d-xl-none not-visible">Extra large</span>
   </div>
 </div>
-<hr>
-<div class="row responsive-utilities-test visible-on">
-  <div class="col-6 col-sm-4">
-    <span class="hidden-sm-up visible">&#10004; Your viewport is exactly extra small</span>
-    <span class="hidden-xs-down not-visible">Your viewport is NOT exactly extra small</span>
-  </div>
-  <div class="col-6 col-sm-4">
-    <span class="hidden-xs-down hidden-md-up visible">&#10004; Your viewport is exactly small</span>
-    <span class="hidden-sm-only not-visible">Your viewport is NOT exactly small</span>
-  </div>
-  <div class="col-6 col-sm-4">
-    <span class="hidden-sm-down hidden-lg-up visible">&#10004; Your viewport is exactly medium</span>
-    <span class="hidden-md-only not-visible">Your viewport is NOT exactly medium</span>
-  </div>
-  </div>
-<div class="row responsive-utilities-test visible-on">
-  <div class="col-6 col-sm-4">
-    <span class="hidden-md-down hidden-xl-up visible">&#10004; Your viewport is exactly large</span>
-    <span class="hidden-lg-only not-visible">Your viewport is NOT exactly large</span>
-  </div>
-  <div class="col-6 col-sm-4">
-    <span class="hidden-lg-down visible">&#10004; Your viewport is exactly extra large</span>
-    <span class="hidden-xl-only not-visible">Your viewport is NOT exactly extra large</span>
-  </div>
-</div>
-<h2 id="print-visibility-classes" tabindex="-1">Print visibility classes <a class="header-anchor" href="#print-visibility-classes"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
-<p>Similar to the responsive hiding classes noted above, use these for toggling content for print.</p>
-<table class="table table-bordered table-striped responsive-utilities table-responsive">
+<h2 id="display-in-print" tabindex="-1">Display in print <a class="header-anchor" href="#display-in-print"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<p>Change an element's <code>display</code> when printing with <code>.d-print-{value}</code>. The values are the same as above. These replace v1's <code>.visible-print-*</code> and <code>.hidden-print</code> classes.</p>
+<div class="afd-example">
+<div class="d-print-none">Screen only (hidden when printed)</div>
+<div class="d-none d-print-block">Print only (hidden on screen)</div>
+<div class="d-none d-lg-block d-print-block">Hidden up to large on screen, but always shown when printed</div>
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;d-print-none&quot;</span>&gt;</span>Screen only (hidden when printed)<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;d-none d-print-block&quot;</span>&gt;</span>Print only (hidden on screen)<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;d-none d-lg-block d-print-block&quot;</span>&gt;</span>Hidden up to large on screen, but always shown when printed<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+</code></pre></div>
+<table class="table table-bordered">
   <thead>
-    <tr>
-      <th>Class</th>
-      <th>Browser</th>
-      <th>Print</th>
-    </tr>
+    <tr><th scope="col">v1 class</th><th scope="col">v2 class</th></tr>
   </thead>
   <tbody>
-    <tr>
-      <th><code>.visible-print-block</code></th>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-visible">Visible<br>(as <code>display: block</code>)</td>
-    </tr>
-    <tr>
-      <th><code>.visible-print-inline</code></th>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-visible">Visible<br>(as <code>display: inline</code>)</td>
-    </tr>
-    <tr>
-      <th><code>.visible-print-inline-block</code></th>
-      <td class="is-hidden">Hidden</td>
-      <td class="is-visible">Visible<br>(as <code>display: inline-block</code>)</td>
-    </tr>
-    <tr>
-      <th><code>.hidden-print</code></th>
-      <td class="is-visible">Visible</td>
-      <td class="is-hidden">Hidden</td>
-    </tr>
+    <tr><td><code>.hidden-print</code></td><td><code>.d-print-none</code></td></tr>
+    <tr><td><code>.visible-print-block</code></td><td><code>.d-none .d-print-block</code></td></tr>
+    <tr><td><code>.visible-print-inline</code></td><td><code>.d-none .d-print-inline</code></td></tr>
+    <tr><td><code>.visible-print-inline-block</code></td><td><code>.d-none .d-print-inline-block</code></td></tr>
   </tbody>
 </table>
+<p>To hide something visually but keep it for screen readers, use <a href="/Athena-Framework/utilities/screenreaders"><code>.visually-hidden</code></a>, not <code>.d-none</code>.</p>
 
       </div>
     </div>
@@ -1133,35 +1109,35 @@
 </main>
 
 
-    <footer class="py-5 mt-5 bg-inverse">
+    <footer class="py-5 mt-5 bg-secondary" data-bs-theme="dark">
       <div class="container">
         <div class="row d-flex justify-content-lg-between">
           <div class="col-lg-7 col-xl-8">
             <strong class="h6 heading-underline mb-4">Athena Framework</strong>
             <ul class="nav flex-column align-items-start mb-5">
               <li class="nav-item">
-                <a class="nav-link bg-inverse-link" href="https://github.com/UCF/" target="_blank">
-                  <span class="fa fa-github-alt fa-fw mr-2 text-primary" aria-hidden="true"></span>UCF GitHub
+                <a class="nav-link" href="https://github.com/UCF/" target="_blank">
+                  <span class="fa fa-github-alt fa-fw me-2 text-primary" aria-hidden="true"></span>UCF GitHub
                 </a>
               </li>
               <li class="nav-item">
-                <a class="nav-link bg-inverse-link" href="https://teams.microsoft.com/l/channel/19%3a5eb5b17431324e00a04df904aca60eb9%40thread.skype/Athena%2520Framework?groupId=186c959e-ff92-42fe-85ad-e6a90f911fdd&tenantId=bb932f15-ef38-42ba-91fc-f3c59d5dd1f1" target="_blank">
-                  <span class="fa fa-users fa-fw mr-2 text-primary" aria-hidden="true"></span>Athena Framework Teams Channel
+                <a class="nav-link" href="https://teams.microsoft.com/l/channel/19%3a5eb5b17431324e00a04df904aca60eb9%40thread.skype/Athena%2520Framework?groupId=186c959e-ff92-42fe-85ad-e6a90f911fdd&tenantId=bb932f15-ef38-42ba-91fc-f3c59d5dd1f1" target="_blank">
+                  <span class="fa fa-users fa-fw me-2 text-primary" aria-hidden="true"></span>Athena Framework Teams Channel
                 </a>
               </li>
             </ul>
             <p>
-              Current version: <strong>v1.3.2</strong>.
+              Current version: <strong>v2.0.0-alpha.1</strong>.
             </p>
             <p class="mb-0">
-              Code licensed <a class="bg-inverse-link" href="https://github.com/UCF/Athena-Framework/blob/master/LICENSE">MIT</a>, docs <a class="bg-inverse-link" href="https://github.com/UCF/Athena-Framework/blob/master/docs/LICENSE">CC BY 3.0</a>.
+              Code licensed <a href="https://github.com/UCF/Athena-Framework/blob/master/LICENSE">MIT</a>, docs <a href="https://github.com/UCF/Athena-Framework/blob/master/docs/LICENSE">CC BY 3.0</a>.
             </p>
           </div>
           <div class="col-lg-5 col-xl-4 mt-5 mt-lg-0">
-            <div class="card card-outline-inverse card-github">
-  <div class="card-block">
+            <div class="card card-outline-i-primary card-github">
+  <div class="card-body">
     <h2 class="card-title h4">Want to contribute?</h2>
-    <p class="card-text">If you're interested in contributing to the Athena Framework, please read our <a class="bg-inverse-link" href="https://github.com/UCF/Athena-Framework/blob/master/CONTRIBUTING.md">contributing guidelines</a>, then submit a new issue or pull request.</p>
+    <p class="card-text">If you're interested in contributing to the Athena Framework, please read our <a href="https://github.com/UCF/Athena-Framework/blob/master/CONTRIBUTING.md">contributing guidelines</a>, then submit a new issue or pull request.</p>
     <a href="https://github.com/UCF/Athena-Framework" class="btn btn-primary btn-sm" target="_blank">GitHub Page</a>
   </div>
 </div>
@@ -1171,16 +1147,14 @@
       </div>
     </footer>
 
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js" integrity="sha384-vtXRMe3mGCbOeY7l30aIg8H9p3GdeSe4IFlP6G8JMa7o7lXvnz3GFKzPxzJdPfGK" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tether/1.4.7/js/tether.min.js" integrity="sha384-CPFFlrdhp9pDDCqRqdTKNZ5oAHsnfnvHGt0CsRIeL5Gc7V/OkP1Y4w8zTxlV3mat" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/corejs-typeahead/1.2.1/typeahead.bundle.min.js" integrity="sha256-VCsWOz+0GuHdS/sIICtQNTFJdbaDI80rxvoB7BXabrU=" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.1/highlight.min.js" integrity="sha256-eOgo0OtLL4cdq7RdwRUiGKLX9XsIJ7nGhWEKbohmVAQ=" crossorigin="anonymous"></script>
 
     <script>
       var SEARCH_INDEX_URL = '/Athena-Framework/search-index.json';
       var SEARCH_DATA_URL = '/Athena-Framework/search-data.json';
     </script>
-    <script src="/Athena-Framework/static/js/docs.min.js?v=1.3.2"></script>
+    <script src="/Athena-Framework/static/js/framework.min.js?v=2.0.0-alpha.1"></script>
+    <script src="/Athena-Framework/static/js/docs.min.js?v=2.0.0-alpha.1"></script>
 
   </body>
 </html>

@@ -3,7 +3,7 @@
 //
 
 .afd-callout {
-  background-color: $gray-lightest;
+  background-color: $gray-100;
   margin-bottom: 1.5rem;
   margin-top: 1.5rem;
   padding-bottom: 1rem;
@@ -63,21 +63,21 @@
 // Variations
 .afd-callout-info {
   &::before {
-    background-color: $brand-info;
+    background-color: $info;
     content: "\f05a";
   }
 }
 
 .afd-callout-warning {
   &::before {
-    background-color: $brand-warning;
+    background-color: $warning;
     content: "\f071";
   }
 }
 
 .afd-callout-danger {
   &::before {
-    background-color: $brand-danger;
+    background-color: $danger;
     content: "\f05e";
   }
 }

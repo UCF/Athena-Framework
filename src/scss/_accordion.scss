@@ -1,0 +1,14 @@
+//
+// Accordion
+//
+// Collapse toggles inside an accordion also get Athena's arrow-key
+// navigation (see src/js/athena/collapse-keyboard.js).
+//
+
+.accordion-button {
+  font-weight: $font-weight-bold;
+
+  &:not(.collapsed) {
+    box-shadow: inset 0 (-$border-width-thicker) 0 $primary;
+  }
+}

@@ -1,77 +1,21 @@
 //
-// Basic Bootstrap table
+// Tables
 //
 
-.table {
-  &:not(.table-responsive) {
-    thead th {
-      border-top: 0 solid transparent;
-    }
-  }
+.table thead th {
+  vertical-align: bottom;
 }
 
-
-//
-// Zebra-striped table
-//
-
-.table-striped {
-  th,
-  td {
-    border-top: 0 solid transparent;
-  }
-
-  thead th {
-    border-bottom: 0 solid transparent;
-  }
+// Striped tables rely on the stripes alone to separate rows. The selector
+// matches Bootstrap's own cell selector so it wins on order alone.
+// stylelint-disable-next-line selector-max-universal
+.table-striped > :not(caption) > * > * {
+  border-bottom-width: 0;
 }
 
-
-//
-// Inverse styles
-//
-
-.table-inverse {
-  // Unset Bootstrap styling for compatibility with .table-responsive
-  background-color: transparent;
-
-  > * {
-    background-color: $table-inverse-bg;
-  }
-
-  th,
-  td,
-  thead th {
-    border-color: $table-inverse-border-color;
-  }
-
-  caption {
-    color: $brand-default;
-  }
-
-  // Bordered version
-  &.table-bordered {
-    border-color: $table-inverse-border-color;
-
-    th,
-    td {
-      border-color: $table-inverse-border-color;
-    }
-  }
-
-  // Zebra-striped table
-  &.table-striped {
-    tbody tr:nth-of-type(odd) {
-      background-color: $table-inverse-bg-accent;
-    }
-  }
-
-  // Placed here since it has to come after the potential zebra striping
-  &.table-hover {
-    tbody tr {
-      @include hover {
-        background-color: $table-inverse-bg-hover;
-      }
-    }
-  }
+// Athena's gold-tinted stripes and hover color are for light surfaces only.
+[data-bs-theme='dark'] .table {
+  --#{$prefix}table-striped-bg: rgba(255, 255, 255, .05);
+  --#{$prefix}table-hover-bg: rgba(255, 255, 255, .075);
+  --#{$prefix}table-active-bg: rgba(255, 255, 255, .1);
 }

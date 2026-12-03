@@ -3,7 +3,5 @@
     "prod_domain": "https://ucf.github.io",
     "teams": "https://teams.microsoft.com/l/channel/19%3a5eb5b17431324e00a04df904aca60eb9%40thread.skype/Athena%2520Framework?groupId=186c959e-ff92-42fe-85ad-e6a90f911fdd&tenantId=bb932f15-ef38-42ba-91fc-f3c59d5dd1f1",
     "cdn": "https://cdn.ucf.edu/athena-framework/",
-    "jquery_script": "<script src=\"https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js\" integrity=\"sha384-vtXRMe3mGCbOeY7l30aIg8H9p3GdeSe4IFlP6G8JMa7o7lXvnz3GFKzPxzJdPfGK\" crossorigin=\"anonymous\"></script>",
-    "tether_script": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/tether/1.4.7/js/tether.min.js\" integrity=\"sha384-CPFFlrdhp9pDDCqRqdTKNZ5oAHsnfnvHGt0CsRIeL5Gc7V/OkP1Y4w8zTxlV3mat\" crossorigin=\"anonymous\"></script>",
     "contributing_docs": "https://github.com/UCF/Athena-Framework/blob/master/CONTRIBUTING.md"
 }

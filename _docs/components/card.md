@@ -7,8 +7,6 @@ tags: components
 
 A **card** is a flexible and extensible content container. It includes options for headers and footers, a wide variety of content, contextual background colors, and powerful display options.
 
-If you're familiar with Bootstrap 3, cards replace its old panels, wells, and thumbnails. Similar functionality to those components is available as modifier classes for cards.
-
 
 ## Contents
 
@@ -17,14 +15,14 @@ If you're familiar with Bootstrap 3, cards replace its old panels, wells, and th
 
 ## Example
 
-Cards are built with as little markup and styles as possible, but still manage to deliver a ton of control and customization. Built with flexbox, they offer easy alignment and mix well with other Athena components.
+Cards are built with as little markup and styles as possible. Built with flexbox, they offer easy alignment and mix well with other Athena components. Cards have square corners and no margin by default, so use [spacing utilities]({{ '/utilities/spacing' | url }}) as needed.
 
-Below is an example of a basic card with mixed content and a fixed width. Cards have no fixed width to start, so they'll naturally fill the full width of its parent element. This is easily customized with our various [sizing options](#sizing).
+Below is a basic card with mixed content and a fixed width. Cards have no fixed width to start, so they naturally fill the full width of their parent element. See the [sizing options](#sizing) to change this.
 
-{% example html %}
+{% example %}
 <div class="card" style="width: 18rem;">
   <img class="card-img-top" data-src="holder.js/100px180/" alt="Card image cap">
-  <div class="card-block">
+  <div class="card-body">
     <h4 class="card-title">Card title</h4>
     <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
     <a href="#" class="btn btn-primary">Go somewhere</a>
@@ -32,33 +30,32 @@ Below is an example of a basic card with mixed content and a fixed width. Cards 
 </div>
 {% endexample %}
 
+
 ## Content types
 
-Cards support a wide variety of content, including images, text, list groups, links, and more. Below are examples of what's supported.
+Cards support a wide variety of content, including images, text, list groups, links, and more.
 
-### Blocks
+### Body
 
-The building block of a card is the `.card-block`. Use it whenever you need a padded section within a card.
+The building block of a card is the `.card-body`, which replaces v1's `.card-block`. Use it whenever you need a padded section within a card.
 
-{% example html %}
+{% example %}
 <div class="card">
-  <div class="card-block">
-    This is some text within a card block.
+  <div class="card-body">
+    This is some text within a card body.
   </div>
 </div>
 {% endexample %}
 
 ### Titles, text, and links
 
-Card titles are used by adding `.card-title` to a `<h*>` tag. In the same way, links are added and placed next to each other by adding `.card-link` to  a `<a>` tag.
+Add `.card-title` to an `<h*>` tag for a card title, and `.card-subtitle` for a subtitle. Add `.card-link` to `<a>` tags to place links next to each other.
 
-Subtitles are used by adding a `.card-subtitle` to a `<h*>` tag. If the `.card-title` and the `.card-subtitle` items are placed in a `.card-block` item, the card title and subtitle are aligned nicely.
-
-{% example html %}
+{% example %}
 <div class="card">
-  <div class="card-block">
+  <div class="card-body">
     <h4 class="card-title">Card title</h4>
-    <h6 class="card-subtitle mb-2 text-muted">Card subtitle</h6>
+    <h6 class="card-subtitle mb-2 text-body-secondary">Card subtitle</h6>
     <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
     <a href="#" class="card-link">Card link</a>
     <a href="#" class="card-link">Another link</a>
@@ -68,12 +65,12 @@ Subtitles are used by adding a `.card-subtitle` to a `<h*>` tag. If the `.card-t
 
 ### Images
 
-`.card-img-top` places an image to the top of the card. With `.card-text`, text can be added to the card. Text within `.card-text` can also be styled with the standard HTML tags.
+`.card-img-top` places an image at the top of the card. Add text with `.card-text`.
 
-{% example html %}
+{% example %}
 <div class="card">
   <img class="card-img-top" data-src="holder.js/100px180/?text=Image cap" alt="Card image cap">
-  <div class="card-block">
+  <div class="card-body">
     <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
   </div>
 </div>
@@ -83,33 +80,33 @@ Subtitles are used by adding a `.card-subtitle` to a `<h*>` tag. If the `.card-t
 
 Create lists of content in a card with a flush list group.
 
-{% example html %}
+{% example %}
 <div class="card">
   <ul class="list-group list-group-flush">
-    <li class="list-group-item">Cras justo odio</li>
-    <li class="list-group-item">Dapibus ac facilisis in</li>
-    <li class="list-group-item">Vestibulum at eros</li>
+    <li class="list-group-item">An item</li>
+    <li class="list-group-item">A second item</li>
+    <li class="list-group-item">A third item</li>
   </ul>
 </div>
 {% endexample %}
 
 ### Kitchen sink
 
-Mix and match multiple content types to create the card you need, or throw everything in there. Shown below are image styles, blocks, text styles, and a list group—all wrapped in a fixed-width card.
+Mix and match multiple content types to create the card you need. Shown below are image styles, card bodies, text styles, and a list group, all in a fixed-width card.
 
-{% example html %}
+{% example %}
 <div class="card" style="width: 18rem;">
   <img class="card-img-top" data-src="holder.js/100px180/?text=Image cap" alt="Card image cap">
-  <div class="card-block">
+  <div class="card-body">
     <h4 class="card-title">Card title</h4>
     <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
   </div>
   <ul class="list-group list-group-flush">
-    <li class="list-group-item">Cras justo odio</li>
-    <li class="list-group-item">Dapibus ac facilisis in</li>
-    <li class="list-group-item">Vestibulum at eros</li>
+    <li class="list-group-item">An item</li>
+    <li class="list-group-item">A second item</li>
+    <li class="list-group-item">A third item</li>
   </ul>
-  <div class="card-block">
+  <div class="card-body">
     <a href="#" class="card-link">Card link</a>
     <a href="#" class="card-link">Another link</a>
   </div>
@@ -120,12 +117,12 @@ Mix and match multiple content types to create the card you need, or throw every
 
 Add an optional header and/or footer within a card.
 
-{% example html %}
+{% example %}
 <div class="card">
   <div class="card-header">
     Featured
   </div>
-  <div class="card-block">
+  <div class="card-body">
     <h4 class="card-title">Special title treatment</h4>
     <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
     <a href="#" class="btn btn-primary">Go somewhere</a>
@@ -135,10 +132,10 @@ Add an optional header and/or footer within a card.
 
 Card headers can be styled by adding `.card-header` to `<h*>` elements.
 
-{% example html %}
+{% example %}
 <div class="card">
   <h3 class="card-header">Featured</h3>
-  <div class="card-block">
+  <div class="card-body">
     <h4 class="card-title">Special title treatment</h4>
     <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
     <a href="#" class="btn btn-primary">Go somewhere</a>
@@ -146,31 +143,37 @@ Card headers can be styled by adding `.card-header` to `<h*>` elements.
 </div>
 {% endexample %}
 
-{% example html %}
+v1's `.card-blockquote` is gone. Use a standard `.blockquote` inside the card body.
+
+{% example %}
 <div class="card">
   <div class="card-header">
     Quote
   </div>
-  <div class="card-block">
-    <blockquote class="card-blockquote">
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante.</p>
-      <footer>Someone famous in <cite title="Source Title">Source Title</cite></footer>
-    </blockquote>
+  <div class="card-body">
+    <figure class="mb-0">
+      <blockquote class="blockquote">
+        <p>A well-known quote, contained in a blockquote element.</p>
+      </blockquote>
+      <figcaption class="blockquote-footer mb-0">
+        Someone famous in <cite title="Source Title">Source Title</cite>
+      </figcaption>
+    </figure>
   </div>
 </div>
 {% endexample %}
 
-{% example html %}
+{% example %}
 <div class="card text-center">
   <div class="card-header">
     Featured
   </div>
-  <div class="card-block">
+  <div class="card-body">
     <h4 class="card-title">Special title treatment</h4>
     <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
     <a href="#" class="btn btn-primary">Go somewhere</a>
   </div>
-  <div class="card-footer text-muted">
+  <div class="card-footer text-body-secondary">
     2 days ago
   </div>
 </div>
@@ -185,11 +188,11 @@ Cards assume no specific `width` to start, so they'll be 100% wide unless otherw
 
 Using the grid, wrap cards in columns and rows as needed.
 
-{% example html %}
+{% example %}
 <div class="row">
-  <div class="col-sm-6">
+  <div class="col-sm-6 mb-3 mb-sm-0">
     <div class="card">
-      <div class="card-block">
+      <div class="card-body">
         <h3 class="card-title">Special title treatment</h3>
         <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
         <a href="#" class="btn btn-primary">Go somewhere</a>
@@ -198,7 +201,7 @@ Using the grid, wrap cards in columns and rows as needed.
   </div>
   <div class="col-sm-6">
     <div class="card">
-      <div class="card-block">
+      <div class="card-body">
         <h3 class="card-title">Special title treatment</h3>
         <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
         <a href="#" class="btn btn-primary">Go somewhere</a>
@@ -210,11 +213,11 @@ Using the grid, wrap cards in columns and rows as needed.
 
 ### Using utilities
 
-Use our handful of [available sizing utilities]({{ '/utilities/sizing' | url }}) to quickly set a card's width.
+Use the [sizing utilities]({{ '/utilities/sizing' | url }}) to set a card's width. Athena also provides responsive versions such as `.w-md-50`.
 
-{% example html %}
-<div class="card w-75">
-  <div class="card-block">
+{% example %}
+<div class="card w-75 mb-3">
+  <div class="card-body">
     <h3 class="card-title">Card title</h3>
     <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
     <a href="#" class="btn btn-primary">Button</a>
@@ -222,7 +225,7 @@ Use our handful of [available sizing utilities]({{ '/utilities/sizing' | url }})
 </div>
 
 <div class="card w-50">
-  <div class="card-block">
+  <div class="card-body">
     <h3 class="card-title">Card title</h3>
     <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
     <a href="#" class="btn btn-primary">Button</a>
@@ -234,9 +237,9 @@ Use our handful of [available sizing utilities]({{ '/utilities/sizing' | url }})
 
 Use custom CSS in your stylesheets or as inline styles to set a width.
 
-{% example html %}
+{% example %}
 <div class="card" style="width: 18rem;">
-  <div class="card-block">
+  <div class="card-body">
     <h3 class="card-title">Special title treatment</h3>
     <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
     <a href="#" class="btn btn-primary">Go somewhere</a>
@@ -247,27 +250,27 @@ Use custom CSS in your stylesheets or as inline styles to set a width.
 
 ## Text alignment
 
-You can quickly change the text alignment of any card—in its entirety or specific parts—with our [text align classes]({{ '/utilities/typography' | url }}#text-alignment).
+Change the text alignment of any card, in its entirety or specific parts, with the [text alignment classes]({{ '/utilities/typography' | url }}#text-alignment).
 
-{% example html %}
-<div class="card" style="width: 18rem;">
-  <div class="card-block">
+{% example %}
+<div class="card mb-3" style="width: 18rem;">
+  <div class="card-body">
     <h4 class="card-title">Special title treatment</h4>
     <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
     <a href="#" class="btn btn-primary">Go somewhere</a>
   </div>
 </div>
 
-<div class="card text-center" style="width: 18rem;">
-  <div class="card-block">
+<div class="card text-center mb-3" style="width: 18rem;">
+  <div class="card-body">
     <h4 class="card-title">Special title treatment</h4>
     <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
     <a href="#" class="btn btn-primary">Go somewhere</a>
   </div>
 </div>
 
-<div class="card text-right" style="width: 18rem;">
-  <div class="card-block">
+<div class="card text-end" style="width: 18rem;">
+  <div class="card-body">
     <h4 class="card-title">Special title treatment</h4>
     <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
     <a href="#" class="btn btn-primary">Go somewhere</a>
@@ -278,24 +281,24 @@ You can quickly change the text alignment of any card—in its entirety or speci
 
 ## Navigation
 
-Add some navigation to a card's header (or block) with Athena's [nav components]({{ '/components/navs' | url }}).
+Add navigation to a card's header (or body) with Athena's [nav components]({{ '/components/navs' | url }}).
 
-{% example html %}
+{% example %}
 <div class="card text-center">
   <div class="card-header">
     <ul class="nav nav-tabs card-header-tabs">
       <li class="nav-item">
-        <a class="nav-link active" href="#">Active</a>
+        <a class="nav-link active" aria-current="true" href="#">Active</a>
       </li>
       <li class="nav-item">
         <a class="nav-link" href="#">Link</a>
       </li>
       <li class="nav-item">
-        <a class="nav-link disabled" href="#">Disabled</a>
+        <a class="nav-link disabled" aria-disabled="true">Disabled</a>
       </li>
     </ul>
   </div>
-  <div class="card-block">
+  <div class="card-body">
     <h4 class="card-title">Special title treatment</h4>
     <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
     <a href="#" class="btn btn-primary">Go somewhere</a>
@@ -303,22 +306,22 @@ Add some navigation to a card's header (or block) with Athena's [nav components]
 </div>
 {% endexample %}
 
-{% example html %}
+{% example %}
 <div class="card text-center">
   <div class="card-header">
     <ul class="nav nav-pills card-header-pills">
       <li class="nav-item">
-        <a class="nav-link active" href="#">Active</a>
+        <a class="nav-link active" aria-current="true" href="#">Active</a>
       </li>
       <li class="nav-item">
         <a class="nav-link" href="#">Link</a>
       </li>
       <li class="nav-item">
-        <a class="nav-link disabled" href="#">Disabled</a>
+        <a class="nav-link disabled" aria-disabled="true">Disabled</a>
       </li>
     </ul>
   </div>
-  <div class="card-block">
+  <div class="card-body">
     <h4 class="card-title">Special title treatment</h4>
     <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
     <a href="#" class="btn btn-primary">Go somewhere</a>
@@ -329,26 +332,26 @@ Add some navigation to a card's header (or block) with Athena's [nav components]
 
 ## Images
 
-Cards include a few options for working with images. Choose from appending "image caps" at either end of a card, overlaying images with card content, or simply embedding the image in a card.
+Cards include a few options for working with images. Choose from appending "image caps" at either end of a card, overlaying images with card content, or embedding the image in a card.
 
 ### Image caps
 
-Similar to headers and footers, cards can include top and bottom "image caps"—images at the top or bottom of a card.
+Similar to headers and footers, cards can include top and bottom "image caps": images at the top or bottom of a card.
 
-{% example html %}
+{% example %}
 <div class="card mb-3">
   <img class="card-img-top" data-src="holder.js/100px180/" alt="Card image cap">
-  <div class="card-block">
+  <div class="card-body">
     <h4 class="card-title">Card title</h4>
     <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-    <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+    <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
   </div>
 </div>
 <div class="card">
-  <div class="card-block">
+  <div class="card-body">
     <h4 class="card-title">Card title</h4>
     <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-    <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+    <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
   </div>
   <img class="card-img-bottom" data-src="holder.js/100px180/" alt="Card image cap">
 </div>
@@ -356,43 +359,23 @@ Similar to headers and footers, cards can include top and bottom "image caps"—
 
 ### Image overlays (using media backgrounds)
 
-Cards are also compatible with Athena's [media backgrounds]({{ '/utilities/media-backgrounds' | url }}) utility classes for image overlays. You may need to add a `min-height` value or extra vertical padding to the card to achieve the desired card height.
+Cards work with Athena's [media backgrounds]({{ '/utilities/media-backgrounds' | url }}) for image overlays. Add `.text-bg-dark` (or `data-bs-theme="dark"`) so the text stays readable while the image loads. You may need a `min-height` or extra vertical padding to get the card height you want.
 
-<div class="card card-inverse media-background-container">
-  <img class="media-background object-fit-cover" src="//via.placeholder.com/767x280" alt="Card image">
+{% example %}
+<div class="card text-bg-dark media-background-container mb-3">
+  <img class="media-background object-fit-cover" data-src="holder.js/800x280?theme=gray" alt="">
   <div class="pt-3 pb-5 px-3">
     <h4 class="card-title">Card title</h4>
     <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-    <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+    <p class="card-text"><small>Last updated 3 mins ago</small></p>
   </div>
 </div>
+{% endexample %}
 
-<div class="card card-inverse media-background-container">
-  <picture>
-    <source class="media-background object-fit-cover" srcset="//via.placeholder.com/1920x1080/" media="(min-width: 1800px)">
-    <source class="media-background object-fit-cover" srcset="//via.placeholder.com/500x300/" media="(max-width: 500px)">
-    <img class="media-background object-fit-cover" src="//via.placeholder.com/1000x720/" alt="">
-  </picture>
-  <div class="pt-3 pb-5 px-3">
-    <h4 class="card-title">Card title</h4>
-    <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-    <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
-  </div>
-</div>
+The same pattern works with a `<picture>` element for art-directed images:
 
 {% highlight 'html' %}
-<!-- with <img> media background -->
-<div class="card card-inverse media-background-container">
-  <img class="media-background object-fit-cover" src="..." alt="Card image">
-  <div class="pt-3 pb-5 px-3">
-    <h4 class="card-title">Card title</h4>
-    <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-    <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
-  </div>
-</div>
-
-<!-- with <picture> media background -->
-<div class="card card-inverse media-background-container">
+<div class="card text-bg-dark media-background-container">
   <picture>
     <source class="media-background object-fit-cover" srcset="..." media="(min-width: ...)">
     <source class="media-background object-fit-cover" srcset="..." media="(max-width: ...)">
@@ -401,286 +384,180 @@ Cards are also compatible with Athena's [media backgrounds]({{ '/utilities/media
   <div class="pt-3 pb-5 px-3">
     <h4 class="card-title">Card title</h4>
     <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-    <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
   </div>
 </div>
 {% endhighlight %}
 
-While the `.card-img-overlay` class is carried over from Bootstrap into Athena, we strongly recommend _against_ using it as overlaid text is absolutely-positioned and not responsive.
+Bootstrap's `.card-img-overlay` is still available, but we recommend against it: the overlaid text is absolutely positioned and can overflow the image on small screens.
 
 
 ## Card styles
 
 Cards include various options for customizing their backgrounds, borders, and color.
 
-### Inverted text
+### Background and color
 
-By default, cards use dark text and assume a light background. You can apply "inverted" dark styles using the `.card-inverse` class.
+Use the `.text-bg-{color}` helpers to set a card's background and a matching accessible text color. These replace v1's `.card-{color}` and `.card-inverse` classes.
 
-Note that Athena's inverted card behavior differs from Bootstrap 4--instead of providing just white text overrides, the `.card-inverse` class behaves like another contextual background variant (with black background applied).
-
-{% example html %}
-<div class="card card-inverse">
-  <div class="card-block">
-    <h3 class="card-title">Special title treatment</h3>
-    <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
-    <a href="#" class="btn btn-primary">Go somewhere</a>
+{% example %}
+<div class="card text-bg-primary mb-3" style="max-width: 18rem;">
+  <div class="card-header">Header</div>
+  <div class="card-body">
+    <h4 class="card-title">Primary card title</h4>
+    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+  </div>
+</div>
+<div class="card text-bg-secondary mb-3" style="max-width: 18rem;">
+  <div class="card-header">Header</div>
+  <div class="card-body">
+    <h4 class="card-title">Secondary card title</h4>
+    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+  </div>
+</div>
+<div class="card text-bg-default mb-3" style="max-width: 18rem;">
+  <div class="card-header">Header</div>
+  <div class="card-body">
+    <h4 class="card-title">Default card title</h4>
+    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+  </div>
+</div>
+<div class="card text-bg-success mb-3" style="max-width: 18rem;">
+  <div class="card-header">Header</div>
+  <div class="card-body">
+    <h4 class="card-title">Success card title</h4>
+    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+  </div>
+</div>
+<div class="card text-bg-info mb-3" style="max-width: 18rem;">
+  <div class="card-header">Header</div>
+  <div class="card-body">
+    <h4 class="card-title">Info card title</h4>
+    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+  </div>
+</div>
+<div class="card text-bg-warning mb-3" style="max-width: 18rem;">
+  <div class="card-header">Header</div>
+  <div class="card-body">
+    <h4 class="card-title">Warning card title</h4>
+    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+  </div>
+</div>
+<div class="card text-bg-danger mb-3" style="max-width: 18rem;">
+  <div class="card-header">Header</div>
+  <div class="card-body">
+    <h4 class="card-title">Danger card title</h4>
+    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+  </div>
+</div>
+<div class="card text-bg-light mb-3" style="max-width: 18rem;">
+  <div class="card-header">Header</div>
+  <div class="card-body">
+    <h4 class="card-title">Light card title</h4>
+    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+  </div>
+</div>
+<div class="card text-bg-dark" style="max-width: 18rem;">
+  <div class="card-header">Header</div>
+  <div class="card-body">
+    <h4 class="card-title">Dark card title</h4>
+    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
   </div>
 </div>
 {% endexample %}
 
-### Background variants
-
-Cards include their own variant classes for quickly changing the `background-color` and `border-color` of a card. Athena also applies the correct text colors for you automatically based on these variant classes.
-
-{% example html %}
-<div class="card card-default mb-3 text-center">
-  <div class="card-block">
-    <h4 class="card-title">Card title</h4>
-    <h6 class="card-subtitle mb-2">Card subtitle</h6>
-    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-    <a href="#" class="card-link">Card link</a>
-    <a href="#" class="card-link">Another link</a>
-  </div>
-</div>
-<div class="card card-primary mb-3 text-center">
-  <div class="card-block">
-    <h4 class="card-title">Card title</h4>
-    <h6 class="card-subtitle mb-2">Card subtitle</h6>
-    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-    <a href="#" class="card-link">Card link</a>
-    <a href="#" class="card-link">Another link</a>
-  </div>
-</div>
-<div class="card card-secondary mb-3 text-center">
-  <div class="card-block">
-    <h4 class="card-title">Card title</h4>
-    <h6 class="card-subtitle mb-2">Card subtitle</h6>
-    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-    <a href="#" class="card-link">Card link</a>
-    <a href="#" class="card-link">Another link</a>
-  </div>
-</div>
-<div class="card card-complementary mb-3 text-center">
-  <div class="card-block">
-    <h4 class="card-title">Card title</h4>
-    <h6 class="card-subtitle mb-2">Card subtitle</h6>
-    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-    <a href="#" class="card-link">Card link</a>
-    <a href="#" class="card-link">Another link</a>
-  </div>
-</div>
-<div class="card card-inverse mb-3 text-center">
-  <div class="card-block">
-    <h4 class="card-title">Card title</h4>
-    <h6 class="card-subtitle mb-2">Card subtitle</h6>
-    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-    <a href="#" class="card-link">Card link</a>
-    <a href="#" class="card-link">Another link</a>
-  </div>
-</div>
-<div class="card card-success mb-3 text-center">
-    <div class="card-block">
-    <h4 class="card-title">Card title</h4>
-    <h6 class="card-subtitle mb-2">Card subtitle</h6>
-    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-    <a href="#" class="card-link">Card link</a>
-    <a href="#" class="card-link">Another link</a>
-    </div>
-</div>
-<div class="card card-info mb-3 text-center">
-    <div class="card-block">
-    <h4 class="card-title">Card title</h4>
-    <h6 class="card-subtitle mb-2">Card subtitle</h6>
-    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-    <a href="#" class="card-link">Card link</a>
-    <a href="#" class="card-link">Another link</a>
-    </div>
-</div>
-<div class="card card-warning mb-3 text-center">
-    <div class="card-block">
-    <h4 class="card-title">Card title</h4>
-    <h6 class="card-subtitle mb-2">Card subtitle</h6>
-    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-    <a href="#" class="card-link">Card link</a>
-    <a href="#" class="card-link">Another link</a>
-    </div>
-</div>
-<div class="card card-danger mb-3 text-center">
-    <div class="card-block">
-    <h4 class="card-title">Card title</h4>
-    <h6 class="card-subtitle mb-2">Card subtitle</h6>
-    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-    <a href="#" class="card-link">Card link</a>
-    <a href="#" class="card-link">Another link</a>
-    </div>
-</div>
-<div class="card card-faded text-center">
-    <div class="card-block">
-    <h4 class="card-title">Card title</h4>
-    <h6 class="card-subtitle mb-2">Card subtitle</h6>
-    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-    <a href="#" class="card-link">Card link</a>
-    <a href="#" class="card-link">Another link</a>
-    </div>
-</div>
-{% endexample %}
+For a dark card whose links, buttons, and form controls also switch to their dark-mode styles, add `data-bs-theme="dark"` to the card.
 
 {% include callout-warning-color-assistive-technologies.md %}
 
-### Outline cards
+### Border
 
-In need of a colored card, but not the hefty background colors they bring? Replace the default modifier classes with the `.card-outline-*` ones to style just the `border-color` of a card.
+Use the [border utilities]({{ '/utilities/borders' | url }}) to change only a card's `border-color`. These replace v1's `.card-outline-{color}` classes. Add text color utilities to the card or its parts as needed. Remember that gold text fails contrast on white: use `.text-primary-emphasis`, not `.text-primary`.
 
-{% example html %}
-<div class="card card-outline-default mb-3 text-center">
-  <div class="card-block">
-    <h4 class="card-title">Card title</h4>
-    <h6 class="card-subtitle mb-2">Card subtitle</h6>
+{% example %}
+<div class="card border-primary mb-3" style="max-width: 18rem;">
+  <div class="card-header">Header</div>
+  <div class="card-body">
+    <h4 class="card-title text-primary-emphasis">Primary card title</h4>
     <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-    <a href="#" class="card-link">Card link</a>
-    <a href="#" class="card-link">Another link</a>
   </div>
 </div>
-<div class="card card-outline-primary mb-3 text-center">
-  <div class="card-block">
-    <h4 class="card-title">Card title</h4>
-    <h6 class="card-subtitle mb-2">Card subtitle</h6>
+<div class="card border-secondary mb-3" style="max-width: 18rem;">
+  <div class="card-header">Header</div>
+  <div class="card-body">
+    <h4 class="card-title">Secondary card title</h4>
     <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-    <a href="#" class="card-link">Card link</a>
-    <a href="#" class="card-link">Another link</a>
   </div>
 </div>
-<div class="card card-outline-secondary mb-3 text-center">
-  <div class="card-block">
-    <h4 class="card-title">Card title</h4>
-    <h6 class="card-subtitle mb-2">Card subtitle</h6>
+<div class="card border-default mb-3" style="max-width: 18rem;">
+  <div class="card-header">Header</div>
+  <div class="card-body">
+    <h4 class="card-title">Default card title</h4>
     <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-    <a href="#" class="card-link">Card link</a>
-    <a href="#" class="card-link">Another link</a>
   </div>
 </div>
-<div class="card card-outline-complementary mb-3 text-center">
-  <div class="card-block">
-    <h4 class="card-title">Card title</h4>
-    <h6 class="card-subtitle mb-2">Card subtitle</h6>
+<div class="card border-success mb-3" style="max-width: 18rem;">
+  <div class="card-header">Header</div>
+  <div class="card-body">
+    <h4 class="card-title">Success card title</h4>
     <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-    <a href="#" class="card-link">Card link</a>
-    <a href="#" class="card-link">Another link</a>
   </div>
 </div>
-<div class="card card-outline-success mb-3 text-center">
-  <div class="card-block">
-    <h4 class="card-title">Card title</h4>
-    <h6 class="card-subtitle mb-2">Card subtitle</h6>
+<div class="card border-danger" style="max-width: 18rem;">
+  <div class="card-header">Header</div>
+  <div class="card-body">
+    <h4 class="card-title">Danger card title</h4>
     <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-    <a href="#" class="card-link">Card link</a>
-    <a href="#" class="card-link">Another link</a>
-  </div>
-</div>
-<div class="card card-outline-info mb-3 text-center">
-  <div class="card-block">
-    <h4 class="card-title">Card title</h4>
-    <h6 class="card-subtitle mb-2">Card subtitle</h6>
-    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-    <a href="#" class="card-link">Card link</a>
-    <a href="#" class="card-link">Another link</a>
-  </div>
-</div>
-<div class="card card-outline-warning mb-3 text-center">
-  <div class="card-block">
-    <h4 class="card-title">Card title</h4>
-    <h6 class="card-subtitle mb-2">Card subtitle</h6>
-    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-    <a href="#" class="card-link">Card link</a>
-    <a href="#" class="card-link">Another link</a>
-  </div>
-</div>
-<div class="card card-outline-danger text-center">
-  <div class="card-block">
-    <h4 class="card-title">Card title</h4>
-    <h6 class="card-subtitle mb-2">Card subtitle</h6>
-    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-    <a href="#" class="card-link">Card link</a>
-    <a href="#" class="card-link">Another link</a>
   </div>
 </div>
 {% endexample %}
 
-Like with buttons, inverted outline styles are also available for use against dark backgrounds:
+### Inverse outline cards
 
-{% example html %}
-<div class="bg-inverse p-2">
-  <div class="card card-outline-i-default mb-3 text-center">
-    <div class="card-block">
-      <h4 class="card-title">Card title</h4>
-      <h6 class="card-subtitle mb-2">Card subtitle</h6>
+For outlined cards against a dark background, use Athena's `.card-outline-i-{color}` classes. They give the card a transparent background, a colored border, and white text, including the header, footer, and any flush list group. They are available for primary, default, success, info, warning, and danger.
+
+{% example %}
+<div class="bg-secondary p-3">
+  <div class="card card-outline-i-primary mb-3" style="max-width: 18rem;">
+    <div class="card-header">Header</div>
+    <div class="card-body">
+      <h4 class="card-title">Primary card title</h4>
       <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
       <a href="#" class="card-link">Card link</a>
-      <a href="#" class="card-link">Another link</a>
     </div>
   </div>
-  <div class="card card-outline-i-primary mb-3 text-center">
-    <div class="card-block">
-      <h4 class="card-title">Card title</h4>
-      <h6 class="card-subtitle mb-2">Card subtitle</h6>
+  <div class="card card-outline-i-default mb-3" style="max-width: 18rem;">
+    <div class="card-header">Header</div>
+    <div class="card-body">
+      <h4 class="card-title">Default card title</h4>
       <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-      <a href="#" class="card-link">Card link</a>
-      <a href="#" class="card-link">Another link</a>
     </div>
   </div>
-  <div class="card card-outline-inverse mb-3 text-center">
-    <div class="card-block">
-      <h4 class="card-title">Card title</h4>
-      <h6 class="card-subtitle mb-2">Card subtitle</h6>
+  <div class="card card-outline-i-success mb-3" style="max-width: 18rem;">
+    <div class="card-header">Header</div>
+    <div class="card-body">
+      <h4 class="card-title">Success card title</h4>
       <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-      <a href="#" class="card-link">Card link</a>
-      <a href="#" class="card-link">Another link</a>
     </div>
   </div>
-  <div class="card card-outline-i-complementary mb-3 text-center">
-    <div class="card-block">
-      <h4 class="card-title">Card title</h4>
-      <h6 class="card-subtitle mb-2">Card subtitle</h6>
+  <div class="card card-outline-i-info mb-3" style="max-width: 18rem;">
+    <div class="card-header">Header</div>
+    <div class="card-body">
+      <h4 class="card-title">Info card title</h4>
       <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-      <a href="#" class="card-link">Card link</a>
-      <a href="#" class="card-link">Another link</a>
     </div>
   </div>
-  <div class="card card-outline-i-success mb-3 text-center">
-    <div class="card-block">
-      <h4 class="card-title">Card title</h4>
-      <h6 class="card-subtitle mb-2">Card subtitle</h6>
+  <div class="card card-outline-i-warning mb-3" style="max-width: 18rem;">
+    <div class="card-header">Header</div>
+    <div class="card-body">
+      <h4 class="card-title">Warning card title</h4>
       <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-      <a href="#" class="card-link">Card link</a>
-      <a href="#" class="card-link">Another link</a>
     </div>
   </div>
-  <div class="card card-outline-i-info mb-3 text-center">
-    <div class="card-block">
-      <h4 class="card-title">Card title</h4>
-      <h6 class="card-subtitle mb-2">Card subtitle</h6>
+  <div class="card card-outline-i-danger" style="max-width: 18rem;">
+    <div class="card-header">Header</div>
+    <div class="card-body">
+      <h4 class="card-title">Danger card title</h4>
       <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-      <a href="#" class="card-link">Card link</a>
-      <a href="#" class="card-link">Another link</a>
-    </div>
-  </div>
-  <div class="card card-outline-i-warning mb-3 text-center">
-    <div class="card-block">
-      <h4 class="card-title">Card title</h4>
-      <h6 class="card-subtitle mb-2">Card subtitle</h6>
-      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-      <a href="#" class="card-link">Card link</a>
-      <a href="#" class="card-link">Another link</a>
-    </div>
-  </div>
-  <div class="card card-outline-i-danger text-center">
-    <div class="card-block">
-      <h4 class="card-title">Card title</h4>
-      <h6 class="card-subtitle mb-2">Card subtitle</h6>
-      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-      <a href="#" class="card-link">Card link</a>
-      <a href="#" class="card-link">Another link</a>
     </div>
   </div>
 </div>
@@ -689,230 +566,164 @@ Like with buttons, inverted outline styles are also available for use against da
 
 ## Card layout
 
-In addition to styling the content within cards, Athena includes a few options for laying out series of cards. For the time being, **these layout options are not yet responsive**.
+Cards can be laid out with card groups or with the grid. Card decks (`.card-deck`) and card columns (`.card-columns`) were removed in Bootstrap 5; use the grid patterns below instead.
 
 ### Card groups
 
-Use card groups to render cards as a single, attached element with equal width and height columns. Card groups use `display: flex;` to achieve their uniform sizing.
+Use card groups to render cards as a single, attached element with equal width and height columns. Card groups stack until the `sm` breakpoint.
 
-{% example html %}
+{% example %}
 <div class="card-group">
   <div class="card">
     <img class="card-img-top" data-src="holder.js/100px180/" alt="Card image cap">
-    <div class="card-block">
+    <div class="card-body">
       <h4 class="card-title">Card title</h4>
       <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-      <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+      <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
     </div>
   </div>
   <div class="card">
     <img class="card-img-top" data-src="holder.js/100px180/" alt="Card image cap">
-    <div class="card-block">
+    <div class="card-body">
       <h4 class="card-title">Card title</h4>
       <p class="card-text">This card has supporting text below as a natural lead-in to additional content.</p>
-      <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+      <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
     </div>
   </div>
   <div class="card">
     <img class="card-img-top" data-src="holder.js/100px180/" alt="Card image cap">
-    <div class="card-block">
+    <div class="card-body">
       <h4 class="card-title">Card title</h4>
       <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This card has even longer content than the first to show that equal height action.</p>
-      <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+      <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
     </div>
   </div>
 </div>
 {% endexample %}
 
-When using card groups with footers, their content will automatically line up.
+When using card groups with footers, their content automatically lines up.
 
-{% example html %}
+{% example %}
 <div class="card-group">
   <div class="card">
     <img class="card-img-top" data-src="holder.js/100px180/" alt="Card image cap">
-    <div class="card-block">
+    <div class="card-body">
       <h4 class="card-title">Card title</h4>
       <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
     </div>
     <div class="card-footer">
-      <small class="text-muted">Last updated 3 mins ago</small>
+      <small class="text-body-secondary">Last updated 3 mins ago</small>
     </div>
   </div>
   <div class="card">
     <img class="card-img-top" data-src="holder.js/100px180/" alt="Card image cap">
-    <div class="card-block">
+    <div class="card-body">
       <h4 class="card-title">Card title</h4>
       <p class="card-text">This card has supporting text below as a natural lead-in to additional content.</p>
     </div>
     <div class="card-footer">
-      <small class="text-muted">Last updated 3 mins ago</small>
+      <small class="text-body-secondary">Last updated 3 mins ago</small>
     </div>
   </div>
   <div class="card">
     <img class="card-img-top" data-src="holder.js/100px180/" alt="Card image cap">
-    <div class="card-block">
+    <div class="card-body">
       <h4 class="card-title">Card title</h4>
       <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This card has even longer content than the first to show that equal height action.</p>
     </div>
     <div class="card-footer">
-      <small class="text-muted">Last updated 3 mins ago</small>
+      <small class="text-body-secondary">Last updated 3 mins ago</small>
     </div>
   </div>
 </div>
 {% endexample %}
 
-### Card decks
+### Grid cards
 
-Need a set of equal width and height cards that aren't attached to one another? Use card decks.
+Use the grid and its [`.row-cols-*` classes]({{ '/layout/grid' | url }}) to control how many cards appear per row. This replaces v1's card decks: cards are separated by gutters instead of being attached. Here, `.row-cols-1` lays out one card per row, and `.row-cols-md-3` switches to three per row from the `md` breakpoint up. Add `.h-100` to the cards to make them equal height.
 
-{% example html %}
-<div class="card-deck">
-  <div class="card">
-    <img class="card-img-top" data-src="holder.js/100px200/" alt="Card image cap">
-    <div class="card-block">
-      <h4 class="card-title">Card title</h4>
-      <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-      <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+{% example %}
+<div class="row row-cols-1 row-cols-md-3 g-4">
+  <div class="col">
+    <div class="card h-100">
+      <img class="card-img-top" data-src="holder.js/100px180/" alt="Card image cap">
+      <div class="card-body">
+        <h4 class="card-title">Card title</h4>
+        <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+      </div>
+      <div class="card-footer">
+        <small class="text-body-secondary">Last updated 3 mins ago</small>
+      </div>
     </div>
   </div>
-  <div class="card">
-    <img class="card-img-top" data-src="holder.js/100px200/" alt="Card image cap">
-    <div class="card-block">
-      <h4 class="card-title">Card title</h4>
-      <p class="card-text">This card has supporting text below as a natural lead-in to additional content.</p>
-      <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+  <div class="col">
+    <div class="card h-100">
+      <img class="card-img-top" data-src="holder.js/100px180/" alt="Card image cap">
+      <div class="card-body">
+        <h4 class="card-title">Card title</h4>
+        <p class="card-text">This card has supporting text below as a natural lead-in to additional content.</p>
+      </div>
+      <div class="card-footer">
+        <small class="text-body-secondary">Last updated 3 mins ago</small>
+      </div>
     </div>
   </div>
-  <div class="card">
-    <img class="card-img-top" data-src="holder.js/100px200/" alt="Card image cap">
-    <div class="card-block">
-      <h4 class="card-title">Card title</h4>
-      <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This card has even longer content than the first to show that equal height action.</p>
-      <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+  <div class="col">
+    <div class="card h-100">
+      <img class="card-img-top" data-src="holder.js/100px180/" alt="Card image cap">
+      <div class="card-body">
+        <h4 class="card-title">Card title</h4>
+        <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This card has even longer content than the first to show that equal height action.</p>
+      </div>
+      <div class="card-footer">
+        <small class="text-body-secondary">Last updated 3 mins ago</small>
+      </div>
     </div>
   </div>
 </div>
 {% endexample %}
 
-Just like with card groups, card footers in decks will automatically line up.
+Change to `.row-cols-md-2` and the cards wrap two per row.
 
-{% example html %}
-<div class="card-deck">
-  <div class="card">
-    <img class="card-img-top" data-src="holder.js/100px180/" alt="Card image cap">
-    <div class="card-block">
-      <h4 class="card-title">Card title</h4>
-      <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-    </div>
-    <div class="card-footer">
-      <small class="text-muted">Last updated 3 mins ago</small>
-    </div>
-  </div>
-  <div class="card">
-    <img class="card-img-top" data-src="holder.js/100px180/" alt="Card image cap">
-    <div class="card-block">
-      <h4 class="card-title">Card title</h4>
-      <p class="card-text">This card has supporting text below as a natural lead-in to additional content.</p>
-    </div>
-    <div class="card-footer">
-      <small class="text-muted">Last updated 3 mins ago</small>
+{% example %}
+<div class="row row-cols-1 row-cols-md-2 g-4">
+  <div class="col">
+    <div class="card">
+      <img class="card-img-top" data-src="holder.js/100px180/" alt="Card image cap">
+      <div class="card-body">
+        <h4 class="card-title">Card title</h4>
+        <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content.</p>
+      </div>
     </div>
   </div>
-  <div class="card">
-    <img class="card-img-top" data-src="holder.js/100px180/" alt="Card image cap">
-    <div class="card-block">
-      <h4 class="card-title">Card title</h4>
-      <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This card has even longer content than the first to show that equal height action.</p>
+  <div class="col">
+    <div class="card">
+      <img class="card-img-top" data-src="holder.js/100px180/" alt="Card image cap">
+      <div class="card-body">
+        <h4 class="card-title">Card title</h4>
+        <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content.</p>
+      </div>
     </div>
-    <div class="card-footer">
-      <small class="text-muted">Last updated 3 mins ago</small>
+  </div>
+  <div class="col">
+    <div class="card">
+      <img class="card-img-top" data-src="holder.js/100px180/" alt="Card image cap">
+      <div class="card-body">
+        <h4 class="card-title">Card title</h4>
+        <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card">
+      <img class="card-img-top" data-src="holder.js/100px180/" alt="Card image cap">
+      <div class="card-body">
+        <h4 class="card-title">Card title</h4>
+        <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content.</p>
+      </div>
     </div>
   </div>
 </div>
 {% endexample %}
 
-### Card columns
-
-Cards can be organized into [Masonry](http://masonry.desandro.com)-like columns with just CSS by wrapping them in `.card-columns`. Cards are built with CSS `column` properties instead of flexbox for easier alignment. Cards are ordered from top to bottom and left to right.
-
-**Heads up!** Your mileage with card columns may vary. To prevent cards breaking across columns, we must set them to `display: inline-block` as `column-break-inside: avoid` isn't a bulletproof solution yet.
-
-{% example html %}
-<div class="card-columns">
-  <div class="card">
-    <img class="card-img-top" data-src="holder.js/100px160/" alt="Card image cap">
-    <div class="card-block">
-      <h4 class="card-title">Card title that wraps to a new line</h4>
-      <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-    </div>
-  </div>
-  <div class="card p-3">
-    <blockquote class="card-block card-blockquote">
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante.</p>
-      <footer>
-        <small class="text-muted">
-          Someone famous in <cite title="Source Title">Source Title</cite>
-        </small>
-      </footer>
-    </blockquote>
-  </div>
-  <div class="card">
-    <img class="card-img-top" data-src="holder.js/100px160/" alt="Card image cap">
-    <div class="card-block">
-      <h4 class="card-title">Card title</h4>
-      <p class="card-text">This card has supporting text below as a natural lead-in to additional content.</p>
-      <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
-    </div>
-  </div>
-  <div class="card card-inverse card-primary p-3 text-center">
-    <blockquote class="card-blockquote">
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat.</p>
-      <footer>
-        <small>
-          Someone famous in <cite title="Source Title">Source Title</cite>
-        </small>
-      </footer>
-    </blockquote>
-  </div>
-  <div class="card text-center">
-    <div class="card-block">
-      <h4 class="card-title">Card title</h4>
-      <p class="card-text">This card has supporting text below as a natural lead-in to additional content.</p>
-      <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
-    </div>
-  </div>
-  <div class="card">
-    <img class="card-img" data-src="holder.js/100px260/" alt="Card image">
-  </div>
-  <div class="card p-3 text-right">
-    <blockquote class="card-blockquote">
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante.</p>
-      <footer>
-        <small class="text-muted">
-          Someone famous in <cite title="Source Title">Source Title</cite>
-        </small>
-      </footer>
-    </blockquote>
-  </div>
-  <div class="card">
-    <div class="card-block">
-      <h4 class="card-title">Card title</h4>
-      <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This card has even longer content than the first to show that equal height action.</p>
-      <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
-    </div>
-  </div>
-</div>
-{% endexample %}
-
-Card columns can also be extended and customized with some additional code. Shown below is an extension of the `.card-columns` class using the same CSS we use—CSS columns— to generate a set of responsive tiers for changing the number of columns.
-
-{% highlight 'scss' %}
-.card-columns {
-  @include media-breakpoint-only(lg) {
-    column-count: 4;
-  }
-  @include media-breakpoint-only(xl) {
-    column-count: 5;
-  }
-}
-{% endhighlight %}
+v1's CSS-column "masonry" layout (`.card-columns`) has no direct replacement in Bootstrap 5. See the [migration guide]({{ '/migration' | url }}).

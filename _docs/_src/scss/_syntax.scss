@@ -2,3 +2,40 @@
 
 .language-bash::before { color: #009; content: "$ "; user-select: none; }
 .language-powershell::before { color: #009; content: "PM> "; user-select: none; }
+
+// Darken the GitHub theme's token colors so code samples meet 4.5:1 on the
+// docs' light gray code background.
+.hljs-comment,
+.hljs-meta { color: #57606a; }
+.hljs-keyword,
+.hljs-meta .hljs-keyword,
+.hljs-doctag,
+.hljs-template-tag,
+.hljs-template-variable,
+.hljs-type,
+.hljs-variable.language_ { color: #b31d28; }
+.hljs-name,
+.hljs-quote,
+.hljs-selector-tag,
+.hljs-selector-pseudo { color: #1a6b2d; }
+.hljs-attr,
+.hljs-attribute,
+.hljs-literal,
+.hljs-number,
+.hljs-operator,
+.hljs-variable,
+.hljs-selector-attr,
+.hljs-selector-class,
+.hljs-selector-id { color: #0550ae; }
+.hljs-title,
+.hljs-title.class_,
+.hljs-title.function_ { color: #6639ba; }
+.hljs-string,
+.hljs-regexp { color: #0a3069; }
+.hljs-built_in,
+.hljs-symbol { color: #953800; }
+
+// Let the focusable <pre> scroll, rather than highlight.js's inner <code>.
+pre code.hljs {
+  overflow-x: visible;
+}

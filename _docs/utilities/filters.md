@@ -1,15 +1,11 @@
 ---
 layout: docs
 title: Filters
+description: Apply sepia, grayscale, brightness, and blur effects to images with Athena's filter classes.
 tags: utilities
 ---
 
-Apply unique effects to images using Athena's built-in filter classes.
-
-{% callout 'warning' %}
-## Not compatible with IE 11
-Note that CSS filters are not compatible with and will have no effect in IE 11.
-{% endcallout %}
+Athena's filter classes apply CSS filter effects to images and other elements. Filters are an Athena addition; Bootstrap 5 doesn't include them.
 
 
 ## Contents
@@ -17,33 +13,35 @@ Note that CSS filters are not compatible with and will have no effect in IE 11.
 {:toc}
 
 
-## Base Filters
+## Base filters
 
 ### Sepia
 
-{% example html %}
-<img src="https://unsplash.it/255/255" class="filter-sepia">
+{% example %}
+<img src="https://picsum.photos/id/1011/255/255" class="filter-sepia" alt="Sample photo with a sepia filter">
 {% endexample %}
 
 ### Grayscale
 
-{% example html %}
-<img src="https://unsplash.it/255/255" class="filter-grayscale">
+{% example %}
+<img src="https://picsum.photos/id/1011/255/255" class="filter-grayscale" alt="Sample photo with a grayscale filter">
 {% endexample %}
 
 ### Brightness
 
-{% example html %}
-<img src="https://unsplash.it/255/255" class="filter-brightness">
+{% example %}
+<img src="https://picsum.photos/id/1011/255/255" class="filter-brightness" alt="Sample photo with a brightness filter">
 {% endexample %}
 
 ### Blur
 
-{% example html %}
-<img src="https://unsplash.it/255/255" class="filter-blur">
+{% example %}
+<img src="https://picsum.photos/id/1011/255/255" class="filter-blur" alt="Sample photo with a blur filter">
 {% endexample %}
 
+A filter on an element makes it the containing block for absolutely positioned children, which can affect [stretched links]({{ '/utilities/stretched-links' | url }}#identifying-the-containing-block).
 
-## State Change Filter Overrides
 
-By combining a filter and [state classes]({{ '/utilities/states' | url }}), you can transition between filters on hover, active, and focus. Filter changes on state change (including parent/child element state changes) are documented in further detail in our [state class documentation]({{ '/utilities/states' | url }}).
+## State change filter overrides
+
+Combine a filter with [state classes]({{ '/utilities/states' | url }}) to change filters on hover, focus, and active states, including when a parent element changes state. See the [state class documentation]({{ '/utilities/states' | url }}#filters) for examples.

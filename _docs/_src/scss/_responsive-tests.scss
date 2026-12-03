@@ -14,7 +14,7 @@
 .responsive-utilities th small {
   display: block;
   font-weight: normal;
-  color: #999;
+  color: $gray-600;
 }
 .responsive-utilities tbody th {
   font-weight: normal;
@@ -23,7 +23,7 @@
   text-align: center;
 }
 .responsive-utilities .is-visible {
-  color: #468847;
+  color: $black;
   background-color: #dff0d8 !important;
 }
 .responsive-utilities .is-hidden {
@@ -52,7 +52,7 @@
 .hidden-on {
   .col-6 {
     > .not-visible {
-      color: #999;
+      color: $gray-600;
       border: 1px solid #ddd;
     }
   }
@@ -61,7 +61,7 @@
 .hidden-on {
   .col-6 {
     .visible {
-      color: #468847;
+      color: $black;
       background-color: #dff0d8;
       border: 1px solid #d6e9c6;
     }

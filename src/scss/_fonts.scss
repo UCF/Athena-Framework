@@ -1,77 +1,66 @@
 //
-// Base fonts for minimum required fallback font support.
+// Web fonts
 //
-// NOTE: the fallback font's weights are intentionally used at different registered
-// weights here to make up for Montserrat and Gotham's weight differences.
+// The UCF brand's web typefaces, self-hosted from the files in src/fonts.
+// All three are licensed under the SIL Open Font License (see OFL.txt in each
+// font directory), which permits self-hosting. The brand's print typefaces,
+// Gotham and URW DIN Condensed, are licensed through Adobe Fonts and must not
+// be self-hosted; Athena does not ship them.
 //
-
-// Sans-serif - Book
-@font-face {
-  @include build-font-face('UCF Sans Serif Alt', 'ucf-sans-serif-alt', 'ucfsansserifalt-medium-webfont', normal, 400);
-}
-
-// Sans-serif - Bold
-@font-face {
-  @include build-font-face('UCF Sans Serif Alt', 'ucf-sans-serif-alt', 'ucfsansserifalt-bold-webfont', normal, 700);
-}
-
-
+// - Oswald: headlines and display type
+// - Montserrat: body and interface text
+// - Roboto Mono: specifications, data, figure notes and very short captions
 //
-// Extended weights for the fallback sans-serif webfont family.
-//
-// NOTE: the fallback font's weights are intentionally used at different registered
-// weights here to make up for Montserrat and Gotham's weight differences.
+// Each family is a variable font split into Latin and Latin Extended subsets;
+// browsers download a subset only when the page uses characters in its range.
 //
 
-// Light
+// Montserrat - Latin Extended, normal
 @font-face {
-  @include build-font-face('UCF Sans Serif Alt', 'ucf-sans-serif-alt', 'ucfsansserifalt-light-webfont', normal, 300);
+  @include build-font-face('Montserrat', 'montserrat', 'montserrat-latin-ext-wght-normal', normal, 100 900, 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF');
 }
 
-// Medium
+// Montserrat - Latin, normal
 @font-face {
-  @include build-font-face('UCF Sans Serif Alt', 'ucf-sans-serif-alt', 'ucfsansserifalt-semibold-webfont', normal, 500);
+  @include build-font-face('Montserrat', 'montserrat', 'montserrat-latin-wght-normal', normal, 100 900, 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD');
 }
 
-// Black
+// Montserrat - Latin Extended, italic
 @font-face {
-  @include build-font-face('UCF Sans Serif Alt', 'ucf-sans-serif-alt', 'ucfsansserifalt-extrabold-webfont', normal, 800);
+  @include build-font-face('Montserrat', 'montserrat', 'montserrat-latin-ext-wght-italic', italic, 100 900, 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF');
 }
 
-// Ultra
+// Montserrat - Latin, italic
 @font-face {
-  @include build-font-face('UCF Sans Serif Alt', 'ucf-sans-serif-alt', 'ucfsansserifalt-black-webfont', normal, 900);
+  @include build-font-face('Montserrat', 'montserrat', 'montserrat-latin-wght-italic', italic, 100 900, 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD');
 }
 
-
-//
-// Additional slab-serif and condensed fallback font family support.
-//
-// (Athena's fallback for its choice serif font is Georgia, which does not need
-// a custom import since it is a system font.)
-//
-
-// Condensed - Regular
+// Oswald - Latin Extended, normal
 @font-face {
-  @include build-font-face('UCF Condensed Alt', 'ucf-condensed-alt', 'ucfcondensedalt-regular-webfont', normal, 400);
+  @include build-font-face('Oswald', 'oswald', 'oswald-latin-ext-wght-normal', normal, 200 700, 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF');
 }
 
-// Condensed - Italic
+// Oswald - Latin, normal
 @font-face {
-  @include build-font-face('UCF Condensed Alt', 'ucf-condensed-alt', 'ucfcondensedalt-italic-webfont', italic, 400);
+  @include build-font-face('Oswald', 'oswald', 'oswald-latin-wght-normal', normal, 200 700, 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD');
 }
 
-// Slab Serif - Regular
+// Roboto Mono - Latin Extended, normal
 @font-face {
-  @include build-font-face('UCF Slab Serif Alt', 'tulia', 'tulia_regular-webfont', normal, 400);
+  @include build-font-face('Roboto Mono', 'roboto-mono', 'roboto-mono-latin-ext-wght-normal', normal, 100 700, 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF');
 }
 
-// Slab Serif - Italic
+// Roboto Mono - Latin, normal
 @font-face {
-  @include build-font-face('UCF Slab Serif Alt', 'tulia', 'tulia_italic-webfont', italic, 400);
+  @include build-font-face('Roboto Mono', 'roboto-mono', 'roboto-mono-latin-wght-normal', normal, 100 700, 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD');
 }
 
-// Slab Serif - Bold
+// Roboto Mono - Latin Extended, italic
 @font-face {
-  @include build-font-face('UCF Slab Serif Alt', 'tulia', 'tulia_bold-webfont', normal, 700);
+  @include build-font-face('Roboto Mono', 'roboto-mono', 'roboto-mono-latin-ext-wght-italic', italic, 100 700, 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF');
+}
+
+// Roboto Mono - Latin, italic
+@font-face {
+  @include build-font-face('Roboto Mono', 'roboto-mono', 'roboto-mono-latin-wght-italic', italic, 100 700, 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD');
 }

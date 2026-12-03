@@ -1,29 +1,44 @@
-a {
-  text-decoration: $link-decoration;
-
-  @include hover-focus-active {
-    text-decoration: $link-hover-decoration;
-  }
-}
+// Reset - Athena
+//
+// Opinionated element resets applied on top of Bootstrap's Reboot.
 
 a,
 button {
-  // Add transitions on link hover.
-  @if ($enable-transitions) {
+  @if $enable-transitions {
     transition: $link-transition;
   }
 
-  // Modify default focus outlines globally.
-  &:not([disabled]) {
-    &:focus {
-      outline: $focus-outline;
-    }
-
-    &:hover,
-    &:active {
-      outline: none;
-    }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
+}
+
+// Athena uses a visible outline for keyboard focus everywhere, instead of
+// Bootstrap's per-component box-shadow focus rings.
+a,
+button,
+[tabindex],
+.btn,
+.btn-close,
+.form-control,
+.form-select,
+.form-check-input,
+.form-range {
+  &:focus-visible {
+    outline: $focus-outline;
+    outline-offset: $focus-outline-offset;
+  }
+}
+
+// Links on dark surfaces use Horizon Blue
+.bg-secondary,
+.bg-dark,
+.text-bg-secondary,
+.text-bg-dark {
+  --#{$prefix}link-color: #{$link-color-dark};
+  --#{$prefix}link-color-rgb: #{to-rgb($link-color-dark)};
+  --#{$prefix}link-hover-color: #{$link-hover-color-dark};
+  --#{$prefix}link-hover-color-rgb: #{to-rgb($link-hover-color-dark)};
 }
 
 // Force unitalicized text
@@ -31,11 +46,9 @@ cite {
   font-style: normal;
 }
 
-// Opinionated font family reset on elements affected by Bootstrap's resets.
-button,
-input,
-optgroup,
-select,
-textarea {
-  font-family: $font-family-base;
+// Bootstrap 5.3 updates `--bs-body-color` inside a `[data-bs-theme]` element
+// but doesn't apply it, so text in a nested dark section stays black. Apply
+// the theme's text color to any element that sets a color mode.
+[data-bs-theme] {
+  color: var(--#{$prefix}body-color);
 }

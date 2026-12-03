@@ -6,7 +6,7 @@ tags: getting-started
 date: 2020-01-05 # for ordering purposes only
 ---
 
-Athena includes a handful of JavaScript code, mostly inherited from Bootstrap, to help bring some of our components to life. Learn more about how to include it, our data and programmatic API options, and more.
+Athena's JavaScript is Bootstrap 5.3's plugins plus a small amount of Athena's own code, bundled into a single file. Learn how to include it and how to use its data attribute and programmatic APIs.
 
 
 ## Contents
@@ -14,105 +14,93 @@ Athena includes a handful of JavaScript code, mostly inherited from Bootstrap, t
 {:toc}
 
 
+## What's included
+
+`framework.min.js` bundles these Bootstrap plugins, along with [Popper](https://popper.js.org/) for positioning dropdowns, popovers and tooltips:
+
+- Alert, Button, Collapse, Dropdown, Modal, Offcanvas, Popover, ScrollSpy, Tab, Toast and Tooltip
+
+Athena intentionally leaves out Bootstrap's carousel. The UCF brand guidelines prohibit rotating sliders and carousels.
+
+Athena adds one behavior of its own: **keyboard navigation between related collapse toggles.** In an [accordion]({{ '/components/accordion' | url }}), or any group of collapse toggles whose targets share a `data-bs-parent`, the up and down arrow keys move focus between toggles and Home and End jump to the first and last.
+
+
 ## Dependencies
 
-Athena depends on [jQuery](https://jquery.com/) and [Tether](http://tether.io/). This means jQuery and Tether must be included **before** Athena's JavaScript file. [Consult our `package.json`](https://github.com/UCF/Athena-Framework/blob/master/package.json) to see which versions of jQuery and Tether are supported.
+None. Athena v2 does not require jQuery, and Popper is bundled. Don't load Bootstrap's own JavaScript or a separate copy of Popper alongside Athena.
 
-Note that Athena provides some additional polyfills out-of-the-box ([Stickyfill](https://github.com/wilddeer/stickyfill), [objectFitPolyfill](https://github.com/constancecchen/object-fit-polyfill)) to ensure cross-browser compatibility across all components. These polyfills should not be included in your projects separately to avoid potential naming conflicts.
+{% callout 'info' %}
+#### jQuery is optional and deprecated
+If jQuery happens to be on the page, Bootstrap also registers each plugin with it (for example, `$('#myModal').modal('show')`). This bridge exists for older code only. It is not documented further, and it goes away in Athena v3, when Bootstrap 6 drops it.
+{% endcallout %}
 
 
 ## Data attributes
 
-Nearly all of Athena's JavaScript can be enabled and configured through HTML alone with data attributes (our preferred way of using JavaScript functionality). Be sure to **only use one set of data attributes on a single element** (e.g., you cannot trigger a tooltip and modal from the same button.)
+Most of Athena's JavaScript can be enabled and configured through HTML alone, using `data-bs-*` attributes. This is the preferred way to use it.
 
-However, in some situations it may be desirable to disable this functionality. To disable the data attribute API for Bootstrap plugins, unbind all events on the document namespaced with `data-api` like so:
-
-{% highlight 'js' %}
-$(document).off('.data-api')
+{% highlight 'html' %}
+<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#myModal">
+  Launch modal
+</button>
 {% endhighlight %}
 
-Alternatively, to target a specific Bootstrap plugin, just include the plugin's name as a namespace along with the data-api namespace like this:
+Only use **one set of data attributes on a single element.** For example, you can't trigger a tooltip and a modal from the same button; wrap the button in another element instead.
 
-{% highlight 'js' %}
-$(document).off('.alert.data-api')
-{% endhighlight %}
-
-
-## Events
-
-Athena provides custom events for most components' unique actions. Generally, these come in an infinitive and past participle form - where the infinitive (ex. `show`) is triggered at the start of an event, and its past participle form (ex. `shown`) is triggered on the completion of an action.
-
-All infinitive events provide [`preventDefault()`](https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault) functionality. This provides the ability to stop the execution of an action before it starts.
-
-{% highlight 'js' %}
-$('#myModal').on('show.bs.modal', function (e) {
-  if (!data) return e.preventDefault() // stops modal from being shown
-})
-{% endhighlight %}
-
-Because most of Athena's JavaScript is copied over directly from Bootstrap, you'll still see `bs.` suffixes after these event names.
+{% callout 'warning' %}
+#### v1 attributes don't work in v2
+Athena v1 used `data-toggle`, `data-target`, `data-dismiss` and so on. v2 requires the `data-bs-` prefix. Sites that can't update their markup right away can load the optional [v1 compatibility shim]({{ '/migration' | url }}#compatibility-layer).
+{% endcallout %}
 
 
 ## Programmatic API
 
-In addition to data attributes, most of Athena's JavaScript functionality is also accessible through the JavaScript API. All public APIs are single, chainable methods, and return the collection acted upon.
-
-{% callout 'info' %}
-<strong>Note: Programmatic API applies to plugins ported from Bootstrap only.</strong> Athena-specific plugins (`mediaBackground` and `stickyTop`) don't currently expose a constructor, `noConflict` method, version number or have any configurable options.
-{% endcallout %}
+Every plugin is available on the global `bootstrap` object. Create an instance with the plugin's constructor, or get an existing one with `getInstance()` or `getOrCreateInstance()`:
 
 {% highlight 'js' %}
-$('.btn.danger').button('toggle').addClass('fat')
+const modalElement = document.getElementById('myModal');
+const modal = bootstrap.Modal.getOrCreateInstance(modalElement, { keyboard: false });
+modal.show();
 {% endhighlight %}
 
-All methods should accept an optional options object, a string which targets a particular method, or nothing (which initiates default behavior):
+Options can also be set with data attributes; options passed in JavaScript take precedence.
+
+### Opt-in plugins
+
+For performance reasons, tooltips and popovers are not initialized automatically. Initialize them yourself:
 
 {% highlight 'js' %}
-$('#myModal').modal()                      // initialized with defaults
-$('#myModal').modal({ keyboard: false })   // initialized with no keyboard
-$('#myModal').modal('show')                // initializes and invokes show immediately
+document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => new bootstrap.Tooltip(el));
+document.querySelectorAll('[data-bs-toggle="popover"]').forEach((el) => new bootstrap.Popover(el));
 {% endhighlight %}
 
-Each plugin from Bootstrap also exposes its raw constructor on a `Constructor` property: `$.fn.popover.Constructor`. If you'd like to get a particular plugin instance, retrieve it directly from an element: `$('[rel="popover"]').data('popover')`.
+### Asynchronous methods
 
-### Default settings
-You can change the default settings for a Bootstrap plugin by modifying the plugin's `Constructor.DEFAULTS` object:
+Methods that start a transition, such as `show()` and `hide()`, return immediately, before the transition finishes. Listen for the corresponding event (for example `shown.bs.modal`) to act once it completes.
+
+
+## Events
+
+Most plugins fire events at the start and end of their actions: an infinitive form (`show`) when an action starts and a past participle form (`shown`) when it finishes. Infinitive events support [`preventDefault()`](https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault), which stops the action before it starts.
 
 {% highlight 'js' %}
-$.fn.modal.Constructor.DEFAULT.keyboard = false // changes default for the modal plugin's `keyboard` option to false
+const myModal = document.getElementById('myModal');
+
+myModal.addEventListener('show.bs.modal', (event) => {
+  if (!data) {
+    event.preventDefault(); // stops the modal from being shown
+  }
+});
 {% endhighlight %}
 
-### No conflict
 
-Sometimes it is necessary to use Athena's JavaScript with other UI frameworks. In these circumstances, namespace collisions can occasionally occur. If this happens, you may call `.noConflict` on the Bootstrap plugin you wish to revert the value of.
+## Sanitizer
 
-{% highlight 'js' %}
-var AthenaButton = $.fn.button.noConflict() // return $.fn.button to previously assigned value
-$.fn.AthenaBtn = AthenaButton            // give $().AthenaBtn the Athena functionality
-{% endhighlight %}
-
-### Version numbers
-
-The version of each of jQuery plugin ported from Bootstrap can be accessed via the `VERSION` property of the plugin's constructor. For example, for the tooltip plugin:
-
-{% highlight 'js' %}
-$.fn.tooltip.Constructor.VERSION // => "{{ package.version }}"
-{% endhighlight %}
-
-Note that these version numbers will correspond to the version of Bootstrap that they are ported from, _not_ the current version of the Athena Framework!
+Tooltips and popovers sanitize any HTML passed to them using Bootstrap's built-in allow list. See [Bootstrap's sanitizer documentation](https://getbootstrap.com/docs/5.3/getting-started/javascript/#sanitizer) to adjust it.
 
 
-## No special fallbacks when JavaScript is disabled
+## When JavaScript is disabled
 
-Athena's components that depend on JavaScript logic don't fall back particularly gracefully when JavaScript is disabled. If you care about the user experience in this case, use [`<noscript>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/noscript) to explain the situation (and how to re-enable JavaScript) to your users, and/or add your own custom fallbacks.
+Components that depend on JavaScript don't fall back gracefully when it's disabled. If that matters for your audience, use [`<noscript>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/noscript) to explain the situation, and/or provide your own fallbacks.
 
-{% callout 'warning' %}
-### Third-party libraries
-
-**Athena does not officially support third-party JavaScript libraries** like Prototype or jQuery UI. Despite `.noConflict` and namespaced events, there may be compatibility problems that you need to fix on your own.
-{% endcallout %}
-
-
-## Transitions
-
-Transition.js, a Bootstrap plugin already in Athena's JavaScript, is a basic helper for `transitionEnd` events as well as a CSS transition emulator. It's used by the other Bootstrap plugins to check for CSS transition support and to catch hanging transitions.
+For full details of each plugin's options, methods and events, see the page for that component and [Bootstrap's JavaScript documentation](https://getbootstrap.com/docs/5.3/getting-started/javascript/).

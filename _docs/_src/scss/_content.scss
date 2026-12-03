@@ -32,7 +32,7 @@
 
   > pre,
   .highlight {
-    background: $gray-lightest;
+    background: $gray-100;
     padding: 1.5rem;
 
     code {
@@ -64,7 +64,7 @@
       > tr {
         > th,
         > td {
-          padding: $table-cell-padding;
+          padding: $table-cell-padding-y;
           vertical-align: top;
           border: 1px solid $table-border-color;
 
@@ -113,7 +113,7 @@
 
     li {
       @extend .nav-item;
-      border-left: 3px solid $gray-lighter;
+      border-left: 3px solid $gray-200;
 
       &:not(:last-of-type) {
         padding-bottom: .25rem;

@@ -1,0 +1,20 @@
+//
+// Colored link utilities (Athena adjustment)
+//
+// Bootstrap's `.link-{color}` utilities use the raw theme color, which fails
+// contrast on white for Bold Gold and the light state colors (e.g. 1.83:1
+// for gold). Athena points them at the `-text-emphasis` colors instead, which
+// meet 4.5:1 on light surfaces and switch automatically in dark mode.
+//
+
+@each $color, $value in $theme-colors {
+  .link-#{$color} {
+    color: var(--#{$prefix}#{$color}-text-emphasis) !important;
+    text-decoration-color: currentColor !important;
+
+    &:hover,
+    &:focus {
+      color: var(--#{$prefix}#{$color}-text-emphasis) !important;
+    }
+  }
+}

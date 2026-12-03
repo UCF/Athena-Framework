@@ -1,27 +1,76 @@
-// Base utilities
-@import 'bootstrap/utilities/align';
-@import 'bootstrap/utilities/background';
-@import 'bootstrap/utilities/borders';
-@import 'bootstrap/utilities/clearfix';
-@import 'bootstrap/utilities/display';
-@import 'bootstrap/utilities/flex';
-@import 'bootstrap/utilities/float';
-// NOTE: We exclude this file in favor of our own in Athena
-// @import 'bootstrap/utilities/position';
-@import 'utilities/position';
-@import 'bootstrap/utilities/screenreaders';
-// NOTE: We exclude this file in favor of our own in Athena
-// @import 'bootstrap/utilities/sizing';
-@import 'utilities/sizing';
-@import 'bootstrap/utilities/spacing';
-@import 'bootstrap/utilities/text';
-@import 'bootstrap/utilities/visibility';
+// Utilities - Athena
+//
+// Additions to Bootstrap's utilities API. Imported after Bootstrap's
+// utilities map and before `bootstrap/scss/utilities/api`, which generates
+// every class below. Utilities that can't be expressed through the API
+// (hover states, multi-property helpers) live in src/scss/utilities/.
 
-// Custom Athena utilities
-@import 'utilities/background';
-@import 'utilities/media-background';
-@import 'utilities/text';
-@import 'utilities/state';
-@import 'utilities/filter';
-@import 'utilities/pointer-events';
-@import 'utilities/stretched-link';
+// Square corners: drop the pill and circle radius utilities.
+$utilities: map-merge(
+  $utilities,
+  (
+    'rounded': map-merge(
+      map-get($utilities, 'rounded'),
+      (values: map-remove(map-get(map-get($utilities, 'rounded'), 'values'), circle, pill))
+    ),
+    'rounded-top': map-merge(
+      map-get($utilities, 'rounded-top'),
+      (values: map-remove(map-get(map-get($utilities, 'rounded-top'), 'values'), circle, pill))
+    ),
+    'rounded-end': map-merge(
+      map-get($utilities, 'rounded-end'),
+      (values: map-remove(map-get(map-get($utilities, 'rounded-end'), 'values'), circle, pill))
+    ),
+    'rounded-bottom': map-merge(
+      map-get($utilities, 'rounded-bottom'),
+      (values: map-remove(map-get(map-get($utilities, 'rounded-bottom'), 'values'), circle, pill))
+    ),
+    'rounded-start': map-merge(
+      map-get($utilities, 'rounded-start'),
+      (values: map-remove(map-get(map-get($utilities, 'rounded-start'), 'values'), circle, pill))
+    ),
+    // Responsive width, height and max sizes, as in Athena v1
+    'width': map-merge(map-get($utilities, 'width'), (responsive: true)),
+    'height': map-merge(map-get($utilities, 'height'), (responsive: true)),
+    'max-width': map-merge(
+      map-get($utilities, 'max-width'),
+      (
+        responsive: true,
+        values: (100: 100%, none: none)
+      )
+    ),
+    'max-height': map-merge(
+      map-get($utilities, 'max-height'),
+      (
+        responsive: true,
+        values: (100: 100%, none: none)
+      )
+    ),
+    'font-weight': map-merge(
+      map-get($utilities, 'font-weight'),
+      (
+        values: map-merge(map-get(map-get($utilities, 'font-weight'), 'values'), (black: $font-weight-black))
+      )
+    ),
+    'letter-spacing': (
+      property: letter-spacing,
+      class: letter-spacing,
+      values: $letter-spacing
+    ),
+    'athena-line-height': (
+      property: line-height,
+      class: line-height,
+      values: $line-height
+    ),
+    'text-transform-none': (
+      property: text-transform,
+      class: text-transform,
+      values: (none: none)
+    ),
+    'text-underline': (
+      property: text-decoration,
+      class: text,
+      values: (underline: underline)
+    )
+  )
+);

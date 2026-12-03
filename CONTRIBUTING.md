@@ -140,14 +140,15 @@ Adhere to the [mdo Code Guide](http://codeguide.co/#css) for basic CSS formattin
 
 Use [CSS-Tricks' Sass Style Guide](https://css-tricks.com/sass-style-guide/) for Sass-specific features (e.g. order of extends, mixin inclusions, etc in a ruleset).
 
-- Declaration order: declarations should be in alphabetical order.
+- Declaration order: declarations should be in alphabetical order. Stylelint enforces this and the rest of Athena's Sass conventions (see `.stylelintrc.json`); run `npx gulp scss-lint`.
 - Selectors: all selectors in a ruleset should be on their own line.
-- All generated color pallettes and font sizes/weights should comply with [WCAG 2.0 AA contrast guidelines](https://www.w3.org/TR/WCAG20/#visual-audio-contrast) in their default state.  Components and utilities with hover/focus/active states should try to comply with these contrast requirements whenever possible.
-- Except in rare cases, don't remove default `:focus` styles (via e.g. `outline: none;`) without providing alternative styles. See [this A11Y Project post](http://a11yproject.com/posts/never-remove-css-outlines/) for more details.
+- Brand values (colors, font stacks, corner radii) belong in `src/scss/_athena-tokens.scss` and nowhere else. Don't hard-code hex values in component or utility partials.
+- Don't import Bootstrap files from Athena partials. Only `framework.scss` and `_config.scss` import Bootstrap; this keeps the eventual move to Bootstrap 6 and Sass modules contained.
+- All generated color palettes and font sizes/weights should comply with [WCAG 2.1 AA contrast guidelines](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html) in their default state: 4.5:1 for body text, 3:1 for large text and interface components. Components and utilities with hover/focus/active states should comply whenever possible.
+- Except in rare cases, don't remove default `:focus` styles (via e.g. `outline: none;`) without providing alternative styles. See [this A11Y Project post](https://www.a11yproject.com/posts/never-remove-css-outlines/) for more details.
 
 ### JS
 
-[Adhere to the jQuery Coding Standards and Best Practices](http://lab.abhinayrathore.com/jquery-standards/).
-
-- 2 spaces (no tabs)
-- Don't use [jQuery event alias convenience methods](https://github.com/jquery/jquery/blob/master/src/event/alias.js) (such as `$().focus()`). Instead, use [`$().trigger(eventType, ...)`](https://api.jquery.com/trigger/) or [`$().on(eventType, ...)`](https://api.jquery.com/on/), depending on whether you're firing an event or listening for an event. (For example, `$().trigger('focus')` or `$().on('focus', function (event) { /* handle focus event */ })`) We do this to be compatible with custom builds of jQuery where the event aliases module has been excluded.
+- Write plain ES modules; Athena v2 has no jQuery dependency. Don't add one.
+- 2 spaces (no tabs). ESLint enforces Athena's conventions (see `.eslintrc.json`); run `npx gulp es-lint`.
+- Use Bootstrap's own plugins and APIs where they exist rather than reimplementing behavior, and keep Athena-specific modules in `src/js/athena/`.

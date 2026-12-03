@@ -1,4 +1,40 @@
-@include filter-effect(sepia, $filter-sepia);
-@include filter-effect(grayscale, $filter-grayscale);
-@include filter-effect(brightness, $filter-brightness);
-@include filter-effect(blur, $filter-blur);
+//
+// Image filter utilities (Athena)
+//
+// Each filter gets a base class, a hover class, and a child class that
+// responds to hover on a `.hover-parent` ancestor.
+//
+
+$athena-filters: (
+  sepia: $filter-sepia,
+  grayscale: $filter-grayscale,
+  brightness: $filter-brightness,
+  blur: $filter-blur
+) !default;
+
+@each $name, $filter in $athena-filters {
+  .filter-#{$name} {
+    filter: $filter;
+    transition: $transition-filter;
+  }
+
+  .hover-filter-#{$name} {
+    transition: $transition-filter;
+
+    @include hover-focus-active() {
+      filter: $filter;
+    }
+  }
+
+  .hover-child-filter-#{$name} {
+    transition: $transition-filter;
+  }
+
+  .hover-parent {
+    @include hover-focus-active() {
+      .hover-child-filter-#{$name} {
+        filter: $filter;
+      }
+    }
+  }
+}

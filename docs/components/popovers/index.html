@@ -17,20 +17,20 @@
     
 
     <link href="/Athena-Framework/favicon.ico" rel="shortcut icon" type="image/x-icon">
-    <link rel="stylesheet" href="/Athena-Framework/static/css/docs.min.css?v=1.3.2">
+    <link rel="stylesheet" href="/Athena-Framework/static/css/docs.min.css?v=2.0.0-alpha.1">
     <link rel="canonical" href="https://ucf.github.io/Athena-Framework/components/popovers/">
   </head>
 
   <body class="docs">
-    <nav class="navbar navbar-toggleable-md navbar-inverse bg-inverse">
+    <nav class="navbar navbar-expand-lg bg-secondary" data-bs-theme="dark">
       <div class="container">
         <a class="navbar-brand" href="/Athena-Framework/">Athena Framework</a>
-        <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
+        <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-text">Menu</span>
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="main-nav">
-          <nav class="navbar-nav ml-auto mb-2 mb-lg-0">
+          <nav class="navbar-nav ms-auto mb-2 mb-lg-0">
             <a class="nav-link active" href="/Athena-Framework/getting-started/quick-start">
               Documentation
             </a>
@@ -41,24 +41,24 @@
               Migration
             </a>
           </nav>
-          <form class="afd-search form-inline ml-lg-4">
-            <label for="afd-search-input" class="sr-only">Search the Athena Framework documentation</label>
-            <input type="search" class="form-control form-control-search" id="afd-search-input" placeholder="Search..." autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-owns="afd-search-results">
-            <div class="dropdown-menu" id="afd-search-results"></div>
+          <form class="afd-search d-flex ms-lg-4" role="search">
+            <label for="afd-search-input" class="visually-hidden">Search the Athena Framework documentation</label>
+            <input type="search" class="form-control form-control-search" id="afd-search-input" placeholder="Search..." autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="afd-search-results" aria-expanded="false">
+            <div class="dropdown-menu" id="afd-search-results" role="listbox" aria-label="Search results"></div>
           </form>
         </div>
       </div>
     </nav>
 
 
-<header class="header bg-inverse">
+<header class="header" data-bs-theme="dark">
   <div class="container">
     <h1 class="display-4 heading-underline mb-4">Popovers</h1>
     <div class="row">
       <div class="col-xl-10">
-        <span class="lead font-slab-serif">
+        <span class="lead">
           
-            Documentation and examples for adding Bootstrap popovers, like those found in iOS, to any element on your site.
+            Documentation and examples for adding popovers, like those found in iOS, to any element on your site.
           
         </span>
       </div>
@@ -67,17 +67,17 @@
 </header>
 
 <main>
-  <div class="navbar-light bg-primary hidden-md-up">
+  <div class="navbar bg-primary d-md-none">
     <div class="container d-flex flex-column align-items-end">
-      <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#afd-toc" aria-controls="afd-toc" aria-expanded="false" aria-label="Toggle documentation navigation">
-        <span class="navbar-toggler-text">Documentation<span class="sr-only"> Menu</span></span>
+      <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#afd-toc" aria-controls="afd-toc" aria-expanded="false" aria-label="Toggle documentation navigation">
+        <span class="navbar-toggler-text">Documentation<span class="visually-hidden"> Menu</span></span>
         <span class="navbar-toggler-icon"></span>
       </button>
     </div>
   </div>
   <article class="container">
     <div class="row">
-      <div class="col-md-4 push-md-8 pt-3 pt-md-5 pl-lg-5">
+      <div class="col-md-4 order-md-last pt-3 pt-md-5 ps-lg-5">
         <div id="afd-toc" class="collapse d-md-block mb-4">
   <nav class="afd-links">
     
@@ -90,14 +90,14 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link " href="#sidenav-getting-started" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-getting-started">
+            <a class="afd-toc-link " href="#sidenav-getting-started" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-getting-started">
                 Getting Started
-                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
             </a>
 
             
 
-            <div class="ml-4 collapse afd-sidenav " id="sidenav-getting-started">
+            <div class="ms-4 collapse afd-sidenav " id="sidenav-getting-started">
                 <ul class="nav d-flex flex-column">
                     
                         
@@ -193,14 +193,14 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link " href="#sidenav-layout" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-layout">
+            <a class="afd-toc-link " href="#sidenav-layout" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-layout">
                 Layout
-                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
             </a>
 
             
 
-            <div class="ml-4 collapse afd-sidenav " id="sidenav-layout">
+            <div class="ms-4 collapse afd-sidenav " id="sidenav-layout">
                 <ul class="nav d-flex flex-column">
                     
                         
@@ -263,14 +263,14 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link " href="#sidenav-content" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-content">
+            <a class="afd-toc-link " href="#sidenav-content" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-content">
                 Content
-                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
             </a>
 
             
 
-            <div class="ml-4 collapse afd-sidenav " id="sidenav-content">
+            <div class="ms-4 collapse afd-sidenav " id="sidenav-content">
                 <ul class="nav d-flex flex-column">
                     
                         
@@ -369,21 +369,32 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link active" href="#sidenav-components" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-components">
+            <a class="afd-toc-link active" href="#sidenav-components" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-components">
                 Components
-                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
             </a>
 
             
                 
             
 
-            <div class="ml-4 collapse afd-sidenav show" id="sidenav-components">
+            <div class="ms-4 collapse afd-sidenav show" id="sidenav-components">
                 <ul class="nav d-flex flex-column">
                     
                         
                     
 
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/components/accordion/">
+                                Accordion
+                            </a>
+                        </li>
                     
                         
                         
@@ -546,7 +557,18 @@
 
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/components/navs/">
-                                Navs
+                                Navs and tabs
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/components/offcanvas/">
+                                Offcanvas
                             </a>
                         </li>
                     
@@ -558,6 +580,17 @@
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/components/pagination/">
                                 Pagination
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/components/placeholders/">
+                                Placeholders
                             </a>
                         </li>
                     
@@ -602,6 +635,28 @@
                         
 
                         <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/components/spinners/">
+                                Spinners
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/components/toasts/">
+                                Toasts
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/components/tooltips/">
                                 Tooltips
                             </a>
@@ -619,14 +674,14 @@
         
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link " href="#sidenav-utilities" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-utilities">
+            <a class="afd-toc-link " href="#sidenav-utilities" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-utilities">
                 Utilities
-                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
             </a>
 
             
 
-            <div class="ml-4 collapse afd-sidenav " id="sidenav-utilities">
+            <div class="ms-4 collapse afd-sidenav " id="sidenav-utilities">
                 <ul class="nav d-flex flex-column">
                     
                         
@@ -662,7 +717,7 @@
 
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/close-icon/">
-                                Close icon
+                                Close button
                             </a>
                         </li>
                     
@@ -685,17 +740,6 @@
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/display-property/">
                                 Display property
-                            </a>
-                        </li>
-                    
-                        
-                        
-
-                        
-
-                        <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/utilities/embeds/">
-                                Embeds
                             </a>
                         </li>
                     
@@ -749,6 +793,17 @@
                         
 
                         <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/utilities/link-utilities/">
+                                Link utilities
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/media-backgrounds/">
                                 Media Backgrounds
                             </a>
@@ -760,8 +815,19 @@
                         
 
                         <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/utilities/opacity/">
+                                Opacity
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/pointer-events/">
-                                Pointer Events
+                                Pointer events
                             </a>
                         </li>
                     
@@ -782,8 +848,8 @@
                         
 
                         <li class="nav-item">
-                            <a class="nav-link " href="/Athena-Framework/utilities/screenreaders/">
-                                Screenreaders
+                            <a class="nav-link " href="/Athena-Framework/utilities/embeds/">
+                                Ratios
                             </a>
                         </li>
                     
@@ -806,6 +872,17 @@
                         <li class="nav-item">
                             <a class="nav-link " href="/Athena-Framework/utilities/spacing/">
                                 Spacing
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/utilities/stacks/">
+                                Stacks
                             </a>
                         </li>
                     
@@ -864,6 +941,28 @@
                             </a>
                         </li>
                     
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/utilities/screenreaders/">
+                                Visually hidden content
+                            </a>
+                        </li>
+                    
+                        
+                        
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link " href="/Athena-Framework/utilities/z-index/">
+                                Z-index
+                            </a>
+                        </li>
+                    
                 </ul>
             </div>
         </div>
@@ -874,128 +973,151 @@
 </div>
 
       </div>
-      <div class="col-md-8 pull-md-4 pt-3 pt-md-5 afd-content">
+      <div class="col-md-8 pt-3 pt-md-5 afd-content">
         <p>Add small overlay content, like those found in iOS, to any element for housing secondary information.</p>
 <h2 id="contents" tabindex="-1">Contents <a class="header-anchor" href="#contents"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
-<nav class="table-of-contents"><ul><li><a href="#contents">Contents </a></li><li><a href="#overview">Overview </a></li><li><a href="#example-enable-popovers-everywhere">Example: Enable popovers everywhere </a></li><li><a href="#example-using-the-container-option">Example: Using the container option </a></li><li><a href="#static-popover">Static popover </a></li><li><a href="#live-demo">Live demo </a><ul><li><a href="#four-directions">Four directions </a></li><li><a href="#dismiss-on-next-click">Dismiss on next click </a></li></ul></li><li><a href="#usage">Usage </a><ul><li><a href="#options">Options </a></li><li><a href="#methods">Methods </a><ul><li><a href="#popover-options">$().popover(options) </a></li><li><a href="#popover-show">.popover(&#39;show&#39;) </a></li><li><a href="#popover-hide">.popover(&#39;hide&#39;) </a></li><li><a href="#popover-toggle">.popover(&#39;toggle&#39;) </a></li><li><a href="#popover-dispose">.popover(&#39;dispose&#39;) </a></li></ul></li><li><a href="#events">Events </a></li></ul></li></ul></nav><h2 id="overview" tabindex="-1">Overview <a class="header-anchor" href="#overview"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
-<p>Things to know when using popovers:</p>
+<nav class="table-of-contents"><ul><li><a href="#contents">Contents </a></li><li><a href="#overview">Overview </a></li><li><a href="#examples">Examples </a><ul><li><a href="#enable-popovers">Enable popovers </a></li><li><a href="#live-demo">Live demo </a></li><li><a href="#static-popover">Static popover </a></li><li><a href="#four-directions">Four directions </a></li><li><a href="#custom-container">Custom container </a></li><li><a href="#dismiss-on-next-click">Dismiss on next click </a></li><li><a href="#disabled-elements">Disabled elements </a></li></ul></li><li><a href="#usage">Usage </a><ul><li><a href="#options">Options </a></li><li><a href="#methods">Methods </a></li><li><a href="#events">Events </a></li></ul></li></ul></nav><h2 id="overview" tabindex="-1">Overview <a class="header-anchor" href="#overview"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<p>Things to know when using the popover plugin:</p>
 <ul>
-<li>Popovers rely on the 3rd party library <a href="http://tether.io/">Tether</a> as well as Athena's JavaScript for positioning. You must include <a href="https://github.com/HubSpot/tether/blob/master/dist/js/tether.min.js">tether.min.js</a> before framework.min.js in order for popovers to work!</li>
+<li>Popovers are positioned with <a href="https://popper.js.org/">Popper</a>, which is bundled into <code>framework.min.js</code>. v1 required a separate Tether script; Tether is no longer used and you don't need to load anything extra.</li>
+<li>Popovers require the <a href="/Athena-Framework/components/tooltips">tooltip plugin</a>, which is also part of <code>framework.min.js</code>.</li>
 <li>Popovers are opt-in for performance reasons, so <strong>you must initialize them yourself</strong>.</li>
 <li>Zero-length <code>title</code> and <code>content</code> values will never show a popover.</li>
-<li>Specify <code>container: 'body'</code> to avoid rendering problems in more complex components (like our input groups, button groups, etc).</li>
+<li>Specify <code>container: 'body'</code> to avoid rendering problems in more complex components (like input groups and button groups).</li>
 <li>Triggering popovers on hidden elements will not work.</li>
 <li>Popovers for <code>.disabled</code> or <code>disabled</code> elements must be triggered on a wrapper element.</li>
-<li>When triggered from hyperlinks that span multiple lines, popovers will be centered. Use <code>white-space: nowrap;</code> on your <code>&lt;a&gt;</code>s to avoid this behavior.</li>
+<li>When triggered from anchors that wrap across multiple lines, popovers will be centered between the anchors' overall width. Use <code>.text-nowrap</code> on your <code>&lt;a&gt;</code>s to avoid this behavior.</li>
+<li>Popovers must be hidden before their corresponding elements have been removed from the DOM.</li>
+<li>The plugin uses plain JavaScript. There is no jQuery interface in v2.</li>
 </ul>
+<p>Athena's popovers have square corners.</p>
 <p>Got all that? Great, let's see how they work with some examples.</p>
-<h2 id="example-enable-popovers-everywhere" tabindex="-1">Example: Enable popovers everywhere <a class="header-anchor" href="#example-enable-popovers-everywhere"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
-<p>One way to initialize all popovers on a page would be to select them by their <code>data-toggle</code> attribute:</p>
-<div class="highlight"><pre><code class="language-js">
-$(function () {
-  $('[data-toggle="popover"]').popover()
-})
+<h2 id="examples" tabindex="-1">Examples <a class="header-anchor" href="#examples"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<h3 id="enable-popovers" tabindex="-1">Enable popovers <a class="header-anchor" href="#enable-popovers"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<p>One way to initialize all popovers on a page is to select them by their <code>data-bs-toggle</code> attribute:</p>
+<div class="highlight"><pre tabindex="0"><code class="language-js">
+document.querySelectorAll('[data-bs-toggle="popover"]').forEach((el) => new bootstrap.Popover(el));
 </code></pre></div>
-<h2 id="example-using-the-container-option" tabindex="-1">Example: Using the <code>container</code> option <a class="header-anchor" href="#example-using-the-container-option"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
-<p>When you have some styles on a parent element that interfere with a popover, you'll want to specify a custom <code>container</code> so that the popover's HTML appears within that element instead.</p>
-<div class="highlight"><pre><code class="language-js">
-$(function () {
-  $('.example-popover').popover({
-    container: 'body'
-  })
-})
+<h3 id="live-demo" tabindex="-1">Live demo <a class="header-anchor" href="#live-demo"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<div class="afd-example">
+<button type="button" class="btn btn-lg btn-primary" data-bs-toggle="popover" data-bs-title="Popover title" data-bs-content="And here's some amazing content. It's very engaging. Right?">Click to toggle popover</button>
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-lg btn-primary&quot;</span> <span class="hljs-attr">data-bs-toggle</span>=<span class="hljs-string">&quot;popover&quot;</span> <span class="hljs-attr">data-bs-title</span>=<span class="hljs-string">&quot;Popover title&quot;</span> <span class="hljs-attr">data-bs-content</span>=<span class="hljs-string">&quot;And here&#x27;s some amazing content. It&#x27;s very engaging. Right?&quot;</span>&gt;</span>Click to toggle popover<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
 </code></pre></div>
-<h2 id="static-popover" tabindex="-1">Static popover <a class="header-anchor" href="#static-popover"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
-<p>Four options are available: top, right, bottom, and left aligned.</p>
+<h3 id="static-popover" tabindex="-1">Static popover <a class="header-anchor" href="#static-popover"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<p>The popover's markup, shown without the plugin. The plugin sets the <code>.bs-popover-{top|end|bottom|start}</code> class and positions the arrow for you; this static demo positions the arrows with inline styles.</p>
 <div class="afd-example afd-example-popover-static">
-  <div class="popover popover-top">
-    <h3 class="popover-title">Popover top</h3>
-    <div class="popover-content">
-      <p>Sed posuere consectetur est at lobortis. Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum.</p>
+  <div class="popover bs-popover-top" role="tooltip">
+    <div class="popover-arrow" style="left: calc(50% - .5rem)"></div>
+    <h3 class="popover-header">Popover top</h3>
+    <div class="popover-body">
+      <p class="mb-0">Sed posuere consectetur est at lobortis. Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum.</p>
     </div>
   </div>
-  <div class="popover popover-right">
-    <h3 class="popover-title">Popover right</h3>
-    <div class="popover-content">
-      <p>Sed posuere consectetur est at lobortis. Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum.</p>
+  <div class="popover bs-popover-end" role="tooltip">
+    <div class="popover-arrow" style="top: calc(50% - .5rem)"></div>
+    <h3 class="popover-header">Popover end</h3>
+    <div class="popover-body">
+      <p class="mb-0">Sed posuere consectetur est at lobortis. Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum.</p>
     </div>
   </div>
-  <div class="popover popover-bottom">
-    <h3 class="popover-title">Popover bottom</h3>
-<p><div class="popover-content">
-<p>Sed posuere consectetur est at lobortis. Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum.</p>
-</div></p>
+  <div class="popover bs-popover-bottom" role="tooltip">
+    <div class="popover-arrow" style="left: calc(50% - .5rem)"></div>
+    <h3 class="popover-header">Popover bottom</h3>
+    <div class="popover-body">
+      <p class="mb-0">Sed posuere consectetur est at lobortis. Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum.</p>
+    </div>
   </div>
-  <div class="popover popover-left">
-    <h3 class="popover-title">Popover left</h3>
-    <div class="popover-content">
-      <p>Sed posuere consectetur est at lobortis. Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum.</p>
+  <div class="popover bs-popover-start" role="tooltip">
+    <div class="popover-arrow" style="top: calc(50% - .5rem)"></div>
+    <h3 class="popover-header">Popover start</h3>
+    <div class="popover-body">
+      <p class="mb-0">Sed posuere consectetur est at lobortis. Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum.</p>
     </div>
   </div>
   <div class="clearfix"></div>
 </div>
-<h2 id="live-demo" tabindex="-1">Live demo <a class="header-anchor" href="#live-demo"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
-<div class="afd-example">
-<button type="button" class="btn btn-lg btn-danger" data-toggle="popover" title="Popover title" data-content="And here's some amazing content. It's very engaging. Right?">Click to toggle popover</button>
-</div><div class="highlight"><pre><code class="nohighlight">
-<span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-lg btn-danger&quot;</span> <span class="hljs-attr">data-toggle</span>=<span class="hljs-string">&quot;popover&quot;</span> <span class="hljs-attr">title</span>=<span class="hljs-string">&quot;Popover title&quot;</span> <span class="hljs-attr">data-content</span>=<span class="hljs-string">&quot;And here&#x27;s some amazing content. It&#x27;s very engaging. Right?&quot;</span>&gt;</span>Click to toggle popover<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
-</code></pre></div>
+<p>v1's <code>.popover-title</code>, <code>.popover-content</code>, and <code>.popover-{top|right|bottom|left}</code> are now <code>.popover-header</code>, <code>.popover-body</code>, and <code>.bs-popover-{top|end|bottom|start}</code>.</p>
 <h3 id="four-directions" tabindex="-1">Four directions <a class="header-anchor" href="#four-directions"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
-<div class="afd-example popover-demo">
+<p>Four options are available: top, right, bottom, and left.</p>
+<div class="afd-example">
   <div class="afd-example-popovers">
-    <button type="button" class="btn btn-default" data-container="body" data-toggle="popover" data-placement="top" data-content="Vivamus sagittis lacus vel augue laoreet rutrum faucibus.">
+    <button type="button" class="btn btn-default" data-bs-container="body" data-bs-toggle="popover" data-bs-placement="top" data-bs-content="Top popover">
       Popover on top
     </button>
-    <button type="button" class="btn btn-default" data-container="body" data-toggle="popover" data-placement="right" data-content="Vivamus sagittis lacus vel augue laoreet rutrum faucibus.">
+    <button type="button" class="btn btn-default" data-bs-container="body" data-bs-toggle="popover" data-bs-placement="right" data-bs-content="Right popover">
       Popover on right
     </button>
-    <button type="button" class="btn btn-default" data-container="body" data-toggle="popover" data-placement="bottom" data-content="Vivamus sagittis lacus vel augue laoreet rutrum faucibus.">
+    <button type="button" class="btn btn-default" data-bs-container="body" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-content="Bottom popover">
       Popover on bottom
     </button>
-    <button type="button" class="btn btn-default" data-container="body" data-toggle="popover" data-placement="left" data-content="Vivamus sagittis lacus vel augue laoreet rutrum faucibus.">
+    <button type="button" class="btn btn-default" data-bs-container="body" data-bs-toggle="popover" data-bs-placement="left" data-bs-content="Left popover">
       Popover on left
     </button>
   </div>
 </div>
-<div class="highlight"><pre><code class="nohighlight">
-<span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-default&quot;</span> <span class="hljs-attr">data-container</span>=<span class="hljs-string">&quot;body&quot;</span> <span class="hljs-attr">data-toggle</span>=<span class="hljs-string">&quot;popover&quot;</span> <span class="hljs-attr">data-placement</span>=<span class="hljs-string">&quot;top&quot;</span> <span class="hljs-attr">data-content</span>=<span class="hljs-string">&quot;Vivamus sagittis lacus vel augue laoreet rutrum faucibus.&quot;</span>&gt;</span>
+<div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-default&quot;</span> <span class="hljs-attr">data-bs-container</span>=<span class="hljs-string">&quot;body&quot;</span> <span class="hljs-attr">data-bs-toggle</span>=<span class="hljs-string">&quot;popover&quot;</span> <span class="hljs-attr">data-bs-placement</span>=<span class="hljs-string">&quot;top&quot;</span> <span class="hljs-attr">data-bs-content</span>=<span class="hljs-string">&quot;Top popover&quot;</span>&gt;</span>
   Popover on top
 <span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
-<span class="hljs-symbol"></span>
-<span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-default&quot;</span> <span class="hljs-attr">data-container</span>=<span class="hljs-string">&quot;body&quot;</span> <span class="hljs-attr">data-toggle</span>=<span class="hljs-string">&quot;popover&quot;</span> <span class="hljs-attr">data-placement</span>=<span class="hljs-string">&quot;right&quot;</span> <span class="hljs-attr">data-content</span>=<span class="hljs-string">&quot;Vivamus sagittis lacus vel augue laoreet rutrum faucibus.&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-default&quot;</span> <span class="hljs-attr">data-bs-container</span>=<span class="hljs-string">&quot;body&quot;</span> <span class="hljs-attr">data-bs-toggle</span>=<span class="hljs-string">&quot;popover&quot;</span> <span class="hljs-attr">data-bs-placement</span>=<span class="hljs-string">&quot;right&quot;</span> <span class="hljs-attr">data-bs-content</span>=<span class="hljs-string">&quot;Right popover&quot;</span>&gt;</span>
   Popover on right
 <span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
-<span class="hljs-symbol"></span>
-<span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-default&quot;</span> <span class="hljs-attr">data-container</span>=<span class="hljs-string">&quot;body&quot;</span> <span class="hljs-attr">data-toggle</span>=<span class="hljs-string">&quot;popover&quot;</span> <span class="hljs-attr">data-placement</span>=<span class="hljs-string">&quot;bottom&quot;</span> <span class="hljs-attr">data-content</span>=<span class="hljs-string">&quot;Vivamus
-sagittis lacus vel augue laoreet rutrum faucibus.&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-default&quot;</span> <span class="hljs-attr">data-bs-container</span>=<span class="hljs-string">&quot;body&quot;</span> <span class="hljs-attr">data-bs-toggle</span>=<span class="hljs-string">&quot;popover&quot;</span> <span class="hljs-attr">data-bs-placement</span>=<span class="hljs-string">&quot;bottom&quot;</span> <span class="hljs-attr">data-bs-content</span>=<span class="hljs-string">&quot;Bottom popover&quot;</span>&gt;</span>
   Popover on bottom
 <span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
-<span class="hljs-symbol"></span>
-<span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-default&quot;</span> <span class="hljs-attr">data-container</span>=<span class="hljs-string">&quot;body&quot;</span> <span class="hljs-attr">data-toggle</span>=<span class="hljs-string">&quot;popover&quot;</span> <span class="hljs-attr">data-placement</span>=<span class="hljs-string">&quot;left&quot;</span> <span class="hljs-attr">data-content</span>=<span class="hljs-string">&quot;Vivamus sagittis lacus vel augue laoreet rutrum faucibus.&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-default&quot;</span> <span class="hljs-attr">data-bs-container</span>=<span class="hljs-string">&quot;body&quot;</span> <span class="hljs-attr">data-bs-toggle</span>=<span class="hljs-string">&quot;popover&quot;</span> <span class="hljs-attr">data-bs-placement</span>=<span class="hljs-string">&quot;left&quot;</span> <span class="hljs-attr">data-bs-content</span>=<span class="hljs-string">&quot;Left popover&quot;</span>&gt;</span>
   Popover on left
 <span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
 </code></pre></div>
+<h3 id="custom-container" tabindex="-1">Custom <code>container</code> <a class="header-anchor" href="#custom-container"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<p>When you have some styles on a parent element that interfere with a popover, you'll want to specify a custom <code>container</code> so that the popover's HTML appears within that element instead. This is common in responsive tables, input groups, and the like.</p>
+<div class="highlight"><pre tabindex="0"><code class="language-js">
+const popover = new bootstrap.Popover('.example-popover', {
+  container: 'body'
+});
+</code></pre></div>
+<p>Another situation where you'll want to set an explicit custom <code>container</code> is popovers inside a <a href="/Athena-Framework/components/modal">modal dialog</a>, to make sure that the popover itself is appended to the modal.</p>
 <h3 id="dismiss-on-next-click" tabindex="-1">Dismiss on next click <a class="header-anchor" href="#dismiss-on-next-click"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
-<p>Use the <code>focus</code> trigger to dismiss popovers on the next click that the user makes.</p>
+<p>Use the <code>focus</code> trigger to dismiss popovers on the user's next click of a different element.</p>
 <div class="afd-callout afd-callout-danger"><h4 id="specific-markup-required-for-dismiss-on-next-click" tabindex="-1">Specific markup required for dismiss-on-next-click <a class="header-anchor" href="#specific-markup-required-for-dismiss-on-next-click"><span class="fa fa-link" aria-label="Anchor"></span></a></h4>
 <p>For proper cross-browser and cross-platform behavior, you must use the <code>&lt;a&gt;</code> tag, <em>not</em> the <code>&lt;button&gt;</code> tag, and you also must include a <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/tabindex"><code>tabindex</code></a> attribute.</p>
 </div>
 <div class="afd-example">
-<a tabindex="0" class="btn btn-lg btn-danger" role="button" data-toggle="popover" data-trigger="focus" title="Dismissible popover" data-content="And here's some amazing content. It's very engaging. Right?">Dismissible popover</a>
-</div><div class="highlight"><pre><code class="nohighlight">
-<span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">tabindex</span>=<span class="hljs-string">&quot;0&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-lg btn-danger&quot;</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">data-toggle</span>=<span class="hljs-string">&quot;popover&quot;</span> <span class="hljs-attr">data-trigger</span>=<span class="hljs-string">&quot;focus&quot;</span> <span class="hljs-attr">title</span>=<span class="hljs-string">&quot;Dismissible popover&quot;</span> <span class="hljs-attr">data-content</span>=<span class="hljs-string">&quot;And here&#x27;s some amazing content. It&#x27;s very engaging. Right?&quot;</span>&gt;</span>Dismissible popover<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+<a tabindex="0" class="btn btn-lg btn-primary" role="button" data-bs-toggle="popover" data-bs-trigger="focus" data-bs-title="Dismissible popover" data-bs-content="And here's some amazing content. It's very engaging. Right?">Dismissible popover</a>
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">tabindex</span>=<span class="hljs-string">&quot;0&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-lg btn-primary&quot;</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">data-bs-toggle</span>=<span class="hljs-string">&quot;popover&quot;</span> <span class="hljs-attr">data-bs-trigger</span>=<span class="hljs-string">&quot;focus&quot;</span> <span class="hljs-attr">data-bs-title</span>=<span class="hljs-string">&quot;Dismissible popover&quot;</span> <span class="hljs-attr">data-bs-content</span>=<span class="hljs-string">&quot;And here&#x27;s some amazing content. It&#x27;s very engaging. Right?&quot;</span>&gt;</span>Dismissible popover<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
 </code></pre></div>
-<div class="highlight"><pre><code class="language-js">
-$('.popover-dismiss').popover({
+<div class="highlight"><pre tabindex="0"><code class="language-js">
+const popover = new bootstrap.Popover('.popover-dismiss', {
   trigger: 'focus'
-})
+});
+</code></pre></div>
+<h3 id="disabled-elements" tabindex="-1">Disabled elements <a class="header-anchor" href="#disabled-elements"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<p>Elements with the <code>disabled</code> attribute aren't interactive, meaning users cannot hover or click them to trigger a popover (or tooltip). As a workaround, trigger the popover from a wrapper <code>&lt;div&gt;</code> or <code>&lt;span&gt;</code>, ideally made keyboard-focusable using <code>tabindex=&quot;0&quot;</code>.</p>
+<p>For disabled popover triggers, you may also prefer <code>data-bs-trigger=&quot;hover focus&quot;</code> so that the popover appears as immediate visual feedback to your users, as they may not expect to <em>click</em> on a disabled element.</p>
+<div class="afd-example">
+<span class="d-inline-block" tabindex="0" data-bs-toggle="popover" data-bs-trigger="hover focus" data-bs-content="Disabled popover">
+  <button class="btn btn-primary" type="button" disabled>Disabled button</button>
+</span>
+</div><div class="highlight"><pre tabindex="0"><code class="nohighlight">
+<span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;d-inline-block&quot;</span> <span class="hljs-attr">tabindex</span>=<span class="hljs-string">&quot;0&quot;</span> <span class="hljs-attr">data-bs-toggle</span>=<span class="hljs-string">&quot;popover&quot;</span> <span class="hljs-attr">data-bs-trigger</span>=<span class="hljs-string">&quot;hover focus&quot;</span> <span class="hljs-attr">data-bs-content</span>=<span class="hljs-string">&quot;Disabled popover&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-primary&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">disabled</span>&gt;</span>Disabled button<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
 </code></pre></div>
 <h2 id="usage" tabindex="-1">Usage <a class="header-anchor" href="#usage"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
 <p>Enable popovers via JavaScript:</p>
-<div class="highlight"><pre><code class="language-js">$('#example').popover(options)</code></pre></div>
+<div class="highlight"><pre tabindex="0"><code class="language-js">
+const exampleEl = document.getElementById('example');
+const popover = new bootstrap.Popover(exampleEl, options);
+</code></pre></div>
+<div class="afd-callout afd-callout-warning"><h4 id="making-popovers-work-for-keyboard-and-assistive-technology-users" tabindex="-1">Making popovers work for keyboard and assistive technology users <a class="header-anchor" href="#making-popovers-work-for-keyboard-and-assistive-technology-users"><span class="fa fa-link" aria-label="Anchor"></span></a></h4>
+<p>To allow keyboard users to activate your popovers, you should only add them to HTML elements that are traditionally keyboard-focusable and interactive (such as links or form controls). While the plugin makes the trigger reference its popover with <code>aria-describedby</code>, the content of a popover is not announced as part of the trigger's accessible name. Avoid putting interactive content, such as form controls or links, inside a popover; if you need it, consider a <a href="/Athena-Framework/components/modal">modal</a> or <a href="/Athena-Framework/components/offcanvas">offcanvas</a> instead.</p>
+</div>
 <h3 id="options" tabindex="-1">Options <a class="header-anchor" href="#options"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
-<p>Options can be passed via data attributes or JavaScript. For data attributes, append the option name to <code>data-</code>, as in <code>data-animation=&quot;&quot;</code>.</p>
-<table class="table table-bordered table-striped table-responsive">
+<p>Options can be passed via data attributes or JavaScript. For data attributes, append the option name to <code>data-bs-</code>, as in <code>data-bs-animation=&quot;false&quot;</code>. Use kebab case for multi-word option names, such as <code>data-bs-custom-class=&quot;beautifier&quot;</code> for <code>customClass</code>.</p>
+<p>Popovers accept all of the <a href="/Athena-Framework/components/tooltips#options">tooltip options</a>, plus <code>content</code>. The defaults that differ from tooltips are listed here.</p>
+<table class="table table-bordered table-striped">
   <thead>
     <tr>
       <th style="width: 100px;">Name</th>
@@ -1006,149 +1128,141 @@ $('.popover-dismiss').popover({
   </thead>
   <tbody>
     <tr>
-      <td>animation</td>
-      <td>boolean</td>
-      <td>true</td>
-      <td>Apply a CSS fade transition to the popover</td>
+      <td><code>content</code></td>
+      <td>string, element, function</td>
+      <td><code>''</code></td>
+      <td>The popover's text content. If a function is given, it will be called with its <code>this</code> reference set to the element that the popover is attached to.</td>
     </tr>
     <tr>
-      <td>container</td>
-      <td>string | false</td>
-      <td>false</td>
-      <td>
-        <p>Appends the popover to a specific element. Example: <code>container: 'body'</code>. This option is particularly useful in that it allows you to position the popover in the flow of the document near the triggering element - which will prevent the popover from floating away from the triggering element during a window resize.</p>
-      </td>
+      <td><code>offset</code></td>
+      <td>number, string, function</td>
+      <td><code>[0, 8]</code></td>
+      <td>Offset of the popover relative to its target. You can pass a string in data attributes with comma-separated values like: <code>data-bs-offset="10,20"</code>.</td>
     </tr>
     <tr>
-      <td>content</td>
-      <td>string | element | function</td>
-      <td>''</td>
-      <td>
-        <p>Default content value if <code>data-content</code> attribute isn't present.</p>
-        <p>If a function is given, it will be called with its <code>this</code> reference set to the element that the popover is attached to.</p>
-      </td>
+      <td><code>placement</code></td>
+      <td>string, function</td>
+      <td><code>'right'</code></td>
+      <td>How to position the popover: auto, top, bottom, left, right. When <code>auto</code> is specified, it will dynamically reorient the popover.</td>
     </tr>
     <tr>
-      <td>delay</td>
-      <td>number | object</td>
-      <td>0</td>
-      <td>
-        <p>Delay showing and hiding the popover (ms) - does not apply to manual trigger type</p>
-        <p>If a number is supplied, delay is applied to both hide/show</p>
-        <p>Object structure is: <code>delay: { "show": 500, "hide": 100 }</code></p>
-      </td>
-    </tr>
-    <tr>
-      <td>html</td>
-      <td>boolean</td>
-      <td>false</td>
-      <td>Insert HTML into the popover. If false, jQuery's <code>text</code> method will be used to insert content into the DOM. Use text if you're worried about XSS attacks.</td>
-    </tr>
-    <tr>
-      <td>placement</td>
-      <td>string | function</td>
-      <td>'right'</td>
-      <td>
-        <p>How to position the popover - top | bottom | left | right.</p>
-        <p>When a function is used to determine the placement, it is called with the popover DOM node as its first argument and the triggering element DOM node as its second. The <code>this</code> context is set to the popover instance.</p>
-      </td>
-    </tr>
-    <tr>
-      <td>selector</td>
+      <td><code>template</code></td>
       <td>string</td>
-      <td>false</td>
-      <td>If a selector is provided, popover objects will be delegated to the specified targets. In practice, this is used to enable dynamic HTML content to have popovers added. See <a href="https://github.com/twbs/bootstrap/issues/4215">this</a> and <a href="https://jsbin.com/zopod/1/edit">an informative example</a>.</td>
+      <td><code>'&lt;div class="popover" role="tooltip"&gt;&lt;div class="popover-arrow"&gt;&lt;/div&gt;&lt;h3 class="popover-header"&gt;&lt;/h3&gt;&lt;div class="popover-body"&gt;&lt;/div&gt;&lt;/div&gt;'</code></td>
+      <td>Base HTML to use when creating the popover. The popover's <code>title</code> will be injected into the <code>.popover-header</code>, and its <code>content</code> into the <code>.popover-body</code>. <code>.popover-arrow</code> will become the popover's arrow. The outermost wrapper element should have the <code>.popover</code> class and <code>role="tooltip"</code>.</td>
     </tr>
     <tr>
-      <td>template</td>
+      <td><code>trigger</code></td>
       <td>string</td>
-      <td><code>'&lt;div class="popover" role="tooltip"&gt;&lt;div class="popover-arrow"&gt;&lt;/div&gt;&lt;h3 class="popover-title"&gt;&lt;/h3&gt;&lt;div class="popover-content"&gt;&lt;/div&gt;&lt;/div&gt;'</code></td>
-      <td>
-        <p>Base HTML to use when creating the popover.</p>
-        <p>The popover's <code>title</code> will be injected into the <code>.popover-title</code>.</p>
-        <p>The popover's <code>content</code> will be injected into the <code>.popover-content</code>.</p>
-        <p><code>.popover-arrow</code> will become the popover's arrow.</p>
-        <p>The outermost wrapper element should have the <code>.popover</code> class.</p>
-      </td>
-    </tr>
-    <tr>
-      <td>title</td>
-      <td>string | element | function</td>
-      <td>''</td>
-      <td>
-        <p>Default title value if <code>title</code> attribute isn't present.</p>
-        <p>If a function is given, it will be called with its <code>this</code> reference set to the element that the popover is attached to.</p>
-      </td>
-    </tr>
-    <tr>
-      <td>trigger</td>
-      <td>string</td>
-      <td>'click'</td>
-      <td>How popover is triggered - click | hover | focus | manual. You may pass multiple triggers; separate them with a space. `manual` cannot be combined with any other trigger.</td>
-    </tr>
-    <tr>
-      <td>constraints</td>
-      <td>Array</td>
-      <td>'hover focus'</td>
-      <td>An array of constraints - passed through to Tether. For more information refer to Tether's <a href="http://tether.io/#constraints">constraint docs</a>.</td>
-    </tr>
-    <tr>
-      <td>offset</td>
-      <td>string</td>
-      <td>'0 0'</td>
-      <td>Offset of the popover relative to its target. For more information refer to Tether's <a href="http://tether.io/#offset">offset docs</a>.</td>
+      <td><code>'click'</code></td>
+      <td>How the popover is triggered: click, hover, focus, manual. You may pass multiple triggers; separate them with a space. <code>manual</code> cannot be combined with any other trigger.</td>
     </tr>
   </tbody>
 </table>
-<div class="afd-callout afd-callout-info"><h4 id="data-attributes-for-individual-popovers" tabindex="-1">Data attributes for individual popovers <a class="header-anchor" href="#data-attributes-for-individual-popovers"><span class="fa fa-link" aria-label="Anchor"></span></a></h4>
-<p>Options for individual popovers can alternatively be specified through the use of data attributes, as explained above.</p>
-</div>
+<p>v1's Tether-based <code>constraints</code> option and string <code>offset</code> format are gone.</p>
 <h3 id="methods" tabindex="-1">Methods <a class="header-anchor" href="#methods"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
-<h4 id="popover-options" tabindex="-1"><code>$().popover(options)</code> <a class="header-anchor" href="#popover-options"><span class="fa fa-link" aria-label="Anchor"></span></a></h4>
-<p>Initializes popovers for an element collection.</p>
-<h4 id="popover-show" tabindex="-1"><code>.popover('show')</code> <a class="header-anchor" href="#popover-show"><span class="fa fa-link" aria-label="Anchor"></span></a></h4>
-<p>Reveals an element's popover. <strong>Returns to the caller before the popover has actually been shown</strong> (i.e. before the <code>shown.bs.popover</code> event occurs). This is considered a &quot;manual&quot; triggering of the popover. Popovers whose both title and content are zero-length are never displayed.</p>
-<div class="highlight"><pre><code class="language-js">$('#element').popover('show')</code></pre></div>
-<h4 id="popover-hide" tabindex="-1"><code>.popover('hide')</code> <a class="header-anchor" href="#popover-hide"><span class="fa fa-link" aria-label="Anchor"></span></a></h4>
-<p>Hides an element's popover. <strong>Returns to the caller before the popover has actually been hidden</strong> (i.e. before the <code>hidden.bs.popover</code> event occurs). This is considered a &quot;manual&quot; triggering of the popover.</p>
-<div class="highlight"><pre><code class="language-js">$('#element').popover('hide')</code></pre></div>
-<h4 id="popover-toggle" tabindex="-1"><code>.popover('toggle')</code> <a class="header-anchor" href="#popover-toggle"><span class="fa fa-link" aria-label="Anchor"></span></a></h4>
-<p>Toggles an element's popover. <strong>Returns to the caller before the popover has actually been shown or hidden</strong> (i.e. before the <code>shown.bs.popover</code> or <code>hidden.bs.popover</code> event occurs). This is considered a &quot;manual&quot; triggering of the popover.</p>
-<div class="highlight"><pre><code class="language-js">$('#element').popover('toggle')</code></pre></div>
-<h4 id="popover-dispose" tabindex="-1"><code>.popover('dispose')</code> <a class="header-anchor" href="#popover-dispose"><span class="fa fa-link" aria-label="Anchor"></span></a></h4>
-<p>Hides and destroys an element's popover. Popovers that use delegation (which are created using <a href="#options">the <code>selector</code> option</a>) cannot be individually destroyed on descendant trigger elements.</p>
-<div class="highlight"><pre><code class="language-js">$('#element').popover('dispose')</code></pre></div>
-<h3 id="events" tabindex="-1">Events <a class="header-anchor" href="#events"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
-<table class="table table-bordered table-striped table-responsive">
+<p>All API methods are asynchronous and start a transition. They return to the caller as soon as the transition is started, but before it ends.</p>
+<table class="table table-bordered table-striped">
   <thead>
-   <tr>
-      <th style="width: 150px;">Event Type</th>
+    <tr>
+      <th>Method</th>
       <th>Description</th>
-   </tr>
+    </tr>
   </thead>
   <tbody>
     <tr>
-      <td>show.bs.popover</td>
-      <td>This event fires immediately when the <code>show</code> instance method is called.</td>
+      <td><code>disable</code></td>
+      <td>Removes the ability for an element's popover to be shown. The popover will only be able to be shown if it is re-enabled.</td>
     </tr>
     <tr>
-      <td>shown.bs.popover</td>
-      <td>This event is fired when the popover has been made visible to the user (will wait for CSS transitions to complete).</td>
+      <td><code>dispose</code></td>
+      <td>Hides and destroys an element's popover (removes stored data on the DOM element). Popovers that use delegation (which are created using the <code>selector</code> option) cannot be individually destroyed on descendant trigger elements.</td>
     </tr>
     <tr>
-      <td>hide.bs.popover</td>
-      <td>This event is fired immediately when the <code>hide</code> instance method has been called.</td>
+      <td><code>enable</code></td>
+      <td>Gives an element's popover the ability to be shown. Popovers are enabled by default.</td>
     </tr>
     <tr>
-      <td>hidden.bs.popover</td>
-      <td>This event is fired when the popover has finished being hidden from the user (will wait for CSS transitions to complete).</td>
+      <td><code>getInstance</code></td>
+      <td>Static method which allows you to get the popover instance associated with a DOM element.</td>
+    </tr>
+    <tr>
+      <td><code>getOrCreateInstance</code></td>
+      <td>Static method which allows you to get the popover instance associated with a DOM element, or create a new one in case it wasn't initialized.</td>
+    </tr>
+    <tr>
+      <td><code>hide</code></td>
+      <td>Hides an element's popover. <strong>Returns to the caller before the popover has actually been hidden</strong> (before the <code>hidden.bs.popover</code> event occurs). This is considered a "manual" triggering of the popover.</td>
+    </tr>
+    <tr>
+      <td><code>setContent</code></td>
+      <td>Gives a way to change the popover's content after its initialization.</td>
+    </tr>
+    <tr>
+      <td><code>show</code></td>
+      <td>Reveals an element's popover. <strong>Returns to the caller before the popover has actually been shown</strong> (before the <code>shown.bs.popover</code> event occurs). This is considered a "manual" triggering of the popover. Popovers whose title and content are both zero-length are never displayed.</td>
+    </tr>
+    <tr>
+      <td><code>toggle</code></td>
+      <td>Toggles an element's popover. <strong>Returns to the caller before the popover has actually been shown or hidden</strong> (before the <code>shown.bs.popover</code> or <code>hidden.bs.popover</code> event occurs). This is considered a "manual" triggering of the popover.</td>
+    </tr>
+    <tr>
+      <td><code>toggleEnabled</code></td>
+      <td>Toggles the ability for an element's popover to be shown or hidden.</td>
+    </tr>
+    <tr>
+      <td><code>update</code></td>
+      <td>Updates the position of an element's popover.</td>
     </tr>
   </tbody>
 </table>
-<div class="highlight"><pre><code class="language-js">
-$('#myPopover').on('hidden.bs.popover', function () {
-  // do something…
-})
+<div class="highlight"><pre tabindex="0"><code class="language-js">
+// getOrCreateInstance example
+const popover = bootstrap.Popover.getOrCreateInstance('#example');
+&NewLine;
+// setContent example
+popover.setContent({
+  '.popover-header': 'another title',
+  '.popover-body': 'another content'
+});
+</code></pre></div>
+<h3 id="events" tabindex="-1">Events <a class="header-anchor" href="#events"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<table class="table table-bordered table-striped">
+  <thead>
+    <tr>
+      <th style="width: 150px;">Event type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>hide.bs.popover</code></td>
+      <td>This event is fired immediately when the <code>hide</code> instance method has been called.</td>
+    </tr>
+    <tr>
+      <td><code>hidden.bs.popover</code></td>
+      <td>This event is fired when the popover has finished being hidden from the user (will wait for CSS transitions to complete).</td>
+    </tr>
+    <tr>
+      <td><code>inserted.bs.popover</code></td>
+      <td>This event is fired after the <code>show.bs.popover</code> event when the popover template has been added to the DOM.</td>
+    </tr>
+    <tr>
+      <td><code>show.bs.popover</code></td>
+      <td>This event fires immediately when the <code>show</code> instance method is called.</td>
+    </tr>
+    <tr>
+      <td><code>shown.bs.popover</code></td>
+      <td>This event is fired when the popover has been made visible to the user (will wait for CSS transitions to complete).</td>
+    </tr>
+  </tbody>
+</table>
+<div class="highlight"><pre tabindex="0"><code class="language-js">
+const myPopoverTrigger = document.getElementById('myPopover');
+&NewLine;
+myPopoverTrigger.addEventListener('hidden.bs.popover', () => {
+  // do something...
+});
 </code></pre></div>
 
       </div>
@@ -1157,35 +1271,35 @@ $('#myPopover').on('hidden.bs.popover', function () {
 </main>
 
 
-    <footer class="py-5 mt-5 bg-inverse">
+    <footer class="py-5 mt-5 bg-secondary" data-bs-theme="dark">
       <div class="container">
         <div class="row d-flex justify-content-lg-between">
           <div class="col-lg-7 col-xl-8">
             <strong class="h6 heading-underline mb-4">Athena Framework</strong>
             <ul class="nav flex-column align-items-start mb-5">
               <li class="nav-item">
-                <a class="nav-link bg-inverse-link" href="https://github.com/UCF/" target="_blank">
-                  <span class="fa fa-github-alt fa-fw mr-2 text-primary" aria-hidden="true"></span>UCF GitHub
+                <a class="nav-link" href="https://github.com/UCF/" target="_blank">
+                  <span class="fa fa-github-alt fa-fw me-2 text-primary" aria-hidden="true"></span>UCF GitHub
                 </a>
               </li>
               <li class="nav-item">
-                <a class="nav-link bg-inverse-link" href="https://teams.microsoft.com/l/channel/19%3a5eb5b17431324e00a04df904aca60eb9%40thread.skype/Athena%2520Framework?groupId=186c959e-ff92-42fe-85ad-e6a90f911fdd&tenantId=bb932f15-ef38-42ba-91fc-f3c59d5dd1f1" target="_blank">
-                  <span class="fa fa-users fa-fw mr-2 text-primary" aria-hidden="true"></span>Athena Framework Teams Channel
+                <a class="nav-link" href="https://teams.microsoft.com/l/channel/19%3a5eb5b17431324e00a04df904aca60eb9%40thread.skype/Athena%2520Framework?groupId=186c959e-ff92-42fe-85ad-e6a90f911fdd&tenantId=bb932f15-ef38-42ba-91fc-f3c59d5dd1f1" target="_blank">
+                  <span class="fa fa-users fa-fw me-2 text-primary" aria-hidden="true"></span>Athena Framework Teams Channel
                 </a>
               </li>
             </ul>
             <p>
-              Current version: <strong>v1.3.2</strong>.
+              Current version: <strong>v2.0.0-alpha.1</strong>.
             </p>
             <p class="mb-0">
-              Code licensed <a class="bg-inverse-link" href="https://github.com/UCF/Athena-Framework/blob/master/LICENSE">MIT</a>, docs <a class="bg-inverse-link" href="https://github.com/UCF/Athena-Framework/blob/master/docs/LICENSE">CC BY 3.0</a>.
+              Code licensed <a href="https://github.com/UCF/Athena-Framework/blob/master/LICENSE">MIT</a>, docs <a href="https://github.com/UCF/Athena-Framework/blob/master/docs/LICENSE">CC BY 3.0</a>.
             </p>
           </div>
           <div class="col-lg-5 col-xl-4 mt-5 mt-lg-0">
-            <div class="card card-outline-inverse card-github">
-  <div class="card-block">
+            <div class="card card-outline-i-primary card-github">
+  <div class="card-body">
     <h2 class="card-title h4">Want to contribute?</h2>
-    <p class="card-text">If you're interested in contributing to the Athena Framework, please read our <a class="bg-inverse-link" href="https://github.com/UCF/Athena-Framework/blob/master/CONTRIBUTING.md">contributing guidelines</a>, then submit a new issue or pull request.</p>
+    <p class="card-text">If you're interested in contributing to the Athena Framework, please read our <a href="https://github.com/UCF/Athena-Framework/blob/master/CONTRIBUTING.md">contributing guidelines</a>, then submit a new issue or pull request.</p>
     <a href="https://github.com/UCF/Athena-Framework" class="btn btn-primary btn-sm" target="_blank">GitHub Page</a>
   </div>
 </div>
@@ -1195,16 +1309,14 @@ $('#myPopover').on('hidden.bs.popover', function () {
       </div>
     </footer>
 
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js" integrity="sha384-vtXRMe3mGCbOeY7l30aIg8H9p3GdeSe4IFlP6G8JMa7o7lXvnz3GFKzPxzJdPfGK" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tether/1.4.7/js/tether.min.js" integrity="sha384-CPFFlrdhp9pDDCqRqdTKNZ5oAHsnfnvHGt0CsRIeL5Gc7V/OkP1Y4w8zTxlV3mat" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/corejs-typeahead/1.2.1/typeahead.bundle.min.js" integrity="sha256-VCsWOz+0GuHdS/sIICtQNTFJdbaDI80rxvoB7BXabrU=" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.1/highlight.min.js" integrity="sha256-eOgo0OtLL4cdq7RdwRUiGKLX9XsIJ7nGhWEKbohmVAQ=" crossorigin="anonymous"></script>
 
     <script>
       var SEARCH_INDEX_URL = '/Athena-Framework/search-index.json';
       var SEARCH_DATA_URL = '/Athena-Framework/search-data.json';
     </script>
-    <script src="/Athena-Framework/static/js/docs.min.js?v=1.3.2"></script>
+    <script src="/Athena-Framework/static/js/framework.min.js?v=2.0.0-alpha.1"></script>
+    <script src="/Athena-Framework/static/js/docs.min.js?v=2.0.0-alpha.1"></script>
 
   </body>
 </html>

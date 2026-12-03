@@ -1,0 +1,24 @@
+//
+// Documentation search results
+//
+
+.afd-search {
+  position: relative;
+
+  .dropdown-menu {
+    max-height: 40vh;
+    overflow-y: auto;
+    right: 0;
+    width: 100%;
+
+    @include media-breakpoint-up(md) {
+      max-height: 75vh;
+      width: 30rem;
+    }
+  }
+
+  .dropdown-item.active {
+    background-color: $dropdown-link-active-bg;
+    color: $dropdown-link-active-color;
+  }
+}

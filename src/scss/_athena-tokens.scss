@@ -1,0 +1,100 @@
+// Athena Tokens
+//
+// The single source of truth for Athena's brand values: color, type, and
+// shape. Every other Athena partial and every Bootstrap override derives its
+// values from the variables in this file. No hex values or font stacks should
+// be hard-coded anywhere else.
+//
+// This file is intentionally free of dependencies (no Bootstrap functions,
+// variables, or mixins) so that, in Athena v3, it can be passed directly to
+// `@use "bootstrap" with (...)` and Bootstrap 6's token maps.
+//
+// All tokens are also exposed as `--athena-*` CSS custom properties in
+// _root.scss.
+
+
+//
+// Color
+//
+// UCF brand palette (2026 brand refresh, version 1.01): Black and Bold Gold,
+// plus Horizon Blue, which is approved for web and digital links only.
+//
+
+$athena-black:            #000 !default;
+$athena-gold:             #edb80d !default; // Bold Gold (PMS 7406)
+$athena-white:            #fff !default;
+$athena-horizon-blue:     #4a8fba !default; // Links only; never an accent color
+
+// Links. Horizon Blue measures 5.93:1 on black but only 3.54:1 on white, below
+// the 4.5:1 the brand requires for text. On light surfaces Athena uses a
+// darker Horizon Blue (5.59:1 on white).
+// UNCONFIRMED: #376d91 is an Athena value pending UCF brand office sign-off.
+$athena-link:             #376d91 !default;
+$athena-link-on-dark:     $athena-horizon-blue !default;
+
+// Bold Gold tints and shades. The brand defines none; these are derived by
+// Athena (tints mix in white, shades mix in black) for backgrounds and for
+// gold text that must pass contrast on white.
+$athena-gold-lightest:    #fdf8e7 !default; // 90% tint
+$athena-gold-lighter:     #f8e39e !default; // 60% tint
+$athena-gold-darker:      #b28a0a !default; // 25% shade
+$athena-gold-darkest:     #765c06 !default; // 50% shade; 6.36:1 on white
+
+// Neutrals. The brand names white, light gray and dark gray but publishes no
+// values for the grays; these are Athena's.
+$athena-gray-100:         #f7f7f9 !default;
+$athena-gray-200:         #eceeef !default;
+$athena-gray-300:         #ccc !default;
+$athena-gray-500:         #767676 !default;
+$athena-gray-600:         #636c72 !default;
+$athena-gray-700:         #464a4c !default;
+$athena-gray-800:         #292b2c !default;
+
+// Functional state colors for forms, alerts and validation. These are not
+// brand accent colors, and always take black text.
+$athena-success:          #2ecc71 !default;
+$athena-info:             #81cfe0 !default;
+$athena-warning:          #f4b350 !default;
+$athena-danger:           #ff6445 !default;
+
+// Text versions of the colors above. Each meets 4.5:1 on white, on
+// $athena-gray-100 and $athena-gray-200, and on its own subtle (80% tint)
+// background, as used by alerts and list groups.
+$athena-success-emphasis: #437658 !default;
+$athena-info-emphasis:    #257587 !default;
+$athena-warning-emphasis: #8a652d !default;
+$athena-danger-emphasis:  #ad4531 !default;
+$athena-gold-emphasis:    $athena-gold-darkest !default;
+$athena-gray-emphasis:    $athena-gray-700 !default;
+
+// Keyboard focus indicator, on light and dark surfaces
+$athena-focus:            $athena-black !default;
+$athena-focus-on-dark:    $athena-gold !default;
+
+
+//
+// Type
+//
+
+// The brand's web typefaces (2026 brand refresh, section 8.3). Oswald and
+// Montserrat are the licensed digital equivalents of the print typefaces URW
+// DIN Condensed and Gotham; Roboto Mono has no print equivalent.
+$athena-font-sans:        Montserrat, 'Helvetica Neue', Arial, sans-serif !default;
+$athena-font-condensed:   Oswald, 'Arial Narrow', sans-serif !default;
+$athena-font-mono:        'Roboto Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace !default;
+$athena-font-headings:    $athena-font-condensed !default;
+
+// The brand guidelines don't specify weights; these are Athena's defaults.
+$athena-font-weight-headings: 600 !default;
+
+
+//
+// Shape
+//
+
+// Square corners on buttons, images, cards and every other element (brand
+// section 8.3: "no rounded corners or circles").
+$athena-radius:           0 !default;
+$athena-radius-sm:        0 !default;
+$athena-radius-lg:        0 !default;
+$athena-radius-control:   0 !default;

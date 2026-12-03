@@ -1,33 +1,37 @@
 ---
 layout: docs
-title: Screenreaders
+title: Visually hidden content
+description: Hide content visually while keeping it available to screen readers.
 tags: utilities
 ---
 
-## Screenreader-only content
-Hide an element to all devices **except screen readers** with `.sr-only`.
+## Visually hidden content
 
-`.sr-only` usage is critical for adding additional context to components that rely on inaccessible methods of conveying meaning, such as color, non-crawlable graphics and icons, or grouping/positioning of content that only makes sense to sighted users.
+Hide an element visually while keeping it available to **screen readers** with `.visually-hidden`. It replaces v1's `.sr-only`.
 
-{% example html %}
+Use it to add context to anything that relies on color, icons, position, or other visual cues to convey meaning.
+
+{% example %}
 <a class="btn btn-primary" href="#">
-  Profile <span class="badge badge-pill badge-secondary">4</span><span class="sr-only"> notifications</span>
+  Profile <span class="badge text-bg-secondary">4</span><span class="visually-hidden"> notifications</span>
 </a>
 {% endexample %}
 
 
-## Keyboard-focusable screenreader content
+## Keyboard-focusable content
 
-Combine `.sr-only` with `.sr-only-focusable` to show the element again when it's focused (e.g. by a keyboard-only user). Can also be used as mixins.
+Use `.visually-hidden-focusable` to hide an element until it receives keyboard focus. It replaces v1's `.sr-only.sr-only-focusable` pair and is used on its own, not with `.visually-hidden`.
 
 {% highlight 'html' %}
-<a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+<a class="visually-hidden-focusable" href="#content">Skip to main content</a>
 {% endhighlight %}
 
+Both are also available as mixins.
+
 {% highlight 'scss' %}
-// Usage as a mixin
 .skip-navigation {
-  @include sr-only;
-  @include sr-only-focusable;
+  @include visually-hidden-focusable();
 }
 {% endhighlight %}
+
+Every page should start with a skip link like the one above. Use `.visually-hidden` for context that only sighted users would otherwise get.

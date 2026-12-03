@@ -1,0 +1,28 @@
+//
+// Hover and focus state helpers.
+//
+// Bootstrap 5 removed its hover mixins. Athena's components and utilities
+// still group hover, focus and active states this way, so the helpers live
+// here now.
+//
+
+@mixin hover() {
+  &:hover {
+    @content;
+  }
+}
+
+@mixin hover-focus() {
+  &:hover,
+  &:focus {
+    @content;
+  }
+}
+
+@mixin hover-focus-active() {
+  &:hover,
+  &:focus,
+  &:active {
+    @content;
+  }
+}

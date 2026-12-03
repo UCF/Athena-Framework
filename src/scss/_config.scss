@@ -1,0 +1,22 @@
+// Configuration - Athena
+//
+// Everything needed to compile Athena styles without emitting any CSS:
+// tokens, Bootstrap functions, variables, maps and mixins, and Athena's own
+// variables and mixins. Shared by framework.scss and framework-v1-compat.scss.
+//
+// Import order follows Bootstrap's documented customization order.
+
+@import 'athena-tokens';
+@import 'bootstrap/scss/functions';
+
+@import 'variables';
+@import 'bootstrap/scss/variables';
+@import 'bootstrap/scss/variables-dark';
+
+@import 'maps';
+@import 'bootstrap/scss/maps';
+@import 'bootstrap/scss/mixins';
+@import 'bootstrap/scss/utilities';
+@import 'utilities';
+
+@import 'mixins';

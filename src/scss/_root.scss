@@ -1,0 +1,44 @@
+// Root - Athena
+//
+// Exposes Athena's brand tokens as `--athena-*` CSS custom properties, and
+// applies Athena's responsive body font size through Bootstrap's own
+// `--bs-body-font-size` property.
+
+:root,
+[data-bs-theme='light'] {
+  --athena-black: #{$athena-black};
+  --athena-gold: #{$athena-gold};
+  --athena-white: #{$athena-white};
+  --athena-horizon-blue: #{$athena-horizon-blue};
+  --athena-link: #{$athena-link};
+  --athena-link-on-dark: #{$athena-link-on-dark};
+  --athena-focus-color: #{$athena-focus};
+  --athena-font-sans: #{inspect($athena-font-sans)};
+  --athena-font-condensed: #{inspect($athena-font-condensed)};
+  --athena-font-mono: #{inspect($athena-font-mono)};
+  --#{$prefix}body-font-size: #{$font-size-body};
+
+  @include media-breakpoint-up(md) {
+    --#{$prefix}body-font-size: #{$font-size-body-md};
+  }
+}
+
+// Dark surfaces: Bold Gold focus outlines, Horizon Blue links
+[data-bs-theme='dark'],
+.bg-secondary,
+.bg-dark,
+.text-bg-secondary,
+.text-bg-dark {
+  --athena-focus-color: #{$athena-focus-on-dark};
+}
+
+// Black backgrounds outside of dark mode also get dark mode's emphasis
+// colors, so .text-*-emphasis and .link-* utilities stay readable on them.
+.bg-secondary,
+.bg-dark,
+.text-bg-secondary,
+.text-bg-dark {
+  @each $color, $value in $theme-colors-text-dark {
+    --#{$prefix}#{$color}-text-emphasis: #{$value};
+  }
+}

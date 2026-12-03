@@ -1,18 +1,4 @@
-//
-// Interactive list items
-//
-
-.list-group-item-action {
-  @include unset-link-underline();
-}
-
-
-//
-// Individual list items
-//
-
-.list-group-item {
-  &.active {
-    @include unset-link-underline();
-  }
+.list-group-item-action,
+.list-group-item.active {
+  text-decoration: none;
 }

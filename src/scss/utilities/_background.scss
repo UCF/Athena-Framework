@@ -1,56 +1,74 @@
 //
-// Loops through all brand colors and extended colors, creates new bg
-// utility classes for each and forces accessible text colors on them.
+// Background color utilities (Athena additions)
 //
-// NOTE: Bootstrap intentionally does not apply text color to bg utility
-// classes for the sake of keeping the utility classes as single-purpose as
-// possible.  We are adding them to Athena for the sake of ensuring we are
-// as accessible-ready as possible, and just for convenience/fewer required
-// text utility classes to achieve a certain look.
-//
-// Text color is still overridable using .text-<context> classes (because
-// they force !important color values).
+// Bootstrap's `.bg-*` utilities set only the background. Athena's also set an
+// accessible text color, so a background class alone produces readable text.
+// Text utilities (`.text-*`) still override it, since they use !important.
 //
 
-@each $color-name, $vals in $brand-colors {
-  $color: map-get($vals, 'color');
-  $text-color: map-get($vals, 'text-color');
+@mixin athena-bg-variant($name, $color) {
+  $text-color: color-contrast($color);
 
-  // We intentionally invert the $color and $text-color variables
-  // for the 'secondary' and 'inverse' colors
-  @if $color-name == 'secondary' or $color-name == 'inverse' {
-    $color: map-get($vals, 'text-color');
-    $text-color: map-get($vals, 'color');
-  }
-
-  // Create or override contextual background variant
-  @include bg-variant('.bg-#{$color-name}', $color);
-
-  // Force accessible text color on background variant class
-  .bg-#{$color-name} {
+  .bg-#{$name} {
     color: $text-color;
   }
 
-  // Add opt-in link color/style overrides
-  @if $color-name != 'secondary' {
-    .bg-#{$color-name}-link {
-      color: $text-color;
-      text-decoration: underline;
+  // Opt-in link styling for links placed on the background
+  .bg-#{$name}-link {
+    color: $text-color;
+    text-decoration: underline;
 
-      @include hover-focus {
-        color: get-hover-color($text-color);
-      }
+    @include hover-focus() {
+      color: if(lightness($text-color) > 50, shade-color($text-color, 25%), tint-color($text-color, 40%));
     }
   }
 
-  // Create transparent variants
-  @each $t-key, $t-val in $bg-transparencies {
-    // Create contextual background variant
-    @include bg-variant('.bg-#{$color-name}-t-#{$t-key}', rgba($color, $t-val));
-
-    // Force accessible text color on background variant class
-    .bg-#{$color-name}-t-#{$t-key} {
+  // Transparent variants
+  @each $key, $alpha in $bg-transparencies {
+    .bg-#{$name}-t-#{$key} {
+      background-color: rgba($color, $alpha) !important;
       color: $text-color;
     }
   }
+}
+
+@each $name, $color in $theme-colors {
+  @include athena-bg-variant($name, $color);
+}
+
+// Links and inline code on colored backgrounds take the background's text
+// color (still underlined), since Athena's link colors fail contrast on most
+// theme colors. Dark surfaces (secondary, dark) keep Horizon Blue links; see
+// _reset.scss.
+@each $name, $color in map-remove($theme-colors, 'secondary', 'dark') {
+  .bg-#{$name},
+  .text-bg-#{$name} {
+    --#{$prefix}link-color-rgb: #{to-rgb(color-contrast($color))};
+    --#{$prefix}link-hover-color-rgb: #{to-rgb(color-contrast($color))};
+
+    code {
+      color: inherit;
+    }
+  }
+}
+
+.bg-secondary,
+.bg-dark,
+.text-bg-secondary,
+.text-bg-dark {
+  code {
+    color: inherit;
+  }
+}
+
+@each $name, $color in $athena-extended-colors {
+  .bg-#{$name} {
+    background-color: $color !important;
+  }
+
+  .text-#{$name} {
+    color: $color !important;
+  }
+
+  @include athena-bg-variant($name, $color);
 }

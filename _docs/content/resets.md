@@ -5,9 +5,9 @@ description: Athena includes various cross-browser style resets to provide an el
 tags: content
 ---
 
-Part of Athena's job is to provide an elegant, consistent, and simple baseline to build upon. We use a combination of our own opinionated resets and [Bootstrap's Reboot](https://v4-alpha.getbootstrap.com/content/reboot/), a collection of element-specific CSS changes in a single file, to kickstart that.
+Part of Athena's job is to provide an elegant, consistent, and simple baseline to build upon. Athena combines [Bootstrap 5's Reboot](https://getbootstrap.com/docs/5.3/content/reboot/), a collection of element-specific CSS changes in a single file, with a short set of its own opinionated resets.
 
-Reboot builds upon [Normalize](https://necolas.github.io/normalize.css/), providing many HTML elements with somewhat opinionated styles using only element selectors. Additional styling is done only with classes. For example, we reboot some `<table>` styles for a simpler baseline and later provide `.table`, `.table-bordered`, and more.
+Reboot builds on [Normalize](https://necolas.github.io/normalize.css/), giving many HTML elements somewhat opinionated styles using only element selectors. Additional styling is done only with classes. For example, Reboot resets some `<table>` styles for a simpler baseline, and Athena then provides `.table`, `.table-bordered`, and more.
 
 
 ## Contents
@@ -17,7 +17,7 @@ Reboot builds upon [Normalize](https://necolas.github.io/normalize.css/), provid
 
 ## Approach
 
-Listed below are guidelines and reasons for resetting element styles in Athena:
+These are the guidelines behind Athena's element resets:
 
 - Update some browser default values to use `rem`s instead of `em`s for scalable component spacing.
 - Avoid `margin-top`. Vertical margins can collapse, yielding unexpected results. More importantly though, a single direction of `margin` is a simpler mental model.
@@ -27,33 +27,43 @@ Listed below are guidelines and reasons for resetting element styles in Athena:
 
 ## Page defaults
 
-The `<html>` and `<body>` elements are updated to provide better page-wide defaults. More specifically:
+The `<html>` and `<body>` elements are updated to provide better page-wide defaults:
 
-- The `box-sizing` is globally set on every element—including `*:before` and `*:after`, to `border-box`. This ensures that the declared width of element is never exceeded due to padding or border.
-- No base `font-size` is declared on the `<html>`, but `16px` is assumed (the browser default).
-  - Note that Athena applies different font sizes on `<body>` at different breakpoints: `.875rem` by default, and `1rem` at the `-md` breakpoint and up. Font size adjustments are applied on the `<body>` using `rem` units for easy responsive type-scaling via media queries while respecting user preferences and ensuring a more accessible approach.
-  - Athena intentionally does not utilize or recommend a [responsive typography](https://v4-alpha.getbootstrap.com/content/typography/#responsive-typography) approach due to the need for fine-tuned font size customizations across the framework, and the fact that this method makes browser-level font size adjustments less flexible.
-- The `<body>` also sets a global `font-family` and `line-height`. This is inherited later by some form elements to prevent font inconsistencies.
-- For safety, the `<body>` has a declared `background-color`, defaulting to `#fff`.
-- Global `<a>` and `<button>` transitions are applied when $enable-transitions is true.
+- **`box-sizing` is `border-box` on every element**, including `*::before` and `*::after`, so padding and borders never push an element past its declared width.
+- **No base `font-size` is set on `<html>`.** The browser default (usually 16px) is assumed, so visitors' own font size settings are respected.
+- **Body text is responsive.** Athena sets `<body>` to `.875rem` below the `md` breakpoint and `1rem` from `md` up, through Bootstrap's `--bs-body-font-size` custom property. Athena does not use Bootstrap's responsive font sizing (RFS) for type; sizes are set per element in `rem`s instead.
+- **`<body>` sets the global `font-family` (Montserrat), `line-height`, text color, and `background-color`.** Text and background colors come from CSS custom properties, so they switch automatically inside a `data-bs-theme="dark"` section.
+- **Links are underlined.** Athena keeps the underline on links at all times, because color alone isn't enough to identify a link. Links use a darker Horizon Blue on light surfaces and Horizon Blue on dark ones.
+
+
+## Focus and motion
+
+Athena replaces Bootstrap 5's translucent box-shadow focus rings with a solid outline on links, buttons, form controls, and anything with a `tabindex`. The outline appears on `:focus-visible`, so it shows for keyboard users without flashing on mouse clicks.
+
+- **On light surfaces the outline is black.** It's 3px wide with a 2px offset.
+- **On dark surfaces the outline is Bold Gold.** This applies inside `data-bs-theme="dark"` and on `.bg-secondary`, `.bg-dark`, `.text-bg-secondary`, and `.text-bg-dark`.
+
+Links and buttons get a short color transition when `$enable-transitions` is true. Athena turns those transitions off for visitors who set `prefers-reduced-motion: reduce` in their operating system. Bootstrap's own components follow the same preference.
+
+Don't remove focus outlines with `outline: 0` or `outline: none`. If a design needs a different focus style, replace the outline with another visible indicator.
 
 
 ## Font stack
 
-Unlike Bootstrap 4, Athena provides an opinionated font stack and does not rely on system fonts unless no other font libraries can be loaded. Athena's base font family is its sans-serif stack:
+Athena self-hosts the brand's web typefaces rather than relying on system fonts. The base font family is Montserrat:
 
 {% highlight 'scss' %}
-$font-family-sans-serif: 'UCF Sans Serif Alt', 'Helvetica Neue', Arial, sans-serif;
+$font-family-sans-serif: Montserrat, 'Helvetica Neue', Arial, sans-serif;
 {% endhighlight %}
 
-This `font-family` is applied to the `<body>` and automatically inherited globally throughout Athena.
+This `font-family` is applied to `<body>` and inherited throughout Athena. Headings use Oswald and code uses Roboto Mono; see [typography]({{ '/content/typography' | url }}#typefaces) for details.
 
 
 ## Headings and paragraphs
 
-All heading elements—e.g., `<h1>`—and `<p>` are reset to have their `margin-top` removed. Headings have `margin-bottom: .5rem` added and paragraphs `margin-bottom: 1rem` for easy spacing.
+All heading elements, such as `<h1>`, and `<p>` have their `margin-top` removed. Headings have `margin-bottom: .5rem` and paragraphs `margin-bottom: 1rem` for easy spacing.
 
-Like with the base `<body>` font size, all headings increase in size at the `-md` breakpoint in Athena.
+Headings are set in Oswald at weight 600. Like the base `<body>` font size, all headings increase in size at the `md` breakpoint.
 
 {% example %}
 <h1>h1 heading</h1>
@@ -111,7 +121,7 @@ All lists—`<ul>`, `<ol>`, and `<dl>`—have their `margin-top` removed and a `
 </ol>
 {% endexample %}
 
-For simpler styling, clear hierarchy, and better spacing, description lists have updated `margin`s. `<dd>`s reset `margin-left` to `0` and add `margin-bottom: .5rem`. `<dt>`s are **bolded**.
+For simpler styling, clear hierarchy, and better spacing, description lists have updated `margin`s. `<dd>`s reset `margin-left` to `0` and add `margin-bottom: .5rem`. `<dt>`s are bold.
 
 {% example %}
 <dl>
@@ -128,7 +138,7 @@ For simpler styling, clear hierarchy, and better spacing, description lists have
 
 ## Preformatted text
 
-The `<pre>` element is reset to remove its `margin-top` and use `rem` units for its `margin-bottom`.
+The `<pre>` element is reset to remove its `margin-top` and use `rem` units for its `margin-bottom`. It's set in Roboto Mono.
 
 {% example %}
 <pre>
@@ -141,7 +151,7 @@ The `<pre>` element is reset to remove its `margin-top` and use `rem` units for 
 
 ## Tables
 
-Tables are slightly adjusted to style `<caption>`s, collapse borders, and ensure consistent `text-align` throughout. Additional changes for borders, padding, and more come with [the `.table` class]({{ '/content/tables' | url }}).
+Tables are slightly adjusted to style `<caption>`s, collapse borders, and ensure consistent `text-align` throughout. Captions sit below the table by default. Additional changes for borders, padding, and more come with [the `.table` class]({{ '/content/tables' | url }}).
 
 <div class="afd-example">
   <table>
@@ -184,12 +194,12 @@ Tables are slightly adjusted to style `<caption>`s, collapse borders, and ensure
 
 Various form elements have been rebooted for simpler base styles. Here are some of the most notable changes:
 
-- `<fieldset>`s have no borders, padding, or margin so they can be easily used as wrappers for individual inputs or groups of inputs.
-- `<legend>`s, like fieldsets, have also been restyled to be displayed as a heading of sorts.
-- `<label>`s are set to `display: inline-block` to allow `margin` to be applied.
-- `<input>`s, `<select>`s, `<textarea>`s, and `<button>`s are mostly addressed by Normalize, but Reboot removes their `margin` and sets `line-height: inherit`, too.
-- `<textarea>`s are modified to only be resizable vertically as horizontal resizing often "breaks" page layout.
-- `<button>`s, `<input>`s, `<optgroup>`s, `<select>`s, and `<textarea>`s have `$font-family-base` explicitly applied to them in Athena.
+- **`<fieldset>`s have no borders, padding, or margin**, so they can be used as wrappers for individual inputs or groups of inputs.
+- **`<legend>`s are restyled to display as a heading of sorts.**
+- **`<label>`s are set to `display: inline-block`** so `margin` can be applied.
+- **`<input>`s, `<select>`s, `<textarea>`s, and `<button>`s inherit the font.** Reboot removes their `margin` and sets `font-family`, `font-size`, and `line-height` to `inherit`.
+- **`<textarea>`s only resize vertically**, because horizontal resizing often breaks page layout.
+- **`<button>`s and `<input>` button elements get `cursor: pointer`** when they're not disabled.
 
 These changes, and more, are demonstrated below.
 
@@ -275,19 +285,19 @@ These changes, and more, are demonstrated below.
 
 ### Address
 
-The `<address>` element is updated to reset the browser default `font-style` from `italic` to `normal`. `line-height` is also now inherited, and `margin-bottom: 1rem` has been added. `<address>`s are for presenting contact information for the nearest ancestor (or an entire body of work). Preserve formatting by ending lines with `<br>`.
+The `<address>` element's browser default `font-style` is reset from `italic` to `normal`. `line-height` is inherited, and `margin-bottom: 1rem` is added. `<address>`s are for presenting contact information for the nearest ancestor (or an entire body of work). Preserve formatting by ending lines with `<br>`.
 
 <div class="afd-example">
   <address>
-    <strong>Twitter, Inc.</strong><br>
-    1355 Market St, Suite 900<br>
-    San Francisco, CA 94103<br>
-    <abbr title="Phone">P:</abbr> (123) 456-7890
+    <strong>University of Central Florida</strong><br>
+    4000 Central Florida Blvd.<br>
+    Orlando, FL 32816<br>
+    <abbr title="Phone">P:</abbr> (407) 823-2000
   </address>
 
   <address>
     <strong>Full Name</strong><br>
-    <a href="mailto:#">first.last@example.com</a>
+    <a href="mailto:first.last@example.com">first.last@example.com</a>
   </address>
 </div>
 
@@ -295,35 +305,29 @@ The `<address>` element is updated to reset the browser default `font-style` fro
 
 The default `margin` on blockquotes is `1em 40px`, so we reset that to `0 0 1rem` for something more consistent with other elements.
 
-`<cite>` elements have forced unitalicized text in Athena.
+Athena sets `<cite>` to `font-style: normal`. Browsers italicize it by default.
 
 <div class="afd-example">
   <blockquote class="blockquote">
     <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante.</p>
-    <footer>Someone famous in <cite title="Source Title">Source Title</cite></footer>
+    <footer class="blockquote-footer">Someone famous in <cite title="Source Title">Source Title</cite></footer>
   </blockquote>
 </div>
 
 ### Inline elements
 
-The `<abbr>` element receives basic styling to make it stand out amongst paragraph text.
+The `<abbr>` element with a `title` gets a dotted underline and a help cursor to make it stand out among paragraph text.
 
 <div class="afd-example">
   Nulla <abbr title="attribute">attr</abbr> vitae elit libero, a pharetra augue.
 </div>
 
-## HTML5 `[hidden]` attribute
+## HTML `[hidden]` attribute
 
-HTML5 adds [a new global attribute named `[hidden]`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/hidden), which is styled as `display: none` by default. Borrowing an idea from [PureCSS](https://purecss.io), we improve upon this default by making `[hidden] { display: none !important; }` to help prevent its `display` from getting accidentally overridden.
+The [`hidden` attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/hidden) is styled as `display: none` by default. Reboot makes it `[hidden] { display: none !important; }` so its `display` can't be accidentally overridden.
 
 {% highlight 'html' %}
 <input type="text" hidden>
 {% endhighlight %}
 
-{% callout 'warning' %}
-#### jQuery incompatibility
-
-`[hidden]` is not compatible with jQuery's `$(...).hide()` and `$(...).show()` methods. Therefore, we don't currently especially endorse `[hidden]` over other techniques for managing the `display` of elements.
-{% endcallout %}
-
-To merely toggle the visibility of an element, meaning its `display` is not modified and the element can still affect the flow of the document, use [the `.invisible` class]({{ '/utilities/visibility-property' | url }}) instead.
+Toggle it from JavaScript with `element.hidden = true` or `false`. To hide an element visually while keeping it in the document flow, use [the `.invisible` class]({{ '/utilities/visibility-property' | url }}) instead.

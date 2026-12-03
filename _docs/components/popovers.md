@@ -1,7 +1,7 @@
 ---
 layout: docs
 title: Popovers
-description: Documentation and examples for adding Bootstrap popovers, like those found in iOS, to any element on your site.
+description: Documentation and examples for adding popovers, like those found in iOS, to any element on your site.
 tags: components
 ---
 
@@ -15,128 +15,133 @@ Add small overlay content, like those found in iOS, to any element for housing s
 
 ## Overview
 
-Things to know when using popovers:
+Things to know when using the popover plugin:
 
-- Popovers rely on the 3rd party library [Tether](http://tether.io/) as well as Athena's JavaScript for positioning. You must include [tether.min.js](https://github.com/HubSpot/tether/blob/master/dist/js/tether.min.js) before framework.min.js in order for popovers to work!
+- Popovers are positioned with [Popper](https://popper.js.org/), which is bundled into `framework.min.js`. v1 required a separate Tether script; Tether is no longer used and you don't need to load anything extra.
+- Popovers require the [tooltip plugin]({{ '/components/tooltips' | url }}), which is also part of `framework.min.js`.
 - Popovers are opt-in for performance reasons, so **you must initialize them yourself**.
 - Zero-length `title` and `content` values will never show a popover.
-- Specify `container: 'body'` to avoid rendering problems in more complex components (like our input groups, button groups, etc).
+- Specify `container: 'body'` to avoid rendering problems in more complex components (like input groups and button groups).
 - Triggering popovers on hidden elements will not work.
 - Popovers for `.disabled` or `disabled` elements must be triggered on a wrapper element.
-- When triggered from hyperlinks that span multiple lines, popovers will be centered. Use `white-space: nowrap;` on your `<a>`s to avoid this behavior.
+- When triggered from anchors that wrap across multiple lines, popovers will be centered between the anchors' overall width. Use `.text-nowrap` on your `<a>`s to avoid this behavior.
+- Popovers must be hidden before their corresponding elements have been removed from the DOM.
+- The plugin uses plain JavaScript. There is no jQuery interface in v2.
+
+Athena's popovers have square corners.
 
 Got all that? Great, let's see how they work with some examples.
 
 
-## Example: Enable popovers everywhere
+## Examples
 
-One way to initialize all popovers on a page would be to select them by their `data-toggle` attribute:
+### Enable popovers
 
-{% highlight 'js' %}
-$(function () {
-  $('[data-toggle="popover"]').popover()
-})
-{% endhighlight %}
-
-
-## Example: Using the `container` option
-
-When you have some styles on a parent element that interfere with a popover, you'll want to specify a custom `container` so that the popover's HTML appears within that element instead.
+One way to initialize all popovers on a page is to select them by their `data-bs-toggle` attribute:
 
 {% highlight 'js' %}
-$(function () {
-  $('.example-popover').popover({
-    container: 'body'
-  })
-})
+document.querySelectorAll('[data-bs-toggle="popover"]').forEach((el) => new bootstrap.Popover(el));
 {% endhighlight %}
 
+### Live demo
 
-## Static popover
+{% example %}
+<button type="button" class="btn btn-lg btn-primary" data-bs-toggle="popover" data-bs-title="Popover title" data-bs-content="And here's some amazing content. It's very engaging. Right?">Click to toggle popover</button>
+{% endexample %}
 
-Four options are available: top, right, bottom, and left aligned.
+### Static popover
+
+The popover's markup, shown without the plugin. The plugin sets the `.bs-popover-{top|end|bottom|start}` class and positions the arrow for you; this static demo positions the arrows with inline styles.
 
 <div class="afd-example afd-example-popover-static">
-  <div class="popover popover-top">
-    <h3 class="popover-title">Popover top</h3>
-    <div class="popover-content">
-      <p>Sed posuere consectetur est at lobortis. Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum.</p>
+  <div class="popover bs-popover-top" role="tooltip">
+    <div class="popover-arrow" style="left: calc(50% - .5rem)"></div>
+    <h3 class="popover-header">Popover top</h3>
+    <div class="popover-body">
+      <p class="mb-0">Sed posuere consectetur est at lobortis. Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum.</p>
     </div>
   </div>
 
-  <div class="popover popover-right">
-    <h3 class="popover-title">Popover right</h3>
-    <div class="popover-content">
-      <p>Sed posuere consectetur est at lobortis. Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum.</p>
+  <div class="popover bs-popover-end" role="tooltip">
+    <div class="popover-arrow" style="top: calc(50% - .5rem)"></div>
+    <h3 class="popover-header">Popover end</h3>
+    <div class="popover-body">
+      <p class="mb-0">Sed posuere consectetur est at lobortis. Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum.</p>
     </div>
   </div>
 
-  <div class="popover popover-bottom">
-    <h3 class="popover-title">Popover bottom</h3>
-
-    <div class="popover-content">
-      <p>Sed posuere consectetur est at lobortis. Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum.</p>
+  <div class="popover bs-popover-bottom" role="tooltip">
+    <div class="popover-arrow" style="left: calc(50% - .5rem)"></div>
+    <h3 class="popover-header">Popover bottom</h3>
+    <div class="popover-body">
+      <p class="mb-0">Sed posuere consectetur est at lobortis. Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum.</p>
     </div>
   </div>
 
-  <div class="popover popover-left">
-    <h3 class="popover-title">Popover left</h3>
-    <div class="popover-content">
-      <p>Sed posuere consectetur est at lobortis. Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum.</p>
+  <div class="popover bs-popover-start" role="tooltip">
+    <div class="popover-arrow" style="top: calc(50% - .5rem)"></div>
+    <h3 class="popover-header">Popover start</h3>
+    <div class="popover-body">
+      <p class="mb-0">Sed posuere consectetur est at lobortis. Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum.</p>
     </div>
   </div>
 
   <div class="clearfix"></div>
 </div>
 
-
-## Live demo
-
-{% example html %}
-<button type="button" class="btn btn-lg btn-danger" data-toggle="popover" title="Popover title" data-content="And here's some amazing content. It's very engaging. Right?">Click to toggle popover</button>
-{% endexample %}
+v1's `.popover-title`, `.popover-content`, and `.popover-{top|right|bottom|left}` are now `.popover-header`, `.popover-body`, and `.bs-popover-{top|end|bottom|start}`.
 
 ### Four directions
 
-<div class="afd-example popover-demo">
+Four options are available: top, right, bottom, and left.
+
+<div class="afd-example">
   <div class="afd-example-popovers">
-    <button type="button" class="btn btn-default" data-container="body" data-toggle="popover" data-placement="top" data-content="Vivamus sagittis lacus vel augue laoreet rutrum faucibus.">
+    <button type="button" class="btn btn-default" data-bs-container="body" data-bs-toggle="popover" data-bs-placement="top" data-bs-content="Top popover">
       Popover on top
     </button>
-    <button type="button" class="btn btn-default" data-container="body" data-toggle="popover" data-placement="right" data-content="Vivamus sagittis lacus vel augue laoreet rutrum faucibus.">
+    <button type="button" class="btn btn-default" data-bs-container="body" data-bs-toggle="popover" data-bs-placement="right" data-bs-content="Right popover">
       Popover on right
     </button>
-    <button type="button" class="btn btn-default" data-container="body" data-toggle="popover" data-placement="bottom" data-content="Vivamus sagittis lacus vel augue laoreet rutrum faucibus.">
+    <button type="button" class="btn btn-default" data-bs-container="body" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-content="Bottom popover">
       Popover on bottom
     </button>
-    <button type="button" class="btn btn-default" data-container="body" data-toggle="popover" data-placement="left" data-content="Vivamus sagittis lacus vel augue laoreet rutrum faucibus.">
+    <button type="button" class="btn btn-default" data-bs-container="body" data-bs-toggle="popover" data-bs-placement="left" data-bs-content="Left popover">
       Popover on left
     </button>
   </div>
 </div>
 
 {% highlight 'html' %}
-<button type="button" class="btn btn-default" data-container="body" data-toggle="popover" data-placement="top" data-content="Vivamus sagittis lacus vel augue laoreet rutrum faucibus.">
+<button type="button" class="btn btn-default" data-bs-container="body" data-bs-toggle="popover" data-bs-placement="top" data-bs-content="Top popover">
   Popover on top
 </button>
-
-<button type="button" class="btn btn-default" data-container="body" data-toggle="popover" data-placement="right" data-content="Vivamus sagittis lacus vel augue laoreet rutrum faucibus.">
+<button type="button" class="btn btn-default" data-bs-container="body" data-bs-toggle="popover" data-bs-placement="right" data-bs-content="Right popover">
   Popover on right
 </button>
-
-<button type="button" class="btn btn-default" data-container="body" data-toggle="popover" data-placement="bottom" data-content="Vivamus
-sagittis lacus vel augue laoreet rutrum faucibus.">
+<button type="button" class="btn btn-default" data-bs-container="body" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-content="Bottom popover">
   Popover on bottom
 </button>
-
-<button type="button" class="btn btn-default" data-container="body" data-toggle="popover" data-placement="left" data-content="Vivamus sagittis lacus vel augue laoreet rutrum faucibus.">
+<button type="button" class="btn btn-default" data-bs-container="body" data-bs-toggle="popover" data-bs-placement="left" data-bs-content="Left popover">
   Popover on left
 </button>
 {% endhighlight %}
 
+### Custom `container`
+
+When you have some styles on a parent element that interfere with a popover, you'll want to specify a custom `container` so that the popover's HTML appears within that element instead. This is common in responsive tables, input groups, and the like.
+
+{% highlight 'js' %}
+const popover = new bootstrap.Popover('.example-popover', {
+  container: 'body'
+});
+{% endhighlight %}
+
+Another situation where you'll want to set an explicit custom `container` is popovers inside a [modal dialog]({{ '/components/modal' | url }}), to make sure that the popover itself is appended to the modal.
+
 ### Dismiss on next click
 
-Use the `focus` trigger to dismiss popovers on the next click that the user makes.
+Use the `focus` trigger to dismiss popovers on the user's next click of a different element.
 
 {% callout 'danger' %}
 #### Specific markup required for dismiss-on-next-click
@@ -144,28 +149,51 @@ Use the `focus` trigger to dismiss popovers on the next click that the user make
 For proper cross-browser and cross-platform behavior, you must use the `<a>` tag, _not_ the `<button>` tag, and you also must include a [`tabindex`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/tabindex) attribute.
 {% endcallout %}
 
-{% example html %}
-<a tabindex="0" class="btn btn-lg btn-danger" role="button" data-toggle="popover" data-trigger="focus" title="Dismissible popover" data-content="And here's some amazing content. It's very engaging. Right?">Dismissible popover</a>
+{% example %}
+<a tabindex="0" class="btn btn-lg btn-primary" role="button" data-bs-toggle="popover" data-bs-trigger="focus" data-bs-title="Dismissible popover" data-bs-content="And here's some amazing content. It's very engaging. Right?">Dismissible popover</a>
 {% endexample %}
 
 {% highlight 'js' %}
-$('.popover-dismiss').popover({
+const popover = new bootstrap.Popover('.popover-dismiss', {
   trigger: 'focus'
-})
+});
 {% endhighlight %}
+
+### Disabled elements
+
+Elements with the `disabled` attribute aren't interactive, meaning users cannot hover or click them to trigger a popover (or tooltip). As a workaround, trigger the popover from a wrapper `<div>` or `<span>`, ideally made keyboard-focusable using `tabindex="0"`.
+
+For disabled popover triggers, you may also prefer `data-bs-trigger="hover focus"` so that the popover appears as immediate visual feedback to your users, as they may not expect to _click_ on a disabled element.
+
+{% example %}
+<span class="d-inline-block" tabindex="0" data-bs-toggle="popover" data-bs-trigger="hover focus" data-bs-content="Disabled popover">
+  <button class="btn btn-primary" type="button" disabled>Disabled button</button>
+</span>
+{% endexample %}
 
 
 ## Usage
 
 Enable popovers via JavaScript:
 
-{% highlight 'js' %}$('#example').popover(options){% endhighlight %}
+{% highlight 'js' %}
+const exampleEl = document.getElementById('example');
+const popover = new bootstrap.Popover(exampleEl, options);
+{% endhighlight %}
+
+{% callout 'warning' %}
+#### Making popovers work for keyboard and assistive technology users
+
+To allow keyboard users to activate your popovers, you should only add them to HTML elements that are traditionally keyboard-focusable and interactive (such as links or form controls). While the plugin makes the trigger reference its popover with `aria-describedby`, the content of a popover is not announced as part of the trigger's accessible name. Avoid putting interactive content, such as form controls or links, inside a popover; if you need it, consider a [modal]({{ '/components/modal' | url }}) or [offcanvas]({{ '/components/offcanvas' | url }}) instead.
+{% endcallout %}
 
 ### Options
 
-Options can be passed via data attributes or JavaScript. For data attributes, append the option name to `data-`, as in `data-animation=""`.
+Options can be passed via data attributes or JavaScript. For data attributes, append the option name to `data-bs-`, as in `data-bs-animation="false"`. Use kebab case for multi-word option names, such as `data-bs-custom-class="beautifier"` for `customClass`.
 
-<table class="table table-bordered table-striped table-responsive">
+Popovers accept all of the [tooltip options]({{ '/components/tooltips' | url }}#options), plus `content`. The defaults that differ from tooltips are listed here.
+
+<table class="table table-bordered table-striped">
   <thead>
     <tr>
       <th style="width: 100px;">Name</th>
@@ -176,169 +204,147 @@ Options can be passed via data attributes or JavaScript. For data attributes, ap
   </thead>
   <tbody>
     <tr>
-      <td>animation</td>
-      <td>boolean</td>
-      <td>true</td>
-      <td>Apply a CSS fade transition to the popover</td>
+      <td><code>content</code></td>
+      <td>string, element, function</td>
+      <td><code>''</code></td>
+      <td>The popover's text content. If a function is given, it will be called with its <code>this</code> reference set to the element that the popover is attached to.</td>
     </tr>
     <tr>
-      <td>container</td>
-      <td>string | false</td>
-      <td>false</td>
-      <td>
-        <p>Appends the popover to a specific element. Example: <code>container: 'body'</code>. This option is particularly useful in that it allows you to position the popover in the flow of the document near the triggering element - which will prevent the popover from floating away from the triggering element during a window resize.</p>
-      </td>
+      <td><code>offset</code></td>
+      <td>number, string, function</td>
+      <td><code>[0, 8]</code></td>
+      <td>Offset of the popover relative to its target. You can pass a string in data attributes with comma-separated values like: <code>data-bs-offset="10,20"</code>.</td>
     </tr>
     <tr>
-      <td>content</td>
-      <td>string | element | function</td>
-      <td>''</td>
-      <td>
-        <p>Default content value if <code>data-content</code> attribute isn't present.</p>
-        <p>If a function is given, it will be called with its <code>this</code> reference set to the element that the popover is attached to.</p>
-      </td>
+      <td><code>placement</code></td>
+      <td>string, function</td>
+      <td><code>'right'</code></td>
+      <td>How to position the popover: auto, top, bottom, left, right. When <code>auto</code> is specified, it will dynamically reorient the popover.</td>
     </tr>
     <tr>
-      <td>delay</td>
-      <td>number | object</td>
-      <td>0</td>
-      <td>
-        <p>Delay showing and hiding the popover (ms) - does not apply to manual trigger type</p>
-        <p>If a number is supplied, delay is applied to both hide/show</p>
-        <p>Object structure is: <code>delay: { "show": 500, "hide": 100 }</code></p>
-      </td>
-    </tr>
-    <tr>
-      <td>html</td>
-      <td>boolean</td>
-      <td>false</td>
-      <td>Insert HTML into the popover. If false, jQuery's <code>text</code> method will be used to insert content into the DOM. Use text if you're worried about XSS attacks.</td>
-    </tr>
-    <tr>
-      <td>placement</td>
-      <td>string | function</td>
-      <td>'right'</td>
-      <td>
-        <p>How to position the popover - top | bottom | left | right.</p>
-        <p>When a function is used to determine the placement, it is called with the popover DOM node as its first argument and the triggering element DOM node as its second. The <code>this</code> context is set to the popover instance.</p>
-      </td>
-    </tr>
-    <tr>
-      <td>selector</td>
+      <td><code>template</code></td>
       <td>string</td>
-      <td>false</td>
-      <td>If a selector is provided, popover objects will be delegated to the specified targets. In practice, this is used to enable dynamic HTML content to have popovers added. See <a href="https://github.com/twbs/bootstrap/issues/4215">this</a> and <a href="https://jsbin.com/zopod/1/edit">an informative example</a>.</td>
+      <td><code>'&lt;div class="popover" role="tooltip"&gt;&lt;div class="popover-arrow"&gt;&lt;/div&gt;&lt;h3 class="popover-header"&gt;&lt;/h3&gt;&lt;div class="popover-body"&gt;&lt;/div&gt;&lt;/div&gt;'</code></td>
+      <td>Base HTML to use when creating the popover. The popover's <code>title</code> will be injected into the <code>.popover-header</code>, and its <code>content</code> into the <code>.popover-body</code>. <code>.popover-arrow</code> will become the popover's arrow. The outermost wrapper element should have the <code>.popover</code> class and <code>role="tooltip"</code>.</td>
     </tr>
     <tr>
-      <td>template</td>
+      <td><code>trigger</code></td>
       <td>string</td>
-      <td><code>'&lt;div class="popover" role="tooltip"&gt;&lt;div class="popover-arrow"&gt;&lt;/div&gt;&lt;h3 class="popover-title"&gt;&lt;/h3&gt;&lt;div class="popover-content"&gt;&lt;/div&gt;&lt;/div&gt;'</code></td>
-      <td>
-        <p>Base HTML to use when creating the popover.</p>
-        <p>The popover's <code>title</code> will be injected into the <code>.popover-title</code>.</p>
-        <p>The popover's <code>content</code> will be injected into the <code>.popover-content</code>.</p>
-        <p><code>.popover-arrow</code> will become the popover's arrow.</p>
-        <p>The outermost wrapper element should have the <code>.popover</code> class.</p>
-      </td>
-    </tr>
-    <tr>
-      <td>title</td>
-      <td>string | element | function</td>
-      <td>''</td>
-      <td>
-        <p>Default title value if <code>title</code> attribute isn't present.</p>
-        <p>If a function is given, it will be called with its <code>this</code> reference set to the element that the popover is attached to.</p>
-      </td>
-    </tr>
-    <tr>
-      <td>trigger</td>
-      <td>string</td>
-      <td>'click'</td>
-      <td>How popover is triggered - click | hover | focus | manual. You may pass multiple triggers; separate them with a space. `manual` cannot be combined with any other trigger.</td>
-    </tr>
-    <tr>
-      <td>constraints</td>
-      <td>Array</td>
-      <td>'hover focus'</td>
-      <td>An array of constraints - passed through to Tether. For more information refer to Tether's <a href="http://tether.io/#constraints">constraint docs</a>.</td>
-    </tr>
-    <tr>
-      <td>offset</td>
-      <td>string</td>
-      <td>'0 0'</td>
-      <td>Offset of the popover relative to its target. For more information refer to Tether's <a href="http://tether.io/#offset">offset docs</a>.</td>
+      <td><code>'click'</code></td>
+      <td>How the popover is triggered: click, hover, focus, manual. You may pass multiple triggers; separate them with a space. <code>manual</code> cannot be combined with any other trigger.</td>
     </tr>
   </tbody>
 </table>
 
-{% callout 'info' %}
-#### Data attributes for individual popovers
-
-Options for individual popovers can alternatively be specified through the use of data attributes, as explained above.
-{% endcallout %}
+v1's Tether-based `constraints` option and string `offset` format are gone.
 
 ### Methods
 
-#### `$().popover(options)`
+All API methods are asynchronous and start a transition. They return to the caller as soon as the transition is started, but before it ends.
 
-Initializes popovers for an element collection.
-
-#### `.popover('show')`
-
-Reveals an element's popover. **Returns to the caller before the popover has actually been shown** (i.e. before the `shown.bs.popover` event occurs). This is considered a "manual" triggering of the popover. Popovers whose both title and content are zero-length are never displayed.
-
-{% highlight 'js' %}$('#element').popover('show'){% endhighlight %}
-
-#### `.popover('hide')`
-
-Hides an element's popover. **Returns to the caller before the popover has actually been hidden** (i.e. before the `hidden.bs.popover` event occurs). This is considered a "manual" triggering of the popover.
-
-{% highlight 'js' %}$('#element').popover('hide'){% endhighlight %}
-
-#### `.popover('toggle')`
-
-Toggles an element's popover. **Returns to the caller before the popover has actually been shown or hidden** (i.e. before the `shown.bs.popover` or `hidden.bs.popover` event occurs). This is considered a "manual" triggering of the popover.
-
-{% highlight 'js' %}$('#element').popover('toggle'){% endhighlight %}
-
-#### `.popover('dispose')`
-
-Hides and destroys an element's popover. Popovers that use delegation (which are created using [the `selector` option](#options)) cannot be individually destroyed on descendant trigger elements.
-
-
-{% highlight 'js' %}$('#element').popover('dispose'){% endhighlight %}
-
-### Events
-
-<table class="table table-bordered table-striped table-responsive">
+<table class="table table-bordered table-striped">
   <thead>
-   <tr>
-      <th style="width: 150px;">Event Type</th>
+    <tr>
+      <th>Method</th>
       <th>Description</th>
-   </tr>
+    </tr>
   </thead>
   <tbody>
     <tr>
-      <td>show.bs.popover</td>
-      <td>This event fires immediately when the <code>show</code> instance method is called.</td>
+      <td><code>disable</code></td>
+      <td>Removes the ability for an element's popover to be shown. The popover will only be able to be shown if it is re-enabled.</td>
     </tr>
     <tr>
-      <td>shown.bs.popover</td>
-      <td>This event is fired when the popover has been made visible to the user (will wait for CSS transitions to complete).</td>
+      <td><code>dispose</code></td>
+      <td>Hides and destroys an element's popover (removes stored data on the DOM element). Popovers that use delegation (which are created using the <code>selector</code> option) cannot be individually destroyed on descendant trigger elements.</td>
     </tr>
     <tr>
-      <td>hide.bs.popover</td>
-      <td>This event is fired immediately when the <code>hide</code> instance method has been called.</td>
+      <td><code>enable</code></td>
+      <td>Gives an element's popover the ability to be shown. Popovers are enabled by default.</td>
     </tr>
     <tr>
-      <td>hidden.bs.popover</td>
-      <td>This event is fired when the popover has finished being hidden from the user (will wait for CSS transitions to complete).</td>
+      <td><code>getInstance</code></td>
+      <td>Static method which allows you to get the popover instance associated with a DOM element.</td>
+    </tr>
+    <tr>
+      <td><code>getOrCreateInstance</code></td>
+      <td>Static method which allows you to get the popover instance associated with a DOM element, or create a new one in case it wasn't initialized.</td>
+    </tr>
+    <tr>
+      <td><code>hide</code></td>
+      <td>Hides an element's popover. <strong>Returns to the caller before the popover has actually been hidden</strong> (before the <code>hidden.bs.popover</code> event occurs). This is considered a "manual" triggering of the popover.</td>
+    </tr>
+    <tr>
+      <td><code>setContent</code></td>
+      <td>Gives a way to change the popover's content after its initialization.</td>
+    </tr>
+    <tr>
+      <td><code>show</code></td>
+      <td>Reveals an element's popover. <strong>Returns to the caller before the popover has actually been shown</strong> (before the <code>shown.bs.popover</code> event occurs). This is considered a "manual" triggering of the popover. Popovers whose title and content are both zero-length are never displayed.</td>
+    </tr>
+    <tr>
+      <td><code>toggle</code></td>
+      <td>Toggles an element's popover. <strong>Returns to the caller before the popover has actually been shown or hidden</strong> (before the <code>shown.bs.popover</code> or <code>hidden.bs.popover</code> event occurs). This is considered a "manual" triggering of the popover.</td>
+    </tr>
+    <tr>
+      <td><code>toggleEnabled</code></td>
+      <td>Toggles the ability for an element's popover to be shown or hidden.</td>
+    </tr>
+    <tr>
+      <td><code>update</code></td>
+      <td>Updates the position of an element's popover.</td>
     </tr>
   </tbody>
 </table>
 
 {% highlight 'js' %}
-$('#myPopover').on('hidden.bs.popover', function () {
-  // do something…
-})
+// getOrCreateInstance example
+const popover = bootstrap.Popover.getOrCreateInstance('#example');
+
+// setContent example
+popover.setContent({
+  '.popover-header': 'another title',
+  '.popover-body': 'another content'
+});
+{% endhighlight %}
+
+### Events
+
+<table class="table table-bordered table-striped">
+  <thead>
+    <tr>
+      <th style="width: 150px;">Event type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>hide.bs.popover</code></td>
+      <td>This event is fired immediately when the <code>hide</code> instance method has been called.</td>
+    </tr>
+    <tr>
+      <td><code>hidden.bs.popover</code></td>
+      <td>This event is fired when the popover has finished being hidden from the user (will wait for CSS transitions to complete).</td>
+    </tr>
+    <tr>
+      <td><code>inserted.bs.popover</code></td>
+      <td>This event is fired after the <code>show.bs.popover</code> event when the popover template has been added to the DOM.</td>
+    </tr>
+    <tr>
+      <td><code>show.bs.popover</code></td>
+      <td>This event fires immediately when the <code>show</code> instance method is called.</td>
+    </tr>
+    <tr>
+      <td><code>shown.bs.popover</code></td>
+      <td>This event is fired when the popover has been made visible to the user (will wait for CSS transitions to complete).</td>
+    </tr>
+  </tbody>
+</table>
+
+{% highlight 'js' %}
+const myPopoverTrigger = document.getElementById('myPopover');
+
+myPopoverTrigger.addEventListener('hidden.bs.popover', () => {
+  // do something...
+});
 {% endhighlight %}

@@ -1,209 +1,76 @@
 //
-// Textual form controls
+// Form controls
+//
+// Form controls use a 1px border while buttons use $btn-border-width. The
+// difference is added back to the vertical padding so controls and buttons
+// line up when placed side by side.
 //
 
-.form-control {
-  // Force an increased font size on all screen sizes--primarily to get around
-  // devices that attempt to zoom when an input with a calculated font size of
-  // < 16px is selected.
-  font-size: $font-size-base-md;
-  // Apply calc() here to set accurate vertical padding to line up with buttons.
-  // We don't do this in _variables.scss because $input-padding-y is used to
-  // calculate other variable values and needs to be able to return a value in
-  // rem's.
-  padding: calc(#{$input-padding-y} + #{$btn-border-width - $input-btn-border-width}) $input-padding-x;
+$athena-control-border-offset: $btn-border-width - $input-border-width;
 
-  @include media-breakpoint-up(md) {
-    padding: calc(#{$input-padding-y-md} + #{$btn-border-width - $input-btn-border-width}) $input-padding-x;
-  }
-
-  // Fix where Bootstrap calls box-shadow(), preventing outline replacements
-  // from taking effect when $enable-shadows is false
-  &:focus {
-    box-shadow: $input-box-shadow-focus;
-  }
-
-  .bg-inverse & {
-    // Reset focus/active state border
-    @include form-control-focus();
-
-    // Force a white border to prevent the appearance of a "borderless" input
-    // not matching the height of surrounding group components
-    border-color: $brand-inverse;
-  }
+.form-control,
+.form-select {
+  padding-bottom: calc(#{$input-padding-y} + #{$athena-control-border-offset});
+  padding-top: calc(#{$input-padding-y} + #{$athena-control-border-offset});
 }
 
-// NOTE: qualifying element necessary to match Bootstrap selector
-// sass-lint:disable no-qualifying-elements
-select.form-control {
-  &:not([size]):not([multiple]) {
-    // Apply calc() here to set accurate vertical padding to line up with buttons.
-    height: calc(#{$input-height} + #{($btn-border-width - $input-btn-border-width) * 2} + #{$input-btn-border-width * 2});
-  }
+.form-control-sm,
+.form-select-sm {
+  padding-bottom: calc(#{$input-padding-y-sm} + #{$athena-control-border-offset});
+  padding-top: calc(#{$input-padding-y-sm} + #{$athena-control-border-offset});
 }
-// sass-lint:enable no-qualifying-elements
+
+.form-control-lg,
+.form-select-lg {
+  padding-bottom: calc(#{$input-padding-y-lg} + #{$athena-control-border-offset});
+  padding-top: calc(#{$input-padding-y-lg} + #{$athena-control-border-offset});
+}
+
+// Keep a visible border on controls placed against dark backgrounds.
+[data-bs-theme='dark'] .form-control,
+.bg-secondary .form-control,
+.bg-dark .form-control {
+  border-color: $white;
+}
+
+
+//
+// Search input (Athena)
+//
+
+.form-control-search {
+  background-image: escape-svg(url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 15'><path fill='#{$form-icon-search-color}' d='M14.66,13,11.57,9.94a6.3,6.3,0,0,0,1.11-3.58A6.36,6.36,0,1,0,10,11.58L13,14.66A1.15,1.15,0,0,0,14.66,13ZM6.35,10.38a4,4,0,1,1,4-4A4,4,0,0,1,6.35,10.38Z'/></svg>"));
+  background-position: right $input-padding-x center;
+  background-repeat: no-repeat;
+  background-size: 1.25rem 1.25rem;
+  padding-right: $input-padding-x * 3;
+}
+
+
+//
+// Checks and radios
+//
 
 .form-check-input {
-  height: 1em; // for browsers that can display them a little bit larger
-  margin-right: $form-check-input-margin-x * .5; // Fix text-indent effect on label's first line
-  width: 1em; // for browsers that can display them a little bit larger
+  border-color: rgba($black, .3);
 }
 
 
 //
-// Labels
+// Input groups
+//
+// Addon text sits flush against the control without its own border or fill.
 //
 
-// Use custom padding-top variables on .col-form-label's, since adjusting
-// input line heights from Bootstrap's defaults cause these to become misaligned.
-.col-form-label {
-  padding-top: $col-form-label-padding-top;
+.input-group-text {
+  border-width: 0;
+  color: $input-group-addon-color;
 
-  @include media-breakpoint-up(md) {
-    padding-top: #{strip-unit($col-form-label-padding-top) - (strip-unit($col-form-label-padding-top) * (strip-unit($font-size-base-md) - strip-unit($font-size-base)))}rem;
-  }
-}
-
-.col-form-label-sm {
-  padding-top: $col-form-label-padding-top-sm;
-
-  // media breakpoint override not needed here, as long as .form-control-sm's
-  // font size does not change between any breakpoints
-}
-
-.col-form-label-lg {
-  padding-top: $col-form-label-padding-top-lg;
-
-  @include media-breakpoint-up(md) {
-    padding-top: #{strip-unit($col-form-label-padding-top-lg) - (strip-unit($col-form-label-padding-top) * (strip-unit($font-size-base-md) - strip-unit($font-size-base)))}rem;
-  }
-}
-
-
-//
-// Legends
-//
-
-// For use with horizontal and inline forms, when you need the legend text to
-// be the same size as regular labels, and to align with the form controls.
-.col-form-legend {
-  @include media-breakpoint-up(md) {
-    font-size: $font-size-base-md;
-  }
-}
-
-
-//
-// Form control sizing
-//
-.form-control-sm {
-  // Re-declare font size to override the .form-control font size override above.
-  font-size: $font-size-sm;
-  // Apply calc() here to set accurate vertical padding to line up with buttons.
-  padding: calc(#{$input-padding-y-sm} + #{$btn-border-width - $input-btn-border-width}) $input-padding-x;
-
-  @include media-breakpoint-up(md) {
-    padding: calc(#{$input-padding-y-sm-md} + #{$btn-border-width - $input-btn-border-width}) $input-padding-x;
-  }
-}
-
-// NOTE: qualifying element necessary to match Bootstrap selector
-// sass-lint:disable no-qualifying-elements
-select.form-control-sm {
-  &:not([size]):not([multiple]) {
-    // Apply calc() here to set accurate vertical padding to line up with buttons.
-    height: calc(#{$input-height-sm} + #{($btn-border-width - $input-btn-border-width) * 2} + #{$input-btn-border-width * 2});
-  }
-}
-// sass-lint:enable no-qualifying-elements
-
-.form-control-lg {
-  // Re-declare font size to override the .form-control font size override above.
-  font-size: $font-size-lg;
-  // Apply calc() here to set accurate vertical padding to line up with buttons.
-  padding: calc(#{$input-padding-y-lg} + #{$btn-border-width - $input-btn-border-width}) $input-padding-x;
-
-  @include media-breakpoint-up(md) {
-    padding: calc(#{$input-padding-y-lg-md} + #{$btn-border-width - $input-btn-border-width}) $input-padding-x;
-  }
-}
-
-// NOTE: qualifying element necessary to match Bootstrap selector
-// sass-lint:disable no-qualifying-elements
-select.form-control-lg {
-  &:not([size]):not([multiple]) {
-    // Apply calc() here to set accurate vertical padding to line up with buttons.
-    height: calc(#{$input-height-lg} + #{($btn-border-width - $input-btn-border-width) * 2} + #{$input-btn-border-width * 2});
-  }
-}
-
-select.form-control,
-select.form-control-sm,
-select.form-control-lg {
-  &:not([size]):not([multiple]) {
-    padding-bottom: $select-padding-y;
-    padding-top: $select-padding-y;
-  }
-}
-// sass-lint:enable no-qualifying-elements
-
-// Search input field icon
-.form-control-search {
-  background-image: $form-icon-search;
-  background-position: center right ($input-height * .25);
-  background-repeat: no-repeat;
-  background-size: ($input-height * .5) ($input-height * .5);
-  padding-right: ($input-padding-x * 3);
-}
-
-//
-// Form validation states
-// Can't override mixin logic, so overrides get added here manually.
-//
-.has-success {
-  // Color the label and help text
-  .form-control-feedback,
-  .form-control-label,
-  .col-form-label,
-  .form-check-label,
-  .custom-control {
-    color: $brand-success-aw;
+  &:first-child {
+    padding-left: 0;
   }
 
-  // Set validation states also for addons
-  .input-group-addon {
-    color: $brand-success-aw;
-  }
-}
-
-.has-warning {
-  // Color the label and help text
-  .form-control-feedback,
-  .form-control-label,
-  .col-form-label,
-  .form-check-label,
-  .custom-control {
-    color: $brand-warning-aw;
-  }
-
-  // Set validation states also for addons
-  .input-group-addon {
-    color: $brand-warning-aw;
-  }
-}
-
-.has-danger {
-  // Color the label and help text
-  .form-control-feedback,
-  .form-control-label,
-  .col-form-label,
-  .form-check-label,
-  .custom-control {
-    color: $brand-danger-aw;
-  }
-
-  // Set validation states also for addons
-  .input-group-addon {
-    color: $brand-danger-aw;
+  &:last-child {
+    padding-right: 0;
   }
 }

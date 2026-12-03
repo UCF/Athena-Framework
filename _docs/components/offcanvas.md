@@ -1,0 +1,391 @@
+---
+layout: docs
+title: Offcanvas
+description: Build hidden sidebars into your project for navigation, filters, and more with a few classes and the offcanvas JavaScript plugin.
+tags: components
+---
+
+## Contents
+
+{:toc}
+
+
+## How it works
+
+Offcanvas is a sidebar component that can be toggled via JavaScript to appear from the left, right, top, or bottom edge of the viewport. Buttons or anchors are used as triggers that are attached to specific elements you toggle, and `data-bs-*` attributes are used to invoke the JavaScript. Offcanvas is new in Athena v2, from Bootstrap 5.
+
+- Offcanvas shares some of the same JavaScript code as [modals]({{ '/components/modal' | url }}). Conceptually, they are quite similar, but they are separate plugins.
+- Similarly, some [Sass](https://sass-lang.com/) variables for offcanvas's styles and dimensions are inherited from the modal's variables.
+- When shown, offcanvas includes a default backdrop that can be clicked to hide the offcanvas.
+- Similar to modals, only one offcanvas can be shown at a time.
+- The plugin is part of `framework.min.js` and is available as `bootstrap.Offcanvas`.
+
+Athena sets the offcanvas title in Oswald, like other headings, and adds a divider below the offcanvas header.
+
+{% callout 'info' %}
+#### Bootstrap 6 calls this "Drawer"
+
+Bootstrap 6 renames the offcanvas component to "Drawer." Athena v2 uses Bootstrap 5's `.offcanvas` names. Expect the class names to change in a future major version of Athena; the [migration guide]({{ '/migration' | url }}) will cover it when that happens.
+{% endcallout %}
+
+
+## Examples
+
+### Offcanvas components
+
+Below is an offcanvas example that is shown by default (via `.show` on `.offcanvas`). Offcanvas includes support for a header with a close button and an optional body class for some initial `padding`. We suggest that you include offcanvas headers with dismiss actions whenever possible, or provide an explicit dismiss action.
+
+<div class="afd-example bg-body-secondary p-0 overflow-hidden">
+  <div class="offcanvas offcanvas-start show position-relative" tabindex="-1" id="offcanvasStatic" aria-labelledby="offcanvasStaticLabel" style="visibility: visible; z-index: 1;">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title" id="offcanvasStaticLabel">Offcanvas</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      Content for the offcanvas goes here. You can place just about any component or custom elements here.
+    </div>
+  </div>
+</div>
+
+{% highlight 'html' %}
+<div class="offcanvas offcanvas-start show" tabindex="-1" id="offcanvas" aria-labelledby="offcanvasLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="offcanvasLabel">Offcanvas</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    Content for the offcanvas goes here. You can place just about any component or custom elements here.
+  </div>
+</div>
+{% endhighlight %}
+
+### Live demo
+
+Use the buttons below to show and hide an offcanvas element via JavaScript that toggles the `.show` class on an element with the `.offcanvas` class.
+
+- `.offcanvas` hides content (default)
+- `.offcanvas.show` shows content
+
+You can use a link with the `href` attribute, or a button with the `data-bs-target` attribute. In both cases, the `data-bs-toggle="offcanvas"` is required.
+
+{% example %}
+<a class="btn btn-primary" data-bs-toggle="offcanvas" href="#offcanvasExample" role="button" aria-controls="offcanvasExample">
+  Link with href
+</a>
+<button class="btn btn-primary" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample" aria-controls="offcanvasExample">
+  Button with data-bs-target
+</button>
+
+<div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="offcanvasExampleLabel">Offcanvas</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <p>Some text as placeholder. In real life you can have the elements you have chosen, like text, images, lists, etc.</p>
+    <div class="dropdown mt-3">
+      <button class="btn btn-default dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+        Dropdown button
+      </button>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#">Action</a></li>
+        <li><a class="dropdown-item" href="#">Another action</a></li>
+        <li><a class="dropdown-item" href="#">Something else here</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endexample %}
+
+### Body scrolling
+
+Scrolling the `<body>` element is disabled when an offcanvas and its backdrop are visible. Use the `data-bs-scroll` attribute to enable `<body>` scrolling, and `data-bs-backdrop="false"` to turn off the backdrop.
+
+{% example %}
+<button class="btn btn-primary" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasScrolling" aria-controls="offcanvasScrolling">Enable body scrolling</button>
+
+<div class="offcanvas offcanvas-start" data-bs-scroll="true" data-bs-backdrop="false" tabindex="-1" id="offcanvasScrolling" aria-labelledby="offcanvasScrollingLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="offcanvasScrollingLabel">Offcanvas with body scrolling</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <p>Try scrolling the rest of the page to see this option in action.</p>
+  </div>
+</div>
+{% endexample %}
+
+### Static backdrop
+
+When the backdrop is set to `static`, the offcanvas will not close when clicking outside of it.
+
+{% example %}
+<button class="btn btn-primary" type="button" data-bs-toggle="offcanvas" data-bs-target="#staticBackdrop" aria-controls="staticBackdrop">
+  Toggle static offcanvas
+</button>
+
+<div class="offcanvas offcanvas-start" data-bs-backdrop="static" tabindex="-1" id="staticBackdrop" aria-labelledby="staticBackdropLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="staticBackdropLabel">Offcanvas</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div>
+      I will not close if you click outside of me.
+    </div>
+  </div>
+</div>
+{% endexample %}
+
+
+## Dark offcanvas
+
+Add `data-bs-theme="dark"` to the `.offcanvas` to switch it, and the components inside it, to dark mode. The close button switches to its light version automatically.
+
+{% example %}
+<button class="btn btn-primary" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasDark" aria-controls="offcanvasDark">
+  Toggle dark offcanvas
+</button>
+
+<div class="offcanvas offcanvas-start" data-bs-theme="dark" tabindex="-1" id="offcanvasDark" aria-labelledby="offcanvasDarkLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="offcanvasDarkLabel">Offcanvas</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <p>Place offcanvas content here.</p>
+  </div>
+</div>
+{% endexample %}
+
+
+## Responsive
+
+Responsive offcanvas classes hide content outside the viewport from a specified breakpoint and down. Above that breakpoint, the contents within will behave as usual. For example, `.offcanvas-lg` hides content in an offcanvas below the `lg` breakpoint, but shows the content above the `lg` breakpoint. Responsive offcanvas classes are available for each breakpoint: `.offcanvas`, `.offcanvas-sm`, `.offcanvas-md`, `.offcanvas-lg`, and `.offcanvas-xl`. Athena has no `xxl` breakpoint, so there is no `.offcanvas-xxl`.
+
+{% example %}
+<button class="btn btn-primary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasResponsive" aria-controls="offcanvasResponsive">Toggle offcanvas</button>
+
+<div class="alert alert-info d-none d-lg-block">Resize your browser to show the responsive offcanvas toggle.</div>
+
+<div class="offcanvas-lg offcanvas-end" tabindex="-1" id="offcanvasResponsive" aria-labelledby="offcanvasResponsiveLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="offcanvasResponsiveLabel">Responsive offcanvas</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#offcanvasResponsive" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <p class="mb-0">This is content within an <code>.offcanvas-lg</code>.</p>
+  </div>
+</div>
+{% endexample %}
+
+To build an offcanvas navbar, see the [navbar documentation]({{ '/components/navbar' | url }}#offcanvas).
+
+
+## Placement
+
+There's no default placement for offcanvas components, so you must add one of the modifier classes below.
+
+- `.offcanvas-start` places offcanvas on the left of the viewport (shown above)
+- `.offcanvas-end` places offcanvas on the right of the viewport
+- `.offcanvas-top` places offcanvas on the top of the viewport
+- `.offcanvas-bottom` places offcanvas on the bottom of the viewport
+
+Try the top, right, and bottom examples out below.
+
+{% example %}
+<button class="btn btn-primary" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasTop" aria-controls="offcanvasTop">Toggle top offcanvas</button>
+<button class="btn btn-primary" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight">Toggle right offcanvas</button>
+<button class="btn btn-primary" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasBottom" aria-controls="offcanvasBottom">Toggle bottom offcanvas</button>
+
+<div class="offcanvas offcanvas-top" tabindex="-1" id="offcanvasTop" aria-labelledby="offcanvasTopLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="offcanvasTopLabel">Offcanvas top</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    ...
+  </div>
+</div>
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRight" aria-labelledby="offcanvasRightLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="offcanvasRightLabel">Offcanvas right</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    ...
+  </div>
+</div>
+
+<div class="offcanvas offcanvas-bottom" tabindex="-1" id="offcanvasBottom" aria-labelledby="offcanvasBottomLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="offcanvasBottomLabel">Offcanvas bottom</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body small">
+    ...
+  </div>
+</div>
+{% endexample %}
+
+
+## Accessibility
+
+Since the offcanvas panel is conceptually a modal dialog, be sure to add `aria-labelledby="..."`, referencing the offcanvas title, to `.offcanvas`. You don't need to add `role="dialog"`, since the plugin adds it when the offcanvas opens.
+
+
+## Usage
+
+The offcanvas plugin uses a few classes and attributes to handle the heavy lifting:
+
+- `.offcanvas` hides the content
+- `.offcanvas.show` shows the content
+- `.offcanvas-start` hides the offcanvas on the left
+- `.offcanvas-end` hides the offcanvas on the right
+- `.offcanvas-top` hides the offcanvas on the top
+- `.offcanvas-bottom` hides the offcanvas on the bottom
+
+Add a dismiss button with the `data-bs-dismiss="offcanvas"` attribute, which triggers the JavaScript functionality. Be sure to use the `<button>` element with it for proper behavior across all devices.
+
+### Via data attributes
+
+#### Toggle
+
+Add `data-bs-toggle="offcanvas"` and a `data-bs-target` or `href` to the element to automatically assign control of one offcanvas element. The `data-bs-target` attribute accepts a CSS selector to apply the offcanvas to. Be sure to add the class `offcanvas` to the offcanvas element. If you'd like it to default open, add the additional class `show`.
+
+#### Dismiss
+
+Dismissal can be achieved with the `data-bs-dismiss` attribute on a button within the offcanvas:
+
+{% highlight 'html' %}
+<button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+{% endhighlight %}
+
+### Via JavaScript
+
+Enable manually with:
+
+{% highlight 'js' %}
+const offcanvasElementList = document.querySelectorAll('.offcanvas');
+const offcanvasList = [...offcanvasElementList].map((offcanvasEl) => new bootstrap.Offcanvas(offcanvasEl));
+{% endhighlight %}
+
+### Options
+
+Options can be passed via data attributes or JavaScript. For data attributes, append the option name to `data-bs-`, as in `data-bs-backdrop="static"`.
+
+<table class="table table-bordered table-striped">
+  <thead>
+    <tr>
+      <th style="width: 100px;">Name</th>
+      <th style="width: 100px;">Type</th>
+      <th style="width: 50px;">Default</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>backdrop</code></td>
+      <td>boolean or the string <code>static</code></td>
+      <td><code>true</code></td>
+      <td>Apply a backdrop on body while offcanvas is open. Alternatively, specify <code>static</code> for a backdrop which doesn't close the offcanvas when clicked.</td>
+    </tr>
+    <tr>
+      <td><code>keyboard</code></td>
+      <td>boolean</td>
+      <td><code>true</code></td>
+      <td>Closes the offcanvas when the Escape key is pressed.</td>
+    </tr>
+    <tr>
+      <td><code>scroll</code></td>
+      <td>boolean</td>
+      <td><code>false</code></td>
+      <td>Allow body scrolling while offcanvas is open.</td>
+    </tr>
+  </tbody>
+</table>
+
+### Methods
+
+Activates your content as an offcanvas element. Accepts an optional options `object`.
+
+{% highlight 'js' %}
+const bsOffcanvas = new bootstrap.Offcanvas('#myOffcanvas');
+{% endhighlight %}
+
+Methods are asynchronous and start a transition. They return to the caller as soon as the transition is started, but before it ends.
+
+<table class="table table-bordered table-striped">
+  <thead>
+    <tr>
+      <th>Method</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>getInstance</code></td>
+      <td>Static method which allows you to get the offcanvas instance associated with a DOM element.</td>
+    </tr>
+    <tr>
+      <td><code>getOrCreateInstance</code></td>
+      <td>Static method which allows you to get the offcanvas instance associated with a DOM element, or create a new one in case it wasn't initialized.</td>
+    </tr>
+    <tr>
+      <td><code>hide</code></td>
+      <td>Hides an offcanvas element. <strong>Returns to the caller before the offcanvas element has actually been hidden</strong> (before the <code>hidden.bs.offcanvas</code> event occurs).</td>
+    </tr>
+    <tr>
+      <td><code>show</code></td>
+      <td>Shows an offcanvas element. <strong>Returns to the caller before the offcanvas element has actually been shown</strong> (before the <code>shown.bs.offcanvas</code> event occurs).</td>
+    </tr>
+    <tr>
+      <td><code>toggle</code></td>
+      <td>Toggles an offcanvas element to shown or hidden. <strong>Returns to the caller before the offcanvas element has actually been shown or hidden</strong> (before the <code>shown.bs.offcanvas</code> or <code>hidden.bs.offcanvas</code> event occurs).</td>
+    </tr>
+  </tbody>
+</table>
+
+### Events
+
+The offcanvas plugin exposes a few events for hooking into offcanvas functionality.
+
+<table class="table table-bordered table-striped">
+  <thead>
+    <tr>
+      <th style="width: 150px;">Event type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>hide.bs.offcanvas</code></td>
+      <td>This event is fired immediately when the <code>hide</code> method has been called.</td>
+    </tr>
+    <tr>
+      <td><code>hidden.bs.offcanvas</code></td>
+      <td>This event is fired when an offcanvas element has been hidden from the user (will wait for CSS transitions to complete).</td>
+    </tr>
+    <tr>
+      <td><code>hidePrevented.bs.offcanvas</code></td>
+      <td>This event is fired when the offcanvas is shown, its backdrop is <code>static</code>, and a click outside of the offcanvas is performed. The event is also fired when the Escape key is pressed and the <code>keyboard</code> option is set to <code>false</code>.</td>
+    </tr>
+    <tr>
+      <td><code>show.bs.offcanvas</code></td>
+      <td>This event fires immediately when the <code>show</code> instance method is called.</td>
+    </tr>
+    <tr>
+      <td><code>shown.bs.offcanvas</code></td>
+      <td>This event is fired when an offcanvas element has been made visible to the user (will wait for CSS transitions to complete).</td>
+    </tr>
+  </tbody>
+</table>
+
+{% highlight 'js' %}
+const myOffcanvas = document.getElementById('myOffcanvas');
+
+myOffcanvas.addEventListener('hidden.bs.offcanvas', (event) => {
+  // do something...
+});
+{% endhighlight %}

@@ -1,19 +1,47 @@
+//
+// Hover state utilities (Athena)
+//
+// `.hover-*` classes respond to hover/focus on the element itself.
+// `.hover-child-*` classes respond to hover/focus on a `.hover-parent`
+// ancestor.
+//
+
 .hover-show,
 .hover-child-show {
   opacity: 0;
-  transform: translateZ(0); // required to make Safari behave
-}
-
-.hover-show {
-  @include hover-focus-active() {
-    opacity: 1;
-  }
 }
 
 .hover-hide,
 .hover-child-hide {
   opacity: 1;
-  transform: translateZ(0); // required to make Safari behave
+}
+
+.hover-scale-up,
+.hover-child-scale-up,
+.hover-scale-down,
+.hover-child-scale-down {
+  transition: $transition-scale;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.hover-scale-down,
+.hover-child-scale-down {
+  transform: scale(#{$zoom});
+}
+
+$athena-hover-text-colors: (
+  white: $white,
+  black: $black,
+  secondary: $secondary
+) !default;
+
+.hover-show {
+  @include hover-focus-active() {
+    opacity: 1;
+  }
 }
 
 .hover-hide {
@@ -22,21 +50,10 @@
   }
 }
 
-.hover-scale-up,
-.hover-child-scale-up {
-  transition: $transition-scale;
-}
-
 .hover-scale-up {
   @include hover-focus-active() {
     transform: scale(#{$zoom});
   }
-}
-
-.hover-scale-down,
-.hover-child-scale-down {
-  transform: scale(#{$zoom});
-  transition: $transition-scale;
 }
 
 .hover-scale-down {
@@ -47,52 +64,23 @@
 
 .hover-filter-none {
   @include hover-focus-active() {
-    // sass-lint:disable no-important
     filter: none !important;
-    // sass-lint:enable no-important
   }
 }
 
-@include link-selector('.hover-text-white') {
-  @include hover-focus-active() {
-    // sass-lint:disable no-important
-    color: $white !important;
-    // sass-lint:enable no-important
+@each $name, $color in $athena-hover-text-colors {
+  .hover-text-#{$name} {
+    @include hover-focus-active() {
+      color: $color !important;
+    }
   }
 }
 
-@include link-selector('.hover-text-inverse') {
+.hover-text-underline {
   @include hover-focus-active() {
-    // sass-lint:disable no-important
-    color: $brand-inverse !important;
-    // sass-lint:enable no-important
-  }
-}
-
-@include link-selector('.hover-text-black') {
-  @include hover-focus-active() {
-    // sass-lint:disable no-important
-    color: $black !important;
-    // sass-lint:enable no-important
-  }
-}
-
-@include link-selector('.hover-text-secondary') {
-  @include hover-focus-active() {
-    // sass-lint:disable no-important
-    color: $brand-secondary-color !important;
-    // sass-lint:enable no-important
-  }
-}
-
-@include link-selector('.hover-text-underline') {
-  @include hover-focus-active() {
-    // sass-lint:disable no-important
     text-decoration: underline !important;
-    // sass-lint:enable no-important
   }
 }
-
 
 .hover-parent {
   @include hover-focus-active() {
@@ -113,39 +101,17 @@
     }
 
     .hover-child-filter-none {
-      // sass-lint:disable no-important
       filter: none !important;
-      // sass-lint:enable no-important
     }
 
-    @include link-selector('.hover-child-text-white') {
-      // sass-lint:disable no-important
-      color: $white !important;
-      // sass-lint:enable no-important
+    @each $name, $color in $athena-hover-text-colors {
+      .hover-child-text-#{$name} {
+        color: $color !important;
+      }
     }
 
-    @include link-selector('.hover-child-text-inverse') {
-      // sass-lint:disable no-important
-      color: $brand-inverse !important;
-      // sass-lint:enable no-important
-    }
-
-    @include link-selector('.hover-child-text-black') {
-      // sass-lint:disable no-important
-      color: $black !important;
-      // sass-lint:enable no-important
-    }
-
-    @include link-selector('.hover-child-text-secondary') {
-      // sass-lint:disable no-important
-      color: $brand-secondary-color !important;
-      // sass-lint:enable no-important
-    }
-
-    @include link-selector('.hover-child-text-underline') {
-      // sass-lint:disable no-important
+    .hover-child-text-underline {
       text-decoration: underline !important;
-      // sass-lint:enable no-important
     }
   }
 }

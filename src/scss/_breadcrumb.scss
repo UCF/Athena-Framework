@@ -1,27 +1,16 @@
-.breadcrumb {
-  font-size: $breadcrumb-font-size;
-}
-
 .breadcrumb-item {
   &,
   a {
     color: $breadcrumb-item-color;
   }
 
-  @at-root a#{&}, // workaround to get `a.breadcrumb-item` as a nested selector
-  & a {
-    &:hover,
-    &:focus {
-      color: $breadcrumb-item-color;
-    }
+  a:hover,
+  a:focus {
+    color: $breadcrumb-item-color;
   }
 
   &.active {
-    font-weight: bold;
-  }
-
-  + .breadcrumb-item::before {
-    // Unset font weight on .active divider
-    font-weight: normal;
+    color: $breadcrumb-active-color;
+    font-weight: $font-weight-bold;
   }
 }

@@ -1,20 +1,4 @@
-// =require ../../../dist/js/framework.min.js
-
-
-/*! START Athena Framework documentation vendor assets */
-
-// =require clipboard/dist/clipboard.js
-// =require holderjs/holder.js
-// =require lunr/lunr.js
-
-/*! END Athena Framework documentation vendor assets */
-
-/*! START Athena Framework documentation assets */
-
-// =require search.js
-
-
-/* !
+/*!
  * JavaScript for Athena Framework's documentation, a derivative of
  * JavaScript for Bootstrap's docs by The Bootstrap Authors and Twitter, Inc.
  *
@@ -22,97 +6,123 @@
  * License (https://creativecommons.org/licenses/by/3.0/).
  */
 
-/* global ClipboardJS, hljs, Holder */
+/* global bootstrap, hljs */
 
-(function ($) {
+import ClipboardJS from 'clipboard';
+import Holder from 'holderjs';
+import { initSearch } from './search.js';
 
-  $(() => {
+function ready(callback) {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', callback);
+  } else {
+    callback();
+  }
+}
 
-    // Tooltip and popover demos
-    $('.tooltip-demo').tooltip({
-      selector: '[data-toggle="tooltip"]',
-      container: 'body'
+ready(() => {
+  // Tooltip and popover demos
+  document.querySelectorAll('.afd-content [data-bs-toggle="tooltip"]').forEach((el) => new bootstrap.Tooltip(el));
+  document.querySelectorAll('.afd-content [data-bs-toggle="popover"]').forEach((el) => new bootstrap.Popover(el));
+
+  // Indeterminate checkbox example
+  document.querySelectorAll('.afd-example-indeterminate [type="checkbox"]').forEach((el) => {
+    el.indeterminate = true;
+  });
+
+  // Disable empty links in docs examples
+  document.querySelectorAll('.afd-content [href="#"]').forEach((el) => {
+    el.addEventListener('click', (event) => event.preventDefault());
+  });
+
+  // Modal relatedTarget demo
+  const exampleModal = document.getElementById('exampleModal');
+
+  if (exampleModal) {
+    exampleModal.addEventListener('show.bs.modal', (event) => {
+      const recipient = event.relatedTarget ? event.relatedTarget.getAttribute('data-bs-whatever') : '';
+      exampleModal.querySelector('.modal-title').textContent = `New message to ${recipient}`;
+      exampleModal.querySelector('.modal-body input').value = recipient;
     });
+  }
 
-    $('[data-toggle="popover"]').popover();
+  // Live toast demo
+  const liveToastButton = document.getElementById('liveToastBtn');
 
-    // Demos within modals
-    $('.tooltip-test').tooltip();
-    $('.popover-test').popover();
-
-    // Indeterminate checkbox example
-    $('.afd-example-indeterminate [type="checkbox"]').prop('indeterminate', true);
-
-    // Disable empty links in docs examples
-    $('.afd-content [href="#"]').click((e) => {
-      e.preventDefault();
+  if (liveToastButton) {
+    liveToastButton.addEventListener('click', () => {
+      bootstrap.Toast.getOrCreateInstance(document.getElementById('liveToast')).show();
     });
+  }
 
-    // Modal relatedTarget demo
-    $('#exampleModal').on('show.bs.modal', function (event) {
-      const $button = $(event.relatedTarget); // Button that triggered the modal
-      const recipient = $button.data('whatever'); // Extract info from data-* attributes
-      // If necessary, you could initiate an AJAX request here (and then do the updating in a callback).
-      // Update the modal's content. We'll use jQuery here, but you could use a data binding library or other methods instead.
-      const $modal = $(this);
-      $modal.find('.modal-title').text(`New message to ${recipient}`);
-      $modal.find('.modal-body input').val(recipient);
-    });
+  // Toggle animated progress bar
+  document.querySelectorAll('.afd-toggle-animated-progress').forEach((button) => {
+    button.addEventListener('click', () => {
+      const bar = button.parentElement.querySelector('.progress-bar-striped');
 
-    // Activate animated progress bar
-    $('.afd-toggle-animated-progress').on('click', function () {
-      $(this).siblings('.progress').find('.progress-bar-striped').toggleClass('progress-bar-animated');
-    });
-
-    // Insert copy to clipboard button before .highlight
-    $('.highlight').each(function () {
-      const btnHtml = '<div class="afd-clipboard"><span class="btn-clipboard" title="Copy to clipboard">Copy</span></div>';
-      $(this).before(btnHtml);
-      $('.btn-clipboard').tooltip();
-    });
-
-    const clipboard = new ClipboardJS('.btn-clipboard', {
-      target: function (trigger) {
-        return trigger.parentNode.nextElementSibling;
+      if (bar) {
+        bar.classList.toggle('progress-bar-animated');
       }
     });
-
-    clipboard.on('success', (e) => {
-      $(e.trigger)
-        .attr('title', 'Copied!')
-        .tooltip('_fixTitle')
-        .tooltip('show')
-        .attr('title', 'Copy to clipboard')
-        .tooltip('_fixTitle');
-
-      e.clearSelection();
-    });
-
-    clipboard.on('error', (e) => {
-      const modifierKey = /Mac/i.test(navigator.userAgent) ? '\u2318' : 'Ctrl-';
-      const fallbackMsg = `Press ${modifierKey} C to copy`;
-
-      $(e.trigger)
-        .attr('title', fallbackMsg)
-        .tooltip('_fixTitle')
-        .tooltip('show')
-        .attr('title', 'Copy to clipboard')
-        .tooltip('_fixTitle');
-    });
-
   });
 
-}(jQuery))
+  // Make scrollable code samples reachable by keyboard
+  document.querySelectorAll('pre').forEach((pre) => {
+    pre.tabIndex = 0;
+  });
 
-;(function () {
-  // Perform syntax highlighting on snippets we haven't
-  // already highlighted during docs processing:
-  hljs.initHighlightingOnLoad();
+  // Copy-to-clipboard buttons before each code sample
+  document.querySelectorAll('.highlight').forEach((highlight) => {
+    highlight.insertAdjacentHTML('beforebegin', '<div class="afd-clipboard"><button type="button" class="btn-clipboard" title="Copy to clipboard">Copy</button></div>');
+  });
+
+  document.querySelectorAll('.btn-clipboard').forEach((button) => {
+    bootstrap.Tooltip.getOrCreateInstance(button);
+  });
+
+  const clipboard = new ClipboardJS('.btn-clipboard', {
+    target: (trigger) => trigger.parentNode.nextElementSibling
+  });
+
+  function flashTooltip(trigger, message) {
+    const tooltip = bootstrap.Tooltip.getInstance(trigger);
+    tooltip.setContent({ '.tooltip-inner': message });
+    tooltip.show();
+    trigger.addEventListener('hidden.bs.tooltip', () => {
+      tooltip.setContent({ '.tooltip-inner': 'Copy to clipboard' });
+    }, { once: true });
+  }
+
+  clipboard.on('success', (event) => {
+    flashTooltip(event.trigger, 'Copied!');
+    event.clearSelection();
+  });
+
+  clipboard.on('error', (event) => {
+    const modifierKey = /Mac/i.test(navigator.userAgent) ? '⌘' : 'Ctrl-';
+    flashTooltip(event.trigger, `Press ${modifierKey}C to copy`);
+  });
+
+  // Syntax highlighting for snippets not highlighted during the docs build
+  if (window.hljs) {
+    if (hljs.highlightAll) {
+      hljs.highlightAll();
+    } else {
+      hljs.initHighlighting();
+    }
+  }
 
   Holder.addTheme('gray', {
-    bg: '#777',
-    fg: 'rgba(255,255,255,.75)',
-    font: 'Helvetica',
+    bg: '#767676',
+    fg: 'rgba(255,255,255,.85)',
+    font: 'Montserrat',
     fontweight: 'normal'
   });
-}());
+
+  initSearch({
+    input: document.getElementById('afd-search-input'),
+    results: document.getElementById('afd-search-results'),
+    indexUrl: window.SEARCH_INDEX_URL,
+    dataUrl: window.SEARCH_DATA_URL
+  });
+});

@@ -13,16 +13,16 @@
         {% endif %}
 
         <div class="afd-toc-item">
-            <a class="afd-toc-link {{ active }}" href="#sidenav-{{ collection_slug }}" data-toggle="collapse" aria-expanded="false" aria-controls="sidenav-{{ collection_slug }}">
+            <a class="afd-toc-link {{ active }}" href="#sidenav-{{ collection_slug }}" data-bs-toggle="collapse" aria-expanded="false" aria-controls="sidenav-{{ collection_slug }}">
                 {{ collection_name }}
-                <span class="fa fa-chevron-down ml-auto" aria-hidden="true"></span>
+                <span class="fa fa-chevron-down ms-auto" aria-hidden="true"></span>
             </a>
 
             {% if active == 'active' %}
                 {% assign active = 'show' %}
             {% endif %}
 
-            <div class="ml-4 collapse afd-sidenav {{ active }}" id="sidenav-{{ collection_slug }}">
+            <div class="ms-4 collapse afd-sidenav {{ active }}" id="sidenav-{{ collection_slug }}">
                 <ul class="nav d-flex flex-column">
                     {% if collection_slug != 'getting-started' %}
                         {% assign collection = collections[collection_slug] | alphabetizeCollection %}

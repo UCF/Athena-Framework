@@ -1,17 +1,19 @@
 //
-// Builds path to font using font path variable
+// Builds the path to a font file using $athena-font-path
 //
-@function build-font-path($name, $font-path, $ext, $suffix: '') {
-  @return $athena-font-path + '/' + $font-path + '/' + $name + '.' + $ext + $suffix;
+@function build-font-path($name, $font-path) {
+  @return $athena-font-path + '/' + $font-path + '/' + $name + '.woff2';
 }
 
-
-@mixin build-font-face($font-family, $font-path, $name, $style, $weight) {
+//
+// Declares one subset of a variable web font
+//
+@mixin build-font-face($font-family, $font-path, $name, $style, $weight, $unicode-range) {
+  font-display: swap;
   font-family: $font-family;
   font-style: $style;
   font-weight: $weight;
-  // sass-lint:disable indentation
-  src: url(build-font-path($name, $font-path, 'woff2')) format('woff2'),
-       url(build-font-path($name, $font-path, 'woff')) format('woff');
-  // sass-lint:enable indentation
+  // stylelint-disable-next-line function-url-quotes
+  src: url(build-font-path($name, $font-path)) format('woff2');
+  unicode-range: unquote($unicode-range);
 }

@@ -1,100 +1,107 @@
+// Athena Framework
 //
-// Variable overrides
+// Bootstrap 5 is consumed from node_modules, not vendored. This file and
+// _config.scss are the only places that import Bootstrap. Athena's own
+// partials must not import Bootstrap files directly; that keeps the move to
+// `@use` in Athena v3 (on Bootstrap 6) a change to these two files alone.
 //
-@import 'variables';
-
-
-//
-// Import vendor assets
-//
-
-// Bootstrap + Athena - Core variables and mixins
-// NOTE: Athena intentionally *does not* include the following:
-// - bootstrap/variables: Bootstrap variables are explicitly redefined in src/scss/_variables.scss.
-// - bootstrap/mixins: Bootstrap mixins are cherry-picked in src/scss/_mixins.scss.
-// - bootstrap/custom
-@import 'mixins';
-
-/*!
- * Bootstrap v4.0.0-alpha.6 (https://getbootstrap.com)
- * Copyright 2011-2017 The Bootstrap Authors
- * Copyright 2011-2017 Twitter, Inc.
- * Licensed under MIT (https://github.com/twbs/bootstrap/blob/master/LICENSE)
- */
-
-// Bootstrap - Reset and dependencies
-@import 'bootstrap/normalize';
-// NOTE: Athena intentionally does not include Bootstrap's print overrides.
-
-// Bootstrap - Core CSS
-@import 'bootstrap/reboot';
-@import 'bootstrap/type';
-@import 'bootstrap/images';
-@import 'bootstrap/code';
-@import 'bootstrap/grid';
-@import 'bootstrap/tables';
-@import 'bootstrap/forms';
-@import 'bootstrap/buttons';
-
-// Bootstrap - Components
-@import 'bootstrap/transitions';
-@import 'bootstrap/dropdown';
-@import 'bootstrap/button-group';
-@import 'bootstrap/input-group';
-@import 'bootstrap/custom-forms';
-@import 'bootstrap/nav';
-@import 'bootstrap/navbar';
-@import 'bootstrap/card';
-@import 'bootstrap/breadcrumb';
-@import 'bootstrap/pagination';
-@import 'bootstrap/badge';
-@import 'bootstrap/jumbotron';
-@import 'bootstrap/alert';
-@import 'bootstrap/progress';
-@import 'bootstrap/media';
-@import 'bootstrap/list-group';
-@import 'bootstrap/responsive-embed';
-@import 'bootstrap/close';
-
-// Bootstrap - Components w/ JavaScript
-// NOTE: Athena intentionally does not include Bootstrap's carousel component.
-@import 'bootstrap/modal';
-@import 'bootstrap/tooltip';
-@import 'bootstrap/popover';
-
-// NOTE: Bootstrap utilities are cherry-picked in src/scss/_utilities.scss
+// Import order follows Bootstrap's documented customization order:
+// tokens → functions → Athena overrides → Bootstrap variables → Athena maps →
+// Bootstrap maps, mixins and utilities → components → utilities API.
 
 
 //
-// Remaining Athena assets
+// Configuration (variables, maps, functions and mixins; emits no CSS)
+//
+
+@import 'config';
+
+
+//
+// Bootstrap layout and components
+//
+// NOTE: Athena intentionally does not include Bootstrap's carousel. The UCF
+// brand guidelines prohibit rotating sliders and carousels.
+//
+
+@import 'bootstrap/scss/root';
+@import 'bootstrap/scss/reboot';
+@import 'bootstrap/scss/type';
+@import 'bootstrap/scss/images';
+@import 'bootstrap/scss/containers';
+@import 'bootstrap/scss/grid';
+@import 'bootstrap/scss/tables';
+@import 'bootstrap/scss/forms';
+@import 'bootstrap/scss/buttons';
+@import 'bootstrap/scss/transitions';
+@import 'bootstrap/scss/dropdown';
+@import 'bootstrap/scss/button-group';
+@import 'bootstrap/scss/nav';
+@import 'bootstrap/scss/navbar';
+@import 'bootstrap/scss/card';
+@import 'bootstrap/scss/accordion';
+@import 'bootstrap/scss/breadcrumb';
+@import 'bootstrap/scss/pagination';
+@import 'bootstrap/scss/badge';
+@import 'bootstrap/scss/alert';
+@import 'bootstrap/scss/progress';
+@import 'bootstrap/scss/list-group';
+@import 'bootstrap/scss/close';
+@import 'bootstrap/scss/toasts';
+@import 'bootstrap/scss/modal';
+@import 'bootstrap/scss/tooltip';
+@import 'bootstrap/scss/popover';
+@import 'bootstrap/scss/spinners';
+@import 'bootstrap/scss/offcanvas';
+@import 'bootstrap/scss/placeholders';
+@import 'bootstrap/scss/helpers';
+
+
+//
+// Athena base
 //
 
 @import 'fonts';
+@import 'root';
 @import 'reset';
+
+
+//
+// Athena components
+//
 
 @import 'type';
 @import 'tables';
 @import 'forms';
 @import 'buttons';
-
 @import 'dropdown';
-@import 'input-group';
-@import 'custom-forms';
 @import 'nav';
 @import 'navbar';
 @import 'card';
+@import 'accordion';
 @import 'breadcrumb';
-@import 'pagination';
 @import 'badge';
 @import 'jumbotron';
-@import 'alert';
 @import 'progress';
 @import 'list-group';
-@import 'close';
-
 @import 'modal';
+@import 'offcanvas';
+@import 'toasts';
 @import 'tooltip';
 
-@import 'utilities';
+
+//
+// Utilities
+//
+
+@import 'bootstrap/scss/utilities/api';
+
+@import 'utilities/background';
+@import 'utilities/links';
+@import 'utilities/text';
+@import 'utilities/position';
+@import 'utilities/media-background';
+@import 'utilities/state';
+@import 'utilities/filter';
 
 @import 'print';

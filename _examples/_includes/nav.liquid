@@ -1,7 +1,7 @@
-<nav class="navbar sticky-top navbar-toggleable-md navbar-light bg-primary">
+<nav class="navbar sticky-top navbar-expand-lg bg-primary">
   <div class="container">
     <a class="navbar-brand" href="{{ '/' | url }}">Athena Framework</a>
-    <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
+    <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-text">Menu</span>
       <span class="navbar-toggler-icon"></span>
     </button>
@@ -10,31 +10,22 @@
       <ul class="navbar-nav mb-2 mb-lg-0">
         <li class="nav-item {% if title == 'Layout' %}active{% endif %}"><a class="nav-link" href="{{ '/layout' | url }}">Layout</a></li>
         <li class="nav-item {% if title == 'Content' %}active{% endif %}"><a class="nav-link" href="{{ '/content' | url }}">Content</a></li>
-        <li class="nav-item dropdown {% if title == 'Components' or title == 'Modals' %}active{% endif %}">
-          <a class="nav-link dropdown-toggle" href="{{ '/components' | url }}" id="nav-components-link" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Components</a>
+        <li class="nav-item dropdown {% if title == 'Components' or title == 'Modals' or title == 'v1 Compatibility' %}active{% endif %}">
+          <a class="nav-link dropdown-toggle" href="{{ '/components' | url }}" id="nav-components-link" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Components</a>
           <div class="dropdown-menu" aria-labelledby="nav-components-link">
             <a class="dropdown-item {% if title == 'Components' %}active{% endif %}" href="{{ '/components' | url }}">Base Components</a>
+            <a class="dropdown-item {% if title == 'v1 Compatibility' %}active{% endif %}" href="{{ '/v1-compat' | url }}">v1 Markup + Compatibility Layer</a>
             <a class="dropdown-item {% if title == 'Modals' %}active{% endif %}" href="{{ '/modals' | url }}">Modals</a>
           </div>
         </li>
         <li class="nav-item dropdown {% if title == 'Utilities' or title == 'Media Backgrounds' %}active{% endif %}">
-          <a class="nav-link dropdown-toggle" href="{{ '/utilities' | url }}" id="nav-utilities-link" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Utilities</a>
+          <a class="nav-link dropdown-toggle" href="{{ '/utilities' | url }}" id="nav-utilities-link" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Utilities</a>
           <div class="dropdown-menu" aria-labelledby="nav-utilities-link">
             <a class="dropdown-item {% if title == 'Utilities' %}active{% endif %}" href="{{ '/utilities' | url }}">Base Utilities</a>
             <a class="dropdown-item {% if title == 'Media Backgrounds' %}active{% endif %}" href="{{ '/media-backgrounds' | url }}">Media Backgrounds</a>
           </div>
         </li>
       </ul>
-
-      {% if config.cloud_typography_key %}
-      <form class="form-inline ml-auto mb-3 mb-lg-0">
-        <div class="form-check form-check-inline">
-          <label class="form-check-label form-control-sm">
-            <input class="form-check-input" type="checkbox" id="js-webfont-toggle" checked value="on"> Enable Premium Webfonts
-          </label>
-        </div>
-      </form>
-      {% endif %}
     </div>
   </div>
 </nav>

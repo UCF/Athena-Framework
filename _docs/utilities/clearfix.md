@@ -1,10 +1,11 @@
 ---
 layout: docs
 title: Clearfix
+description: Clear floated content inside a container with the clearfix helper.
 tags: utilities
 ---
 
-Easily clear `float`s by adding `.clearfix` **to the parent element**. Can also be used as a mixin.
+Clear `float`s by adding `.clearfix` **to the parent element**. It's also available as a mixin.
 
 {% highlight 'html' %}
 <div class="clearfix">...</div>
@@ -15,8 +16,8 @@ Easily clear `float`s by adding `.clearfix` **to the parent element**. Can also 
 @mixin clearfix() {
   &::after {
     display: block;
-    content: "";
     clear: both;
+    content: "";
   }
 }
 
@@ -26,11 +27,13 @@ Easily clear `float`s by adding `.clearfix` **to the parent element**. Can also 
 }
 {% endhighlight %}
 
-The following example shows how the clearfix can be used. Without the clearfix the wrapping div would not span around the buttons which would cause a broken layout.
+Without the clearfix in this example, the wrapping `<div>` wouldn't extend around the buttons, which would break the layout.
 
-{% example html %}
+{% example %}
 <div class="bg-info clearfix">
-  <button class="btn btn-secondary float-left">Example Button floated left</button>
-  <button class="btn btn-secondary float-right">Example Button floated right</button>
+  <button type="button" class="btn btn-secondary float-start">Button floated start</button>
+  <button type="button" class="btn btn-secondary float-end">Button floated end</button>
 </div>
 {% endexample %}
+
+For most new layouts, [flexbox utilities]({{ '/utilities/flexbox' | url }}) are a simpler choice than floats.
