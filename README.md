@@ -78,6 +78,8 @@ Contains production-ready documentation files to be served on Github Pages.  The
 
 The site publishes more than one version of the docs. `_docs/_data/docsVersions.js` lists them: the version marked `stable` is served at the root, and every other version is served from a subdirectory named after it (for example, `docs/v2/`). The docs built from `_docs/` are one of those versions; the others are copied from the built `docs/` folder at a git tag, and `gulp gh-pages` rebuilds all of them. To change which version is served at the root, update the statuses in `docsVersions.js` and run `gulp gh-pages`.
 
+The example pages in `_examples/` are published with the docs built from `_docs/` (for example, at `docs/v2/examples/`), along with a copy of `dist/` for them to load.
+
 #### docs-local/
 
 Contains your local copy of the built-out documentation site.

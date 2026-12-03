@@ -47,6 +47,11 @@
             <a class="nav-link {% if page.url == '/migration/' %}active{% endif %}" href="{{ '/migration' | url }}">
               Migration
             </a>
+            {%- if build.environment == 'production' %}
+            <a class="nav-link" href="{{ '/examples/' | url }}">
+              Examples
+            </a>
+            {%- endif %}
             <div class="nav-item dropdown">
               <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                 <span class="visually-hidden">Documentation version: </span>{{ docsVersions.current.label }}

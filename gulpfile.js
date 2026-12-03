@@ -518,9 +518,33 @@ gulp.task('gh-pages-index', (done) => {
   buildDocsIndex(`${versionPath}/search-data.json`, `${versionPath}/search-index.json`, done);
 });
 
+// Builds the example pages into this branch's docs version (for example,
+// docs/v2/examples/), with a copy of dist/ for them to load.
+gulp.task('gh-pages-examples', gulp.series(
+  (done) => {
+    exec(
+      'ELEVENTY_ENV=production npx @11ty/eleventy',
+      {
+        cwd: `${__dirname}/_examples`
+      },
+      (error, stdout) => {
+        console.log(stdout);
+        done(error);
+      }
+    );
+  },
+  () => {
+    return gulp.src('./dist/**/*', {
+      encoding: false
+    })
+      .pipe(gulp.dest(`${config.ghPagesPath}${docsVersions.current.path}/examples/dist`));
+  }
+));
+
 // Runs all tasks necessary to generate production-ready (Github Pages)
-// documentation: archived versions first, then this branch's docs.
-gulp.task('gh-pages', gulp.series('gh-pages-clean', 'gh-pages-archives', 'gh-pages-build', 'gh-pages-index'));
+// documentation: archived versions first, then this branch's docs and
+// examples.
+gulp.task('gh-pages', gulp.series('gh-pages-clean', 'gh-pages-archives', 'gh-pages-build', 'gh-pages-examples', 'gh-pages-index'));
 
 
 //

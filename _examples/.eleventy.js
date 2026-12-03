@@ -1,3 +1,5 @@
+const build = require('./_data/build.js');
+
 module.exports = function (eleventyConfig) {
   //
   // Eleventy configuration
@@ -23,10 +25,10 @@ module.exports = function (eleventyConfig) {
   // Build options
   //
   return {
-    pathPrefix: '/Athena-Framework/examples',
+    pathPrefix: build.pathPrefix,
     dir: {
       input: './', // Equivalent to Jekyll's source property
-      output: '../examples', // Equivalent to Jekyll's destination property
+      output: build.outputPath, // Equivalent to Jekyll's destination property
       layouts: '_layouts'
     }
   };
