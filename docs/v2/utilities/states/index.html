@@ -1015,7 +1015,7 @@
 <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;hover-hide&quot;</span>&gt;</span>Hidden on hover<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
 </code></pre></div>
 <p>An element hidden with <code>.hover-show</code> is still in the page and can still receive focus. Don't hide content that users need to read before they interact with it.</p>
-<p>Don't combine these classes with Bootstrap 5's <code>.fade</code>. In Bootstrap 5, <code>.fade</code> hides any element without <code>.show</code>, which overrides <code>.hover-hide</code>.</p>
+<p>Don't combine these classes with Bootstrap 5's <code>.fade</code>. In Bootstrap 5, <code>.fade</code> hides any element without <code>.show</code>, which overrides <code>.hover-hide</code>. The <a href="/Athena-Framework/v2/migration#compatibility-layer">compatibility layer</a> keeps v1 markup that combines them working.</p>
 <h3 id="scale-up-down" tabindex="-1">Scale up/down <a class="header-anchor" href="#scale-up-down"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
 <p>Scale transitions are turned off for users who set <code>prefers-reduced-motion</code>.</p>
 <div class="afd-example">
