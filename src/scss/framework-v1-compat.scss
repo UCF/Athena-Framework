@@ -859,6 +859,36 @@ $compat-states: (
 
 
 //
+// Hover states combined with .fade
+//
+// v1 markup often adds .fade to .hover-hide or .hover-child-hide just to get
+// its opacity transition. In v1, .fade and the hide utilities had equal
+// specificity and the utility won. Bootstrap 5's .fade:not(.show) is more
+// specific, so these elements would always be hidden. Keep them visible at
+// rest and hide them on the same states as utilities/_state.scss. .fade still
+// supplies the transition. (.hover-show and .hover-child-show with .fade
+// already work in v2.)
+//
+
+.fade.hover-hide:not(.show),
+.fade.hover-child-hide:not(.show) {
+  opacity: 1;
+}
+
+.fade.hover-hide:not(.show) {
+  @include hover-focus-active() {
+    opacity: 0;
+  }
+}
+
+.hover-parent:hover .fade.hover-child-hide:not(.show),
+.hover-parent:focus .fade.hover-child-hide:not(.show),
+.hover-parent:active .fade.hover-child-hide:not(.show) {
+  opacity: 0;
+}
+
+
+//
 // Media object (removed in Bootstrap 5)
 //
 

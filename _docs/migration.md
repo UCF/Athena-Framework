@@ -111,6 +111,7 @@ Bootstrap 5 uses logical `start` and `end` in place of `left` and `right`.
 | `.pointer-events-none`, `.pointer-events-auto` | `.pe-none`, `.pe-auto` |
 | `.position-sticky-top` | `.sticky-top` |
 | `.object-fit-scale-down` | `.object-fit-scale` |
+| `.fade` with `.hover-hide` or `.hover-child-hide` | Remove `.fade`. The element then hides without a fade animation. |
 
 ### Typography and color
 
