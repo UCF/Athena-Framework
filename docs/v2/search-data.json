@@ -221,15 +221,6 @@
     
     {
       "id": 26,
-      "title": "Offcanvas",
-      "url": "/Athena-Framework/v2/components/offcanvas/"
-    }
-    ,
-    
-  
-    
-    {
-      "id": 27,
       "title": "Pagination",
       "url": "/Athena-Framework/v2/components/pagination/"
     }
@@ -238,7 +229,7 @@
   
     
     {
-      "id": 28,
+      "id": 27,
       "title": "Placeholders",
       "url": "/Athena-Framework/v2/components/placeholders/"
     }
@@ -247,7 +238,7 @@
   
     
     {
-      "id": 29,
+      "id": 28,
       "title": "Popovers",
       "url": "/Athena-Framework/v2/components/popovers/"
     }
@@ -256,7 +247,7 @@
   
     
     {
-      "id": 30,
+      "id": 29,
       "title": "Progress",
       "url": "/Athena-Framework/v2/components/progress/"
     }
@@ -265,7 +256,7 @@
   
     
     {
-      "id": 31,
+      "id": 30,
       "title": "Scrollspy",
       "url": "/Athena-Framework/v2/components/scrollspy/"
     }
@@ -274,7 +265,7 @@
   
     
     {
-      "id": 32,
+      "id": 31,
       "title": "Spinners",
       "url": "/Athena-Framework/v2/components/spinners/"
     }
@@ -283,7 +274,7 @@
   
     
     {
-      "id": 33,
+      "id": 32,
       "title": "Toasts",
       "url": "/Athena-Framework/v2/components/toasts/"
     }
@@ -292,7 +283,7 @@
   
     
     {
-      "id": 34,
+      "id": 33,
       "title": "Tooltips",
       "url": "/Athena-Framework/v2/components/tooltips/"
     }
@@ -301,7 +292,7 @@
   
     
     {
-      "id": 35,
+      "id": 34,
       "title": "Code",
       "url": "/Athena-Framework/v2/content/code/"
     }
@@ -310,7 +301,7 @@
   
     
     {
-      "id": 36,
+      "id": 35,
       "title": "Dividers",
       "url": "/Athena-Framework/v2/content/dividers/"
     }
@@ -319,7 +310,7 @@
   
     
     {
-      "id": 37,
+      "id": 36,
       "title": "Figures",
       "url": "/Athena-Framework/v2/content/figures/"
     }
@@ -328,7 +319,7 @@
   
     
     {
-      "id": 38,
+      "id": 37,
       "title": "Images",
       "url": "/Athena-Framework/v2/content/images/"
     }
@@ -337,7 +328,7 @@
   
     
     {
-      "id": 39,
+      "id": 38,
       "title": "Resets",
       "url": "/Athena-Framework/v2/content/resets/"
     }
@@ -346,7 +337,7 @@
   
     
     {
-      "id": 40,
+      "id": 39,
       "title": "Tables",
       "url": "/Athena-Framework/v2/content/tables/"
     }
@@ -355,7 +346,7 @@
   
     
     {
-      "id": 41,
+      "id": 40,
       "title": "Typography",
       "url": "/Athena-Framework/v2/content/typography/"
     }
@@ -364,7 +355,7 @@
   
     
     {
-      "id": 42,
+      "id": 41,
       "title": "Athena Framework",
       "url": "/Athena-Framework/v2/"
     }
@@ -373,7 +364,7 @@
   
     
     {
-      "id": 43,
+      "id": 42,
       "title": "Grid system",
       "url": "/Athena-Framework/v2/layout/grid/"
     }
@@ -382,7 +373,7 @@
   
     
     {
-      "id": 44,
+      "id": 43,
       "title": "Media object",
       "url": "/Athena-Framework/v2/layout/media-object/"
     }
@@ -391,7 +382,7 @@
   
     
     {
-      "id": 45,
+      "id": 44,
       "title": "Overview",
       "url": "/Athena-Framework/v2/layout/overview/"
     }
@@ -400,7 +391,7 @@
   
     
     {
-      "id": 46,
+      "id": 45,
       "title": "Utilities for layout",
       "url": "/Athena-Framework/v2/layout/utilities-for-layout/"
     }
@@ -409,16 +400,7 @@
   
     
     {
-      "id": 47,
-      "title": "Migrating from Athena v1 to v2",
-      "url": "/Athena-Framework/v2/migration/"
-    }
-    ,
-    
-  
-    
-    {
-      "id": 48,
+      "id": 46,
       "title": "Borders",
       "url": "/Athena-Framework/v2/utilities/borders/"
     }
@@ -427,7 +409,7 @@
   
     
     {
-      "id": 49,
+      "id": 47,
       "title": "Clearfix",
       "url": "/Athena-Framework/v2/utilities/clearfix/"
     }
@@ -436,7 +418,7 @@
   
     
     {
-      "id": 50,
+      "id": 48,
       "title": "Close button",
       "url": "/Athena-Framework/v2/utilities/close-icon/"
     }
@@ -445,7 +427,7 @@
   
     
     {
-      "id": 51,
+      "id": 49,
       "title": "Colors",
       "url": "/Athena-Framework/v2/utilities/colors/"
     }
@@ -454,7 +436,7 @@
   
     
     {
-      "id": 52,
+      "id": 50,
       "title": "Display property",
       "url": "/Athena-Framework/v2/utilities/display-property/"
     }
@@ -463,7 +445,7 @@
   
     
     {
-      "id": 53,
+      "id": 51,
       "title": "Ratios",
       "url": "/Athena-Framework/v2/utilities/embeds/"
     }
@@ -472,7 +454,7 @@
   
     
     {
-      "id": 54,
+      "id": 52,
       "title": "Filters",
       "url": "/Athena-Framework/v2/utilities/filters/"
     }
@@ -481,7 +463,7 @@
   
     
     {
-      "id": 55,
+      "id": 53,
       "title": "Flexbox",
       "url": "/Athena-Framework/v2/utilities/flexbox/"
     }
@@ -490,7 +472,7 @@
   
     
     {
-      "id": 56,
+      "id": 54,
       "title": "Float",
       "url": "/Athena-Framework/v2/utilities/float/"
     }
@@ -499,7 +481,7 @@
   
     
     {
-      "id": 57,
+      "id": 55,
       "title": "Image replacement",
       "url": "/Athena-Framework/v2/utilities/image-replacement/"
     }
@@ -508,7 +490,7 @@
   
     
     {
-      "id": 58,
+      "id": 56,
       "title": "Link utilities",
       "url": "/Athena-Framework/v2/utilities/link-utilities/"
     }
@@ -517,7 +499,7 @@
   
     
     {
-      "id": 59,
+      "id": 57,
       "title": "Media Backgrounds",
       "url": "/Athena-Framework/v2/utilities/media-backgrounds/"
     }
@@ -526,7 +508,7 @@
   
     
     {
-      "id": 60,
+      "id": 58,
       "title": "Opacity",
       "url": "/Athena-Framework/v2/utilities/opacity/"
     }
@@ -535,7 +517,7 @@
   
     
     {
-      "id": 61,
+      "id": 59,
       "title": "Pointer events",
       "url": "/Athena-Framework/v2/utilities/pointer-events/"
     }
@@ -544,7 +526,7 @@
   
     
     {
-      "id": 62,
+      "id": 60,
       "title": "Position",
       "url": "/Athena-Framework/v2/utilities/position/"
     }
@@ -553,7 +535,7 @@
   
     
     {
-      "id": 63,
+      "id": 61,
       "title": "Visually hidden content",
       "url": "/Athena-Framework/v2/utilities/screenreaders/"
     }
@@ -562,7 +544,7 @@
   
     
     {
-      "id": 64,
+      "id": 62,
       "title": "Sizing",
       "url": "/Athena-Framework/v2/utilities/sizing/"
     }
@@ -571,7 +553,7 @@
   
     
     {
-      "id": 65,
+      "id": 63,
       "title": "Spacing",
       "url": "/Athena-Framework/v2/utilities/spacing/"
     }
@@ -580,7 +562,7 @@
   
     
     {
-      "id": 66,
+      "id": 64,
       "title": "Stacks",
       "url": "/Athena-Framework/v2/utilities/stacks/"
     }
@@ -589,16 +571,7 @@
   
     
     {
-      "id": 67,
-      "title": "States",
-      "url": "/Athena-Framework/v2/utilities/states/"
-    }
-    ,
-    
-  
-    
-    {
-      "id": 68,
+      "id": 65,
       "title": "Stretched Links",
       "url": "/Athena-Framework/v2/utilities/stretched-links/"
     }
@@ -607,7 +580,7 @@
   
     
     {
-      "id": 69,
+      "id": 66,
       "title": "Typography",
       "url": "/Athena-Framework/v2/utilities/typography/"
     }
@@ -616,7 +589,7 @@
   
     
     {
-      "id": 70,
+      "id": 67,
       "title": "Vertical alignment",
       "url": "/Athena-Framework/v2/utilities/vertical-align/"
     }
@@ -625,7 +598,7 @@
   
     
     {
-      "id": 71,
+      "id": 68,
       "title": "Visibility property",
       "url": "/Athena-Framework/v2/utilities/visibility-property/"
     }
@@ -634,9 +607,36 @@
   
     
     {
-      "id": 72,
+      "id": 69,
       "title": "Z-index",
       "url": "/Athena-Framework/v2/utilities/z-index/"
+    }
+    ,
+    
+  
+    
+    {
+      "id": 70,
+      "title": "Migrating from Athena v1 to v2",
+      "url": "/Athena-Framework/v2/migration/"
+    }
+    ,
+    
+  
+    
+    {
+      "id": 71,
+      "title": "States",
+      "url": "/Athena-Framework/v2/utilities/states/"
+    }
+    ,
+    
+  
+    
+    {
+      "id": 72,
+      "title": "Offcanvas",
+      "url": "/Athena-Framework/v2/components/offcanvas/"
     }
     
     
