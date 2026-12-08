@@ -881,10 +881,14 @@ $compat-states: (
   }
 }
 
-.hover-parent:hover .fade.hover-child-hide:not(.show),
-.hover-parent:focus .fade.hover-child-hide:not(.show),
-.hover-parent:active .fade.hover-child-hide:not(.show) {
-  opacity: 0;
+// Kept here, apart from the .hover-parent block above, so this fix stays in
+// one place.
+.hover-parent { // stylelint-disable-line no-duplicate-selectors
+  @include hover-focus-active() {
+    .fade.hover-child-hide:not(.show) {
+      opacity: 0;
+    }
+  }
 }
 
 
