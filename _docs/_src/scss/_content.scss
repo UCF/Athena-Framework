@@ -108,6 +108,9 @@
 
     ul {
       font-size: .9rem;
+      // .nav's negative right margin would push a nested list past the
+      // edge of the page on small screens.
+      margin-right: 0;
       padding-top: .25rem;
     }
 
