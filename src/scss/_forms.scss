@@ -5,25 +5,27 @@
 // difference is added back to the vertical padding so controls and buttons
 // line up when placed side by side.
 //
-
-$athena-control-border-offset: $btn-border-width - $input-border-width;
+// $input-border-width is a CSS variable (var(--bs-border-width)), so the
+// subtraction has to happen inside calc(), where the browser can resolve it.
+// Doing it in Sass emits `3px-var(...)`, which browsers drop.
+//
 
 .form-control,
 .form-select {
-  padding-bottom: calc(#{$input-padding-y} + #{$athena-control-border-offset});
-  padding-top: calc(#{$input-padding-y} + #{$athena-control-border-offset});
+  padding-bottom: calc(#{$input-padding-y} + #{$btn-border-width} - #{$input-border-width});
+  padding-top: calc(#{$input-padding-y} + #{$btn-border-width} - #{$input-border-width});
 }
 
 .form-control-sm,
 .form-select-sm {
-  padding-bottom: calc(#{$input-padding-y-sm} + #{$athena-control-border-offset});
-  padding-top: calc(#{$input-padding-y-sm} + #{$athena-control-border-offset});
+  padding-bottom: calc(#{$input-padding-y-sm} + #{$btn-border-width} - #{$input-border-width});
+  padding-top: calc(#{$input-padding-y-sm} + #{$btn-border-width} - #{$input-border-width});
 }
 
 .form-control-lg,
 .form-select-lg {
-  padding-bottom: calc(#{$input-padding-y-lg} + #{$athena-control-border-offset});
-  padding-top: calc(#{$input-padding-y-lg} + #{$athena-control-border-offset});
+  padding-bottom: calc(#{$input-padding-y-lg} + #{$btn-border-width} - #{$input-border-width});
+  padding-top: calc(#{$input-padding-y-lg} + #{$btn-border-width} - #{$input-border-width});
 }
 
 // Keep a visible border on controls placed against dark backgrounds.

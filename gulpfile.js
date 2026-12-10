@@ -233,8 +233,36 @@ gulp.task('scss-build-compat', () => {
   return buildCSS(`${config.src.scssPath}/framework-v1-compat.scss`, 'framework-v1-compat.min.css', config.dist.cssPath, true);
 });
 
+// Fail when compiled CSS contains a `+` or `-` glued to `var(`, such as
+// `3px-var(--bs-border-width)` or `-var(--bs-border-width)`. Sass emits
+// these when it's asked to do arithmetic on a CSS variable it can't resolve,
+// and browsers drop the whole declaration. Inside calc(), `+` and `-` need
+// whitespace on both sides; `*` and `/` don't, so they aren't matched here.
+gulp.task('css-check', (done) => {
+  const pattern = /[-+]var\(--/g;
+  const problems = [];
+
+  fs.readdirSync(config.dist.cssPath)
+    .filter((file) => file.endsWith('.css'))
+    .forEach((file) => {
+      const contents = fs.readFileSync(path.join(config.dist.cssPath, file), 'utf8');
+      for (const match of contents.matchAll(pattern)) {
+        const context = contents.slice(Math.max(0, match.index - 40), match.index + 30);
+        problems.push(`  ${file}: …${context}…`);
+      }
+    });
+
+  if (problems.length) {
+    console.log(problems.join('\n'));
+    done(new Error(`Found ${problems.length} operator(s) glued to var() in compiled CSS. Do the arithmetic inside calc() with spaces around the operator.`));
+    return;
+  }
+
+  done();
+});
+
 // All css-related tasks
-gulp.task('css', gulp.series('scss-lint', gulp.parallel('scss-build', 'scss-build-compat')));
+gulp.task('css', gulp.series('scss-lint', gulp.parallel('scss-build', 'scss-build-compat'), 'css-check'));
 
 
 //
