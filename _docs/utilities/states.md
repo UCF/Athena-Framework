@@ -26,7 +26,7 @@ The classes start with `.hover-`, but they apply on hover, focus, *and* active s
 
 An element hidden with `.hover-show` is still in the page and can still receive focus. Don't hide content that users need to read before they interact with it.
 
-Don't combine these classes with Bootstrap 5's `.fade`. In Bootstrap 5, `.fade` hides any element without `.show`, which overrides `.hover-hide`.
+Don't combine these classes with Bootstrap 5's `.fade`. In Bootstrap 5, `.fade` hides any element without `.show`, which overrides `.hover-hide`. The [compatibility layer]({{ '/migration' | url }}#compatibility-layer) keeps v1 markup that combines them working.
 
 ### Scale up/down
 
