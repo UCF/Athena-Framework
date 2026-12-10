@@ -1,0 +1,3 @@
+# Built by `gulp gh-pages` from the docs content. Collapse them in diffs.
+docs/**/search-data.json linguist-generated=true
+docs/**/search-index.json linguist-generated=true
