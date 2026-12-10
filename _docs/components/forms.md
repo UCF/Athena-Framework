@@ -991,7 +991,6 @@ For custom validation messages, add the `novalidate` boolean attribute to your `
         event.preventDefault();
         event.stopPropagation();
       }
-
       form.classList.add('was-validated');
     }, false);
   });

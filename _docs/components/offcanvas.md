@@ -36,7 +36,11 @@ Bootstrap 6 renames the offcanvas component to "Drawer." Athena v2 uses Bootstra
 Below is an offcanvas example that is shown by default (via `.show` on `.offcanvas`). Offcanvas includes support for a header with a close button and an optional body class for some initial `padding`. We suggest that you include offcanvas headers with dismiss actions whenever possible, or provide an explicit dismiss action.
 
 <div class="afd-example bg-body-secondary p-0 overflow-hidden">
-  <div class="offcanvas offcanvas-start show position-relative" tabindex="-1" id="offcanvasStatic" aria-labelledby="offcanvasStaticLabel" style="visibility: visible; z-index: 1;">
+  {%- comment -%}
+    No .show here: the offcanvas plugin opens every .offcanvas.show on page
+    load. The inline styles display this demo in place instead.
+  {%- endcomment %}
+  <div class="offcanvas offcanvas-start position-relative" tabindex="-1" id="offcanvasStatic" aria-labelledby="offcanvasStaticLabel" style="visibility: visible; transform: none; z-index: 1;">
     <div class="offcanvas-header">
       <h5 class="offcanvas-title" id="offcanvasStaticLabel">Offcanvas</h5>
       <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
