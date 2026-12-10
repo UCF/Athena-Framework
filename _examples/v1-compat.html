@@ -44,6 +44,57 @@ permalink: /v1-compat/
 
   <!--
   ================================================
+  BACKGROUNDS: .bg-secondary in v1 vs. v2 markup
+  ================================================
+  -->
+
+  <h2 class="mb-4" id="backgrounds">Backgrounds</h2>
+
+  <p>
+    <code>.bg-secondary</code> is white in v1 and black in v2. The compat layer keeps v1's white for v1 markup (left).
+    v2 markup opts out by setting <code>data-bs-theme</code> on the element, or <code>.athena-v2</code> on it or an ancestor (right).
+  </p>
+
+  <div class="row" id="bg-secondary-compat">
+    <div class="col-md-6">
+      <h3 class="h5">v1 markup (white)</h3>
+      <div class="bg-secondary border p-3 mb-2" data-compat-expect="v1">
+        <code>.bg-secondary</code>: <a href="#">a link</a>
+        <input class="form-control mt-2" type="text" aria-label="Example input on v1 .bg-secondary" placeholder="Input on .bg-secondary">
+      </div>
+      <div class="bg-secondary-t-1 border p-3 mb-2" data-compat-expect="v1"><code>.bg-secondary-t-1</code></div>
+      <div class="bg-secondary-t-2 border p-3 mb-2" data-compat-expect="v1"><code>.bg-secondary-t-2</code></div>
+      <div class="bg-secondary-t-3 border p-3 mb-2" data-compat-expect="v1"><code>.bg-secondary-t-3</code></div>
+      <div class="bg-secondary p-3 mb-2" data-compat-expect="v1"><a class="bg-secondary-link" href="#"><code>.bg-secondary-link</code></a></div>
+    </div>
+    <div class="col-md-6">
+      <h3 class="h5">v2 markup (black)</h3>
+      <div class="bg-secondary p-3 mb-2" data-bs-theme="dark" data-compat-expect="v2">
+        <code>.bg-secondary[data-bs-theme]</code>: <a href="#">a link</a>
+        <input class="form-control mt-2" type="text" aria-label="Example input on v2 .bg-secondary" placeholder="Input on .bg-secondary">
+      </div>
+      <div class="bg-secondary-t-1 p-3 mb-2" data-bs-theme="dark" data-compat-expect="v2"><code>.bg-secondary-t-1[data-bs-theme]</code></div>
+      <div class="athena-v2">
+        <div class="bg-secondary-t-2 p-3 mb-2" data-compat-expect="v2"><code>.athena-v2 .bg-secondary-t-2</code></div>
+        <div class="bg-secondary-t-3 p-3 mb-2" data-compat-expect="v2"><code>.athena-v2 .bg-secondary-t-3</code></div>
+      </div>
+      <div class="bg-secondary athena-v2 p-3 mb-2" data-compat-expect="v2"><a class="bg-secondary-link" href="#"><code>.bg-secondary.athena-v2 .bg-secondary-link</code></a></div>
+    </div>
+  </div>
+
+  <p class="mt-3">
+    A <code>data-bs-theme</code> attribute on an <em>ancestor</em> doesn't opt out, so v1 content inside a themed region (or a page with <code>data-bs-theme</code> on <code>&lt;html&gt;</code>) stays white:
+  </p>
+  <div class="p-3 mb-2" data-bs-theme="light">
+    <div class="bg-secondary-t-3 border p-3" data-compat-expect="v1"><code>[data-bs-theme="light"] .bg-secondary-t-3</code> (v1, white)</div>
+  </div>
+
+
+  <hr class="mt-5 mb-5">
+
+
+  <!--
+  ================================================
   BADGES
   ================================================
   -->

@@ -319,6 +319,65 @@ $compat-metallic-map: (
   --athena-focus-color: #{$athena-focus};
 }
 
+// v2 gives form controls on .bg-secondary a white border. On v1's white
+// .bg-secondary that border disappears, so put the default one back.
+.bg-secondary .form-control {
+  border-color: $input-border-color;
+}
+
+// v2 markup opts out of v1's .bg-secondary.
+//
+// .bg-secondary is the one class whose meaning flips between v1 (white) and
+// v2 (black), so the rules above turn v2-native dark surfaces white. These
+// put v2's meaning back for markup that is clearly v2:
+// - the element itself sets data-bs-theme, which v1 never used; or
+// - the element, or an ancestor, has the .athena-v2 class.
+//
+// We don't infer v2 from a data-bs-theme ancestor: a site that sets it on
+// <html> or <body> would turn every v1 .bg-secondary black. Each selector
+// is one class more specific than the v1 rule it overrides, so it wins in
+// either load order without changing the v1 rules' specificity.
+@mixin compat-v2-scope($selector) {
+  #{$selector}[data-bs-theme],
+  #{$selector}.athena-v2,
+  .athena-v2 #{$selector} {
+    @content;
+  }
+}
+
+$compat-v2-secondary-text: color-contrast($secondary);
+
+@include compat-v2-scope('.bg-secondary') {
+  --#{$prefix}link-color: #{$link-color-dark};
+  --#{$prefix}link-color-rgb: #{to-rgb($link-color-dark)};
+  --#{$prefix}link-hover-color: #{$link-hover-color-dark};
+  --#{$prefix}link-hover-color-rgb: #{to-rgb($link-hover-color-dark)};
+  --athena-focus-color: #{$athena-focus-on-dark};
+  background-color: rgba(var(--#{$prefix}secondary-rgb), var(--#{$prefix}bg-opacity, 1)) !important;
+  color: $compat-v2-secondary-text;
+}
+
+@include compat-v2-scope('.bg-secondary-link') {
+  color: $compat-v2-secondary-text;
+
+  @include hover-focus() {
+    color: shade-color($compat-v2-secondary-text, 25%);
+  }
+}
+
+@each $key, $alpha in $bg-transparencies {
+  @include compat-v2-scope('.bg-secondary-t-#{$key}') {
+    background-color: rgba($secondary, $alpha) !important;
+    color: $compat-v2-secondary-text;
+  }
+}
+
+@include compat-v2-scope('.bg-secondary') {
+  .form-control {
+    border-color: $white;
+  }
+}
+
 .bg-inverse,
 .bg-complementary,
 .card-inverse,
