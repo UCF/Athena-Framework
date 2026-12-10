@@ -590,42 +590,6 @@
     
     {
       "id": 67,
-      "title": "Forms",
-      "url": "/Athena-Framework/v2/components/forms/"
-    }
-    ,
-    
-  
-    
-    {
-      "id": 68,
-      "title": "Offcanvas",
-      "url": "/Athena-Framework/v2/components/offcanvas/"
-    }
-    ,
-    
-  
-    
-    {
-      "id": 69,
-      "title": "Grid system",
-      "url": "/Athena-Framework/v2/layout/grid/"
-    }
-    ,
-    
-  
-    
-    {
-      "id": 70,
-      "title": "Media object",
-      "url": "/Athena-Framework/v2/layout/media-object/"
-    }
-    ,
-    
-  
-    
-    {
-      "id": 71,
       "title": "Migrating from Athena v1 to v2",
       "url": "/Athena-Framework/v2/migration/"
     }
@@ -634,9 +598,45 @@
   
     
     {
-      "id": 72,
+      "id": 68,
       "title": "States",
       "url": "/Athena-Framework/v2/utilities/states/"
+    }
+    ,
+    
+  
+    
+    {
+      "id": 69,
+      "title": "Forms",
+      "url": "/Athena-Framework/v2/components/forms/"
+    }
+    ,
+    
+  
+    
+    {
+      "id": 70,
+      "title": "Offcanvas",
+      "url": "/Athena-Framework/v2/components/offcanvas/"
+    }
+    ,
+    
+  
+    
+    {
+      "id": 71,
+      "title": "Grid system",
+      "url": "/Athena-Framework/v2/layout/grid/"
+    }
+    ,
+    
+  
+    
+    {
+      "id": 72,
+      "title": "Media object",
+      "url": "/Athena-Framework/v2/layout/media-object/"
     }
     
     
