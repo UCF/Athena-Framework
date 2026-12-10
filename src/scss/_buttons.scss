@@ -25,8 +25,6 @@
 //
 
 .btn-default {
-  $border-offset: $btn-border-width - $border-width;
-
   --#{$prefix}btn-color: #{$btn-default-color};
   --#{$prefix}btn-bg: #{$btn-default-bg};
   --#{$prefix}btn-border-color: #{$btn-default-border};
@@ -40,17 +38,17 @@
   --#{$prefix}btn-disabled-bg: #{$btn-default-bg};
   --#{$prefix}btn-disabled-border-color: #{$btn-default-border};
   --#{$prefix}btn-border-width: #{$border-width};
-  --#{$prefix}btn-padding-y: calc(#{$btn-padding-y} + #{$border-offset});
-  --#{$prefix}btn-padding-x: calc(#{$btn-padding-x} + #{$border-offset});
+  --#{$prefix}btn-padding-y: calc(#{$btn-padding-y} + #{$btn-border-width} - #{$border-width});
+  --#{$prefix}btn-padding-x: calc(#{$btn-padding-x} + #{$btn-border-width} - #{$border-width});
 
   &.btn-sm {
-    --#{$prefix}btn-padding-y: calc(#{$btn-padding-y-sm} + #{$border-offset});
-    --#{$prefix}btn-padding-x: calc(#{$btn-padding-x-sm} + #{$border-offset});
+    --#{$prefix}btn-padding-y: calc(#{$btn-padding-y-sm} + #{$btn-border-width} - #{$border-width});
+    --#{$prefix}btn-padding-x: calc(#{$btn-padding-x-sm} + #{$btn-border-width} - #{$border-width});
   }
 
   &.btn-lg {
-    --#{$prefix}btn-padding-y: calc(#{$btn-padding-y-lg} + #{$border-offset});
-    --#{$prefix}btn-padding-x: calc(#{$btn-padding-x-lg} + #{$border-offset});
+    --#{$prefix}btn-padding-y: calc(#{$btn-padding-y-lg} + #{$btn-border-width} - #{$border-width});
+    --#{$prefix}btn-padding-x: calc(#{$btn-padding-x-lg} + #{$btn-border-width} - #{$border-width});
   }
 }
 
