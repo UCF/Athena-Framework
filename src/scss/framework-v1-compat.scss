@@ -357,7 +357,24 @@ $compat-v2-secondary-text: color-contrast($secondary);
   color: $compat-v2-secondary-text;
 }
 
+// .bg-secondary-link sits inside a .bg-secondary* container, so it also
+// follows a container that opts out with data-bs-theme. (.athena-v2 on the
+// container is already covered by the `.athena-v2 X` selector.)
+$compat-v2-secondary-link-parents: '.bg-secondary[data-bs-theme] .bg-secondary-link';
+
+@each $key, $alpha in $bg-transparencies {
+  $compat-v2-secondary-link-parents: append($compat-v2-secondary-link-parents, '.bg-secondary-t-#{$key}[data-bs-theme] .bg-secondary-link', comma);
+}
+
 @include compat-v2-scope('.bg-secondary-link') {
+  color: $compat-v2-secondary-text;
+
+  @include hover-focus() {
+    color: shade-color($compat-v2-secondary-text, 25%);
+  }
+}
+
+#{$compat-v2-secondary-link-parents} {
   color: $compat-v2-secondary-text;
 
   @include hover-focus() {
