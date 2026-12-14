@@ -752,12 +752,12 @@ $compat-states: (
   &::before {
     background-color: $gray-200;
     border-left: $input-border-width solid $input-border-color;
-    bottom: -$input-border-width;
+    bottom: calc(-1 * #{$input-border-width});
     content: 'Browse';
     padding: $input-padding-y $input-padding-x;
     position: absolute;
-    right: -$input-border-width;
-    top: -$input-border-width;
+    right: calc(-1 * #{$input-border-width});
+    top: calc(-1 * #{$input-border-width});
   }
 }
 
