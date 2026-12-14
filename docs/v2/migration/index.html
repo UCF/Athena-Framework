@@ -17,7 +17,7 @@
     
 
     <link href="/Athena-Framework/v2/favicon.ico" rel="shortcut icon" type="image/x-icon">
-    <link rel="stylesheet" href="/Athena-Framework/v2/static/css/docs.min.css?v=2.0.0-alpha.2">
+    <link rel="stylesheet" href="/Athena-Framework/v2/static/css/docs.min.css?v=2.0.0-alpha.3">
     <link rel="canonical" href="https://ucf.github.io/Athena-Framework/v2/migration/">
   </head>
 
@@ -45,12 +45,12 @@
             </a>
             <div class="nav-item dropdown">
               <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                <span class="visually-hidden">Documentation version: </span>v2.0.0-alpha.2
+                <span class="visually-hidden">Documentation version: </span>v2.0.0-alpha.3
               </button>
               <ul class="dropdown-menu dropdown-menu-end">
                 <li>
                   <a class="dropdown-item active" href="/Athena-Framework/v2/" aria-current="true">
-                    v2.0.0-alpha.2 <span class="small">(prerelease)</span>
+                    v2.0.0-alpha.3 <span class="small">(prerelease)</span>
                   </a>
                 </li>
                 <li>
@@ -72,7 +72,7 @@
     <div class="bg-primary py-2" role="region" aria-label="Documentation version">
       <div class="container">
         <p class="mb-0">
-          You're viewing the documentation for Athena v2.0.0-alpha.2, a prerelease that isn't ready for production sites.
+          You're viewing the documentation for Athena v2.0.0-alpha.3, a prerelease that isn't ready for production sites.
           <a class="text-reset" href="/Athena-Framework/">View the documentation for the current release, v1.3.2</a>.
         </p>
       </div>
@@ -98,7 +98,7 @@
   <article class="py-5 container afd-content">
     <p>Upgrading to Athena v2 is not a find-and-replace job. Three things changed at once: Athena moved from Bootstrap 4.0.0-alpha.6 to Bootstrap 5.3.9, it adopted the 2026 UCF brand refresh, and its JavaScript no longer depends on jQuery. Each of those would justify a major version on its own. This guide explains how to get a site onto v2 without breaking it, then lists every change you'll need to make to your markup and Sass.</p>
 <h2 id="contents" tabindex="-1">Contents <a class="header-anchor" href="#contents"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
-<nav class="table-of-contents"><ul><li><a href="#contents">Contents </a></li><li><a href="#the-recommended-upgrade-path">The recommended upgrade path </a></li><li><a href="#what-changed">What changed </a><ul><li><a href="#bootstrap-5-3-9">Bootstrap 5.3.9 </a></li><li><a href="#the-2026-ucf-brand">The 2026 UCF brand </a></li><li><a href="#javascript">JavaScript </a></li><li><a href="#browsers">Browsers </a></li></ul></li><li><a href="#compatibility-layer">Compatibility layer </a></li><li><a href="#class-changes">Class changes </a><ul><li><a href="#layout-and-grid">Layout and grid </a></li><li><a href="#spacing-float-and-alignment">Spacing, float and alignment </a></li><li><a href="#display-and-visibility">Display and visibility </a></li><li><a href="#typography-and-color">Typography and color </a></li><li><a href="#buttons-and-badges">Buttons and badges </a></li><li><a href="#cards">Cards </a></li><li><a href="#navbar">Navbar </a></li><li><a href="#forms">Forms </a></li><li><a href="#tables">Tables </a></li><li><a href="#dropdowns-tooltips-and-popovers">Dropdowns, tooltips and popovers </a></li></ul></li><li><a href="#javascript-changes">JavaScript changes </a></li><li><a href="#sass-changes">Sass changes </a></li></ul></nav><h2 id="the-recommended-upgrade-path" tabindex="-1">The recommended upgrade path <a class="header-anchor" href="#the-recommended-upgrade-path"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
+<nav class="table-of-contents"><ul><li><a href="#contents">Contents </a></li><li><a href="#the-recommended-upgrade-path">The recommended upgrade path </a><ul><li><a href="#audit-content-for-classes-v1-never-had">Audit content for classes v1 never had </a></li></ul></li><li><a href="#what-changed">What changed </a><ul><li><a href="#bootstrap-5-3-9">Bootstrap 5.3.9 </a></li><li><a href="#the-2026-ucf-brand">The 2026 UCF brand </a></li><li><a href="#javascript">JavaScript </a></li><li><a href="#browsers">Browsers </a></li></ul></li><li><a href="#compatibility-layer">Compatibility layer </a><ul><li><a href="#bg-secondary-while-the-compatibility-layer-is-loaded">.bg-secondary while the compatibility layer is loaded </a></li></ul></li><li><a href="#class-changes">Class changes </a><ul><li><a href="#layout-and-grid">Layout and grid </a></li><li><a href="#spacing-float-and-alignment">Spacing, float and alignment </a></li><li><a href="#display-and-visibility">Display and visibility </a></li><li><a href="#typography-and-color">Typography and color </a></li><li><a href="#buttons-and-badges">Buttons and badges </a></li><li><a href="#cards">Cards </a></li><li><a href="#navbar">Navbar </a></li><li><a href="#forms">Forms </a></li><li><a href="#tables">Tables </a></li><li><a href="#dropdowns-tooltips-and-popovers">Dropdowns, tooltips and popovers </a></li></ul></li><li><a href="#javascript-changes">JavaScript changes </a></li><li><a href="#sass-changes">Sass changes </a></li></ul></nav><h2 id="the-recommended-upgrade-path" tabindex="-1">The recommended upgrade path <a class="header-anchor" href="#the-recommended-upgrade-path"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
 <p>The safest way to upgrade is not to change your markup first. It is to load v2 alongside a compatibility layer, confirm the site still works, and then migrate markup one template at a time. We built the compatibility layer because every major UCF theme is built on Athena, and a forced, all-at-once markup rewrite across every theme isn't realistic.</p>
 <ol>
 <li><strong>Swap in v2 and the compatibility layer.</strong> Replace Athena v1's CSS and JS with v2's, and add <code>framework-v1-compat.min.css</code> and <code>framework-v1-compat.min.js</code> (see <a href="#compatibility-layer">below</a>). Remove jQuery and Tether if nothing else on the site needs them.</li>
@@ -107,6 +107,9 @@
 <li><strong>Remove the compatibility layer</strong> once no v1 class names or <code>data-</code> attributes remain.</li>
 </ol>
 <p><strong>The compatibility layer is supported for the life of Athena v2 and will be removed in v3</strong>, which will be built on Bootstrap 6. Bootstrap 6 renames many classes again, so a site that finishes migrating to v2 markup will have a much shorter path to v3 than one still relying on the compatibility layer.</p>
+<h3 id="audit-content-for-classes-v1-never-had" tabindex="-1">Audit content for classes v1 never had <a class="header-anchor" href="#audit-content-for-classes-v1-never-had"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<p>The classes to watch for in page content are not only v1's. Editors sometimes copy Bootstrap class names that Athena v1 never defined, and under v1 those classes did nothing. Under v2 they start working. On the Accessibility site we found <code>.text-dark</code>, <code>.text-light</code> and <code>.shadow-sm</code> in page content, and <code>.text-dark</code> on a <code>.btn-secondary</code> produced black text on a black button.</p>
+<p>The compatibility layer can't help here, because there was no v1 behavior to preserve. As part of step 2, search your content for Bootstrap 5 utility classes that Athena v1 didn't have, especially <code>.text-dark</code>, <code>.text-light</code>, <code>.bg-light</code>, <code>.bg-dark</code> and the <code>.shadow-*</code> classes, and remove any that weren't meant to do anything.</p>
 <h2 id="what-changed" tabindex="-1">What changed <a class="header-anchor" href="#what-changed"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
 <h3 id="bootstrap-5-3-9" tabindex="-1">Bootstrap 5.3.9 <a class="header-anchor" href="#bootstrap-5-3-9"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
 <p>Athena is now built on <a href="https://getbootstrap.com/docs/5.3/">Bootstrap 5.3.9</a>, consumed from npm rather than copied into Athena's source. Most v1 class names that came from Bootstrap 4's alpha have been renamed; the tables below cover each one. Bootstrap 5 also brings components Athena didn't have before: <a href="/Athena-Framework/v2/components/accordion">accordion</a>, <a href="/Athena-Framework/v2/components/offcanvas">offcanvas</a>, <a href="/Athena-Framework/v2/components/toasts">toasts</a>, <a href="/Athena-Framework/v2/components/spinners">spinners</a>, <a href="/Athena-Framework/v2/components/placeholders">placeholders</a>, floating labels, a new close button, ratio helpers, stacks, and color modes.</p>
@@ -125,11 +128,11 @@
 <h2 id="compatibility-layer" tabindex="-1">Compatibility layer <a class="header-anchor" href="#compatibility-layer"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
 <p>The compatibility layer is two optional files, loaded <strong>after</strong> Athena's own:</p>
 <div class="highlight"><pre tabindex="0"><code class="nohighlight">
-<span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://cdn.ucf.edu/athena-framework/v2.0.0-alpha.2/css/framework.min.css&quot;</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://cdn.ucf.edu/athena-framework/v2.0.0-alpha.2/css/framework-v1-compat.min.css&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://cdn.ucf.edu/athena-framework/v2.0.0-alpha.3/css/framework.min.css&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://cdn.ucf.edu/athena-framework/v2.0.0-alpha.3/css/framework-v1-compat.min.css&quot;</span>&gt;</span>
 ...
-<span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;https://cdn.ucf.edu/athena-framework/v2.0.0-alpha.2/js/framework.min.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;https://cdn.ucf.edu/athena-framework/v2.0.0-alpha.2/js/framework-v1-compat.min.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;https://cdn.ucf.edu/athena-framework/v2.0.0-alpha.3/js/framework.min.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;https://cdn.ucf.edu/athena-framework/v2.0.0-alpha.3/js/framework-v1-compat.min.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
 </code></pre></div>
 <p><code>framework-v1-compat.min.css</code> restores the v1 class names listed in the tables below as aliases of their v2 equivalents. <code>framework-v1-compat.min.js</code> copies v1 <code>data-</code> attributes (<code>data-toggle</code>, <code>data-target</code>, <code>data-dismiss</code> and others) to their <code>data-bs-</code> equivalents and remaps <code>.dropdown-menu-right</code>/<code>-left</code>, including in content added to the page after it loads.</p>
 <p>A few things it deliberately does not do:</p>
@@ -139,6 +142,15 @@
 <li><strong>It doesn't cover JavaScript-generated state classes</strong> from v1, such as Tether's positioning classes. These were never part of your markup.</li>
 </ul>
 <p>Because it restores v1's <em>meanings</em> as well as its names, two classes behave differently with the compatibility layer loaded: <code>.bg-secondary</code> and <code>.card-secondary</code> are white, as in v1, rather than v2's black. Migrate those to <code>.bg-white</code>/<code>.card</code> before removing the compatibility layer.</p>
+<h3 id="bg-secondary-while-the-compatibility-layer-is-loaded" tabindex="-1"><code>.bg-secondary</code> while the compatibility layer is loaded <a class="header-anchor" href="#bg-secondary-while-the-compatibility-layer-is-loaded"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
+<p>The risk with <code>.bg-secondary</code> is not v1 markup. The compatibility layer handles that. The risk is v2 markup on the same site. <code>.bg-secondary</code> is the one class whose meaning flips between versions: white in v1, black in v2. The compatibility layer can't tell which version a given element was written for, so by default it applies v1's white to every <code>.bg-secondary</code>, <code>.bg-secondary-t-1</code> through <code>-t-3</code> and <code>.bg-secondary-link</code> on the page. <strong>A dark surface written for v2 with <code>.bg-secondary*</code> renders white while the compatibility layer is loaded</strong>, and if its text is white too, the content disappears.</p>
+<p>The compatibility layer keeps v2's black for markup that is clearly v2:</p>
+<ul>
+<li><strong>The element sets <code>data-bs-theme</code> itself.</strong> v1 never used the attribute, so <code>&lt;nav class=&quot;navbar bg-secondary-t-3&quot; data-bs-theme=&quot;dark&quot;&gt;</code> stays black.</li>
+<li><strong>The element, or an ancestor, has the <code>.athena-v2</code> class.</strong> Wrap a migrated region in <code>&lt;div class=&quot;athena-v2&quot;&gt;</code> to opt out everything inside it. The class does nothing when the compatibility layer isn't loaded.</li>
+</ul>
+<p>A <code>data-bs-theme</code> on an <em>ancestor</em> doesn't count, because some sites set it on <code>&lt;html&gt;</code> and that would turn every v1 <code>.bg-secondary</code> black.</p>
+<p>For dark surfaces, the simpler choice is <code>.bg-dark</code>, <code>.bg-dark-t-1</code> through <code>-t-3</code>, and <code>.text-bg-dark</code>. They're the same black as v2's <code>.bg-secondary</code>, and the compatibility layer never changes them. We recommend them for any v2 markup that has to work with the compatibility layer loaded, and you won't have to revisit them when it's removed.</p>
 <h2 id="class-changes" tabindex="-1">Class changes <a class="header-anchor" href="#class-changes"><span class="fa fa-link" aria-label="Anchor"></span></a></h2>
 <h3 id="layout-and-grid" tabindex="-1">Layout and grid <a class="header-anchor" href="#layout-and-grid"><span class="fa fa-link" aria-label="Anchor"></span></a></h3>
 <table>
@@ -297,7 +309,7 @@
 </tr>
 <tr>
 <td><code>.bg-inverse</code></td>
-<td><code>.bg-secondary</code> or <code>.text-bg-dark</code>, or <code>data-bs-theme=&quot;dark&quot;</code></td>
+<td><code>.bg-dark</code> or <code>.text-bg-dark</code>, or <code>data-bs-theme=&quot;dark&quot;</code> (not <code>.bg-secondary</code>; see <a href="#bg-secondary-while-the-compatibility-layer-is-loaded">above</a>)</td>
 </tr>
 <tr>
 <td><code>.bg-faded</code></td>
@@ -429,7 +441,7 @@
 </tr>
 <tr>
 <td><code>.navbar-inverse</code></td>
-<td><code>data-bs-theme=&quot;dark&quot;</code> on the navbar, with <code>.bg-secondary</code></td>
+<td><code>data-bs-theme=&quot;dark&quot;</code> on the navbar, with <code>.bg-dark</code></td>
 </tr>
 <tr>
 <td><code>.navbar-light</code></td>
@@ -667,7 +679,7 @@
               </li>
             </ul>
             <p>
-              Current version: <strong>v2.0.0-alpha.2</strong>.
+              Current version: <strong>v2.0.0-alpha.3</strong>.
             </p>
             <p class="mb-0">
               Code licensed <a href="https://github.com/UCF/Athena-Framework/blob/master/LICENSE">MIT</a>, docs <a href="https://github.com/UCF/Athena-Framework/blob/master/docs/LICENSE">CC BY 3.0</a>.
@@ -693,8 +705,8 @@
       var SEARCH_INDEX_URL = '/Athena-Framework/v2/search-index.json';
       var SEARCH_DATA_URL = '/Athena-Framework/v2/search-data.json';
     </script>
-    <script src="/Athena-Framework/v2/static/js/framework.min.js?v=2.0.0-alpha.2"></script>
-    <script src="/Athena-Framework/v2/static/js/docs.min.js?v=2.0.0-alpha.2"></script>
+    <script src="/Athena-Framework/v2/static/js/framework.min.js?v=2.0.0-alpha.3"></script>
+    <script src="/Athena-Framework/v2/static/js/docs.min.js?v=2.0.0-alpha.3"></script>
 
   </body>
 </html>
