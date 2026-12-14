@@ -225,7 +225,7 @@ For a dark section, set `data-bs-theme="dark"` on its container. Components, emp
 
 `.bg-secondary` and `.bg-dark` also give white text, but they don't change link colors. Use `data-bs-theme="dark"` when the section contains links or components.
 
-v1's `.bg-inverse` and `.text-inverse` are retired. Use `data-bs-theme="dark"`, `.bg-secondary`, or `.text-bg-dark`.
+v1's `.bg-inverse` and `.text-inverse` are retired. Use `data-bs-theme="dark"`, `.bg-dark`, or `.text-bg-dark`. `.bg-secondary` is the same black, but it turns white on sites that still load the v1 compatibility layer. See the [migration guide]({{ '/migration' | url }}#bg-secondary-while-the-compatibility-layer-is-loaded).
 
 {% callout 'info' %}
 #### Dealing with specificity

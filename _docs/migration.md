@@ -23,6 +23,12 @@ The safest way to upgrade is not to change your markup first. It is to load v2 a
 
 **The compatibility layer is supported for the life of Athena v2 and will be removed in v3**, which will be built on Bootstrap 6. Bootstrap 6 renames many classes again, so a site that finishes migrating to v2 markup will have a much shorter path to v3 than one still relying on the compatibility layer.
 
+### Audit content for classes v1 never had
+
+The classes to watch for in page content are not only v1's. Editors sometimes copy Bootstrap class names that Athena v1 never defined, and under v1 those classes did nothing. Under v2 they start working. On the Accessibility site we found `.text-dark`, `.text-light` and `.shadow-sm` in page content, and `.text-dark` on a `.btn-secondary` produced black text on a black button.
+
+The compatibility layer can't help here, because there was no v1 behavior to preserve. As part of step 2, search your content for Bootstrap 5 utility classes that Athena v1 didn't have, especially `.text-dark`, `.text-light`, `.bg-light`, `.bg-dark` and the `.shadow-*` classes, and remove any that weren't meant to do anything.
+
 
 ## What changed
 
@@ -70,6 +76,19 @@ A few things it deliberately does not do:
 - **It doesn't cover JavaScript-generated state classes** from v1, such as Tether's positioning classes. These were never part of your markup.
 
 Because it restores v1's *meanings* as well as its names, two classes behave differently with the compatibility layer loaded: `.bg-secondary` and `.card-secondary` are white, as in v1, rather than v2's black. Migrate those to `.bg-white`/`.card` before removing the compatibility layer.
+
+### `.bg-secondary` while the compatibility layer is loaded
+
+The risk with `.bg-secondary` is not v1 markup. The compatibility layer handles that. The risk is v2 markup on the same site. `.bg-secondary` is the one class whose meaning flips between versions: white in v1, black in v2. The compatibility layer can't tell which version a given element was written for, so by default it applies v1's white to every `.bg-secondary`, `.bg-secondary-t-1` through `-t-3` and `.bg-secondary-link` on the page. **A dark surface written for v2 with `.bg-secondary*` renders white while the compatibility layer is loaded**, and if its text is white too, the content disappears.
+
+The compatibility layer keeps v2's black for markup that is clearly v2:
+
+- **The element sets `data-bs-theme` itself.** v1 never used the attribute, so `<nav class="navbar bg-secondary-t-3" data-bs-theme="dark">` stays black.
+- **The element, or an ancestor, has the `.athena-v2` class.** Wrap a migrated region in `<div class="athena-v2">` to opt out everything inside it. The class does nothing when the compatibility layer isn't loaded.
+
+A `data-bs-theme` on an *ancestor* doesn't count, because some sites set it on `<html>` and that would turn every v1 `.bg-secondary` black.
+
+For dark surfaces, the simpler choice is `.bg-dark`, `.bg-dark-t-1` through `-t-3`, and `.text-bg-dark`. They're the same black as v2's `.bg-secondary`, and the compatibility layer never changes them. We recommend them for any v2 markup that has to work with the compatibility layer loaded, and you won't have to revisit them when it's removed.
 
 
 ## Class changes
@@ -123,7 +142,7 @@ Bootstrap 5 uses logical `start` and `end` in place of `left` and `right`.
 | `.text-{color}-aw` | `.text-{color}-emphasis` |
 | `.text-inverse`, `.hover-text-inverse` | `.text-white`, `.hover-text-white` |
 | `.text-gray-dark` | `.text-body-secondary` or `.text-dark` |
-| `.bg-inverse` | `.bg-secondary` or `.text-bg-dark`, or `data-bs-theme="dark"` |
+| `.bg-inverse` | `.bg-dark` or `.text-bg-dark`, or `data-bs-theme="dark"` (not `.bg-secondary`; see [above](#bg-secondary-while-the-compatibility-layer-is-loaded)) |
 | `.bg-faded` | `.bg-body-tertiary` |
 | `.bg-secondary` (white in v1) | `.bg-white` |
 | `.bg-complementary`, `.text-complementary`, `*-complementary` | Retired; use secondary (black) or primary (gold) |
@@ -168,7 +187,7 @@ v1's `.navbar-toggleable-{bp}` named the breakpoint at and below which the navba
 | --- | --- |
 | `.navbar-toggleable-sm` / `-md` / `-lg` | `.navbar-expand-md` / `-lg` / `-xl` |
 | `.navbar-toggleable-xs` | `.navbar-expand-sm` |
-| `.navbar-inverse` | `data-bs-theme="dark"` on the navbar, with `.bg-secondary` |
+| `.navbar-inverse` | `data-bs-theme="dark"` on the navbar, with `.bg-dark` |
 | `.navbar-light` | Not needed (the default) |
 | `.navbar-toggler-left`, `.navbar-toggler-right` | Removed; order the toggler in markup |
 
